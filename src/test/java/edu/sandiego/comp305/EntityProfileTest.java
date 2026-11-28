@@ -49,7 +49,7 @@ public class EntityProfileTest {
     }
 
     @Test
-    void recordPort() {
+    void recordPortStoresThePort() {
         final EntityProfile profile = new EntityProfile();
 
         profile.recordPort(PORT);
