@@ -6,8 +6,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class LogEntry {
-    private static final int MAX_PORT = 65535;
-
     private final Instant timestamp;
 
     private final String sourceIp;
@@ -87,9 +85,9 @@ public final class LogEntry {
     }
 
     private static int validatePort(final int port) {
-        if (port < 0 || port > MAX_PORT) {
+        if (port < 0 || port > PortConstants.MAX_PORT) {
             throw new IllegalArgumentException(
-                    "port must be between 0 and " + MAX_PORT);
+                    "port must be between 0 and " + PortConstants.MAX_PORT);
         }
         return port;
     }
