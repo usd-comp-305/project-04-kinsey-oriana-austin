@@ -198,4 +198,17 @@ public class EntityProfileTest {
 
         assertEquals(0, profile.getRiskScore());
     }
+
+    @Test
+    void returnedPortsRemainUnchanged() {
+        final EntityProfile profile = new EntityProfile();
+        profile.recordPort(PORT);
+        final Set<Integer> snapshot = profile.getPortsTouched();
+
+        profile.recordPort(OTHER_PORT);
+
+        assertEquals(Set.of(PORT), snapshot);
+        assertEquals(Set.of(PORT, OTHER_PORT),
+                profile.getPortsTouched());
+    }
 }
