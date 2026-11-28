@@ -103,4 +103,15 @@ public class ProfileStoreTest {
         assertThrows(IllegalArgumentException.class, () ->
                 store.getProfile(""));
     }
+
+    @Test
+    void differentStoresDoNotShareProfiles() {
+        final ProfileStore firstStore = new ProfileStore();
+        final ProfileStore secondStore = new ProfileStore();
+
+        final EntityProfile firstProfile = firstStore.getProfile(ENTITY);
+        final EntityProfile secondProfile = secondStore.getProfile(ENTITY);
+
+        assertNotSame(firstProfile, secondProfile);
+    }
 }
