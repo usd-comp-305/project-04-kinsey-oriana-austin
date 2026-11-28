@@ -95,4 +95,12 @@ public class ProfileStoreTest {
         assertThrows(NullPointerException.class, () ->
                 store.getProfile(null));
     }
+
+    @Test
+    void rejectEmptyEntity() {
+        final ProfileStore store = new ProfileStore();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                store.getProfile(""));
+    }
 }
