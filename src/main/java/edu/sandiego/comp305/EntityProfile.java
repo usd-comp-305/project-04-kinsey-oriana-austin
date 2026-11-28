@@ -1,7 +1,6 @@
 package edu.sandiego.comp305;
 
 import java.util.HashSet;
-
 import java.util.Set;
 
 public class EntityProfile {
