@@ -13,6 +13,10 @@ public class EntityProfileTest {
 
     private static final int OTHER_PORT = 444;
 
+    private static final int MAX_PORT = 65535;
+
+    private static final int ABOVE_MAX_PORT = 65536;
+
     @Test
     void startWithZeroFailedLogins() {
         final EntityProfile profile = new EntityProfile();
@@ -94,7 +98,7 @@ public class EntityProfileTest {
         final EntityProfile profile = new EntityProfile();
 
         assertThrows(IllegalArgumentException.class, () ->
-                profile.recordPort(65536));
+                profile.recordPort(ABOVE_MAX_PORT));
     }
 
     @Test
@@ -110,9 +114,9 @@ public class EntityProfileTest {
     void recordHighestPort() {
         final EntityProfile profile = new EntityProfile();
 
-        profile.recordPort(65535);
+        profile.recordPort(MAX_PORT);
 
-        assertEquals(Set.of(65535), profile.getPortsTouched());
+        assertEquals(Set.of(MAX_PORT), profile.getPortsTouched());
     }
 
     @Test
