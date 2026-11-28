@@ -4,7 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class AlertTest {
     private static final String RULE_NAME = "BruteForce";
@@ -62,5 +63,17 @@ public class AlertTest {
     void rejectNullTime() {
         assertThrows(NullPointerException.class, () ->
                 new Alert(RULE_NAME, SEVERITY, ENTITY, null));
+    }
+
+    @Test
+    void rejectEmptyRuleName() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Alert("", SEVERITY, ENTITY, TIME));
+    }
+
+    @Test
+    void rejectEmptyEntity() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Alert(RULE_NAME, SEVERITY, "", TIME));
     }
 }
