@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ProfileStoreTest {
 
@@ -38,5 +40,16 @@ public class ProfileStoreTest {
         final EntityProfile secondProfile = store.getProfile(OTHER_ENTITY);
 
         assertNotSame(firstProfile, secondProfile);
+    }
+
+    @Test
+    void createProfileWithNoRecordedActivity() {
+        final ProfileStore store = new ProfileStore();
+
+        final EntityProfile profile = store.getProfile(ENTITY);
+
+        assertEquals(0, profile.getFailedLogins());
+        assertTrue(profile.getPortsTouched().isEmpty());
+        assertEquals(0, profile.getRiskScore());
     }
 }
