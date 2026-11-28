@@ -5,8 +5,6 @@ import java.util.Set;
 
 public class EntityProfile {
 
-    private static final int MAX_PORT = 65535;
-
     private static final int FAILED_LOGIN_WEIGHT = 2;
 
     private static final int UNIQUE_PORT_WEIGHT = 1;
@@ -20,7 +18,7 @@ public class EntityProfile {
     }
 
     public void recordPort(final int port) {
-        if (port < 0 || port > MAX_PORT) {
+        if (port < 0 || port > PortConstants.MAX_PORT) {
             throw new IllegalArgumentException("invalid port: " + port);
         }
 
