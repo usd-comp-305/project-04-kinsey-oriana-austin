@@ -7,6 +7,10 @@ public class EntityProfile {
 
     private static final int MAX_PORT = 65535;
 
+    private static final int FAILED_LOGIN_WEIGHT = 2;
+
+    private static final int UNIQUE_PORT_WEIGHT = 1;
+
     private int failedLogins;
 
     private final Set<Integer> portsTouched = new HashSet<>();
@@ -32,6 +36,7 @@ public class EntityProfile {
     }
 
     public int getRiskScore() {
-        return failedLogins + portsTouched.size();
+        return failedLogins * FAILED_LOGIN_WEIGHT
+                + portsTouched.size() * UNIQUE_PORT_WEIGHT;
     }
 }

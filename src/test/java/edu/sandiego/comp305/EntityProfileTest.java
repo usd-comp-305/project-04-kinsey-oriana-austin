@@ -121,7 +121,7 @@ public class EntityProfileTest {
 
         profile.recordFailedLogin();
 
-        assertEquals(1, profile.getRiskScore());
+        assertEquals(2, profile.getRiskScore());
     }
 
     @Test
@@ -144,7 +144,7 @@ public class EntityProfileTest {
         profile.recordPort(PORT);
         profile.recordPort(OTHER_PORT);
 
-        assertEquals(6, profile.getRiskScore());
+        assertEquals(10, profile.getRiskScore());
     }
 
     @Test
