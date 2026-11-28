@@ -20,7 +20,7 @@ public class PortScanRule extends WindowedRule {
     }
 
     @Override
-    protected boolean isTriggered(
+    protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
         throw new UnsupportedOperationException("Not implemented yet");

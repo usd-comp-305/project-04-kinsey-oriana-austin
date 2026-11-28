@@ -21,9 +21,11 @@ public abstract class WindowedRule implements DetectionRule {
     }
 
     @Override
-    @SuppressWarnings({"deprecation", "checkstyle:NoFinalizer"})
+    @SuppressWarnings("removal")
     protected final void finalize() {
-
+        // Intentionally empty: stops subclasses from adding a
+        // finalizer, which keeps a half-built object (constant threw)
+        // from escaping.
     }
 
     private static int validatePositive(final int value, final String name) {
@@ -40,13 +42,13 @@ public abstract class WindowedRule implements DetectionRule {
         Objects.requireNonNull(entry, "entry is required");
         Objects.requireNonNull(profiles, "profiles is required");
 
-        if (!isTriggered(entry, profiles)) {
+        if (!countsTowardsWindowEntry(entry, profiles)) {
             return List.of();
         }
         final Instant now = entry.getTimestamp();
         final Instant cutoff = now.minusSeconds(windowSeconds);
         final Deque<Instant> times = eventTimes.computeIfAbsent(
-                entry.getSourceIp(), key -> new ArrayDeque<>());
+                groupKey(entry), key -> new ArrayDeque<>());
 
         while (!times.isEmpty() && times.peekFirst().isBefore(cutoff)) {
             times.removeFirst();
@@ -54,6 +56,7 @@ public abstract class WindowedRule implements DetectionRule {
         times.addLast(now);
 
         if (times.size() >= threshold) {
+            times.clear();
             return List.of(buildAlert(entry));
         }
         return List.of();
@@ -67,9 +70,13 @@ public abstract class WindowedRule implements DetectionRule {
         return threshold;
     }
 
-    protected abstract boolean isTriggered(
+    protected abstract boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles);
 
     protected abstract Alert buildAlert(final LogEntry entry);
+
+    protected String groupKey(final LogEntry entry) {
+        return entry.getSourceIp();
+    }
 }

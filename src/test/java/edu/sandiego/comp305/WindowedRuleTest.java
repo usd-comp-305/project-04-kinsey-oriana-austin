@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import java.util.ArrayList;
+import java.util.function.Function;
 
 class WindowedRuleTest {
 
@@ -14,7 +16,7 @@ class WindowedRuleTest {
             final boolean triggered) {
         return new WindowedRule(windowSeconds, threshold) {
             @Override
-            protected boolean isTriggered(
+            protected boolean countsTowardsWindowEntry(
                     final LogEntry entry, final ProfileStore profiles) {
                 return triggered;
             }
@@ -172,5 +174,158 @@ class WindowedRuleTest {
         assertThrows(
                 NullPointerException.class,
                 () -> rule.evaluate(entry, null));
+    }
+
+    @Test
+    void eventExactlyAtTheWindowEdgeStillCounts() {
+        final List<Alert> alerts = evaluateAll(
+                createRule(60, 3, true),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.1", "alice", 30),
+                failure("10.0.0.1", "alice", 60));
+
+        assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void eventJustPastTheWindowEdgeDoesNotCount() {
+        final List<Alert> alerts = evaluateAll(
+                createRule(60, 3, true),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.1", "alice", 30),
+                failure("10.0.0.1", "alice", 61));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void alertsOnlyOncePerBurst() {
+        final List<Alert> alerts = evaluateAll(
+                createRule(60, 3, true),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.1", "alice", 1),
+                failure("10.0.0.1", "alice", 2),
+                failure("10.0.0.1", "alice", 3));
+
+        assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void alertsAgainForANewBurst() {
+        final List<Alert> alerts = evaluateAll(
+                createRule(60, 3, true),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.1", "alice", 1),
+                failure("10.0.0.1", "alice", 2),
+                failure("10.0.0.1", "alice", 3),
+                failure("10.0.0.1", "alice", 4),
+                failure("10.0.0.1", "alice", 5));
+
+        assertEquals(2, alerts.size());
+    }
+
+    @Test
+    void groupsBySourceIpByDefault() {
+        final List<Alert> alerts = evaluateAll(
+                createRule(60, 2, true),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.2", "alice", 5));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void countsOneUsernameAcrossDifferentIps() {
+        final List<Alert> alerts = evaluateAll(
+                createFailureRule(60, 3, LogEntry::getUsername),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.2", "alice", 5),
+                failure("10.0.0.3", "alice", 10));
+
+        assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void tracksUsernamesIndependentlyWhenGroupedByUsername() {
+        final List<Alert> alerts = evaluateAll(
+                createFailureRule(60, 2, LogEntry::getUsername),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.1", "bob", 5));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void uncountedEntriesDoNotAddToTheThreshold() {
+        final List<Alert> alerts = evaluateAll(
+                createFailureRule(60, 3, LogEntry::getSourceIp),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.1", "alice", 10),
+                success("10.0.0.1", "alice", 20));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    private WindowedRule createFailureRule(
+            final int windowSeconds,
+            final int threshold,
+            final Function<LogEntry, String> keyOf) {
+        return new WindowedRule(windowSeconds, threshold) {
+            @Override
+            protected boolean countsTowardsWindowEntry(
+                    final LogEntry entry, final ProfileStore profiles) {
+                return entry.getEventType() == EventType.LOGIN_FAILURE;
+            }
+
+            @Override
+            protected String groupKey(final LogEntry entry) {
+                return keyOf.apply(entry);
+            }
+
+            @Override
+            protected Alert buildAlert(final LogEntry entry) {
+                return new Alert(
+                        getName(),
+                        Severity.MEDIUM,
+                        entry.getSourceIp(),
+                        entry.getTimestamp());
+            }
+
+            @Override
+            public String getName() {
+                return "TestRule";
+            }
+        };
+    }
+
+    private LogEntry failure(
+            final String ip, final String user, final int secondsAfterStart) {
+        return new LogEntry(
+                Instant.parse("2026-01-01T00:00:00Z")
+                        .plusSeconds(secondsAfterStart),
+                ip,
+                user,
+                EventType.LOGIN_FAILURE,
+                22);
+    }
+
+    private LogEntry success(
+            final String ip, final String user, final int secondsAfterStart) {
+        return new LogEntry(
+                Instant.parse("2026-01-01T00:00:00Z")
+                        .plusSeconds(secondsAfterStart),
+                ip,
+                user,
+                EventType.LOGIN_SUCCESS,
+                22);
+    }
+
+    private List<Alert> evaluateAll(
+            final WindowedRule rule, final LogEntry... entries) {
+        final List<Alert> alerts = new ArrayList<>();
+        for (final LogEntry entry : entries) {
+            alerts.addAll(rule.evaluate(entry, new ProfileStore()));
+        }
+        return alerts;
     }
 }
