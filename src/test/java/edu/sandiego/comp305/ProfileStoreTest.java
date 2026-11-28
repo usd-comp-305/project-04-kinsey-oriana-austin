@@ -72,4 +72,18 @@ public class ProfileStoreTest {
         assertEquals(Set.of(PORT), retrievedProfile.getPortsTouched());
         assertEquals(5, retrievedProfile.getRiskScore());
     }
+
+    @Test
+    void recordingActivityDoesNotAffectOtherProfiles() {
+        final ProfileStore store = new ProfileStore();
+
+        final EntityProfile firstProfile = store.getProfile(ENTITY);
+        final EntityProfile secondProfile = store.getProfile(OTHER_ENTITY);
+        firstProfile.recordFailedLogin();
+        firstProfile.recordPort(PORT);
+
+        assertEquals(0, secondProfile.getFailedLogins());
+        assertTrue(secondProfile.getPortsTouched().isEmpty());
+        assertEquals(0, secondProfile.getRiskScore());
+    }
 }
