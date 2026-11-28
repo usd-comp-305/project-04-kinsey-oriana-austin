@@ -2,6 +2,8 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -11,7 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ProfileStoreTest {
 
     private static final String ENTITY = "ip:10.0.0.5";
+
     private static final String OTHER_ENTITY = "ip:10.0.0.6";
+
+    private static final int PORT = 44;
 
     @Test
     void createProfileForNewEntity() {
@@ -51,5 +56,20 @@ public class ProfileStoreTest {
         assertEquals(0, profile.getFailedLogins());
         assertTrue(profile.getPortsTouched().isEmpty());
         assertEquals(0, profile.getRiskScore());
+    }
+
+    @Test
+    void preservePreviouslyRecordedActivity() {
+        final ProfileStore store = new ProfileStore();
+
+        final EntityProfile profile = store.getProfile(ENTITY);
+        profile.recordFailedLogin();
+        profile.recordFailedLogin();
+        profile.recordPort(PORT);
+        final EntityProfile retrievedProfile = store.getProfile(ENTITY);
+
+        assertEquals(2, retrievedProfile.getFailedLogins());
+        assertEquals(Set.of(PORT), retrievedProfile.getPortsTouched());
+        assertEquals(5, retrievedProfile.getRiskScore());
     }
 }
