@@ -21,7 +21,7 @@ public class EntityProfile {
 
     public void recordPort(final int port) {
         if (port < 0 || port > MAX_PORT) {
-            throw new IllegalArgumentException("invalid port");
+            throw new IllegalArgumentException("invalid port: " + port);
         }
 
         portsTouched.add(port);

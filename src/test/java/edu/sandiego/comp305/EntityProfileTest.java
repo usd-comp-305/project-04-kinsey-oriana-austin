@@ -180,4 +180,15 @@ public class EntityProfileTest {
                 profile.getPortsTouched().add(OTHER_PORT));
         assertEquals(Set.of(PORT), profile.getPortsTouched());
     }
+
+    @Test
+    void invalidPortMessageIncludesPort() {
+        final EntityProfile profile = new EntityProfile();
+
+        final IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () ->
+                        profile.recordPort(-1));
+
+        assertEquals("invalid port: -1", exception.getMessage());
+    }
 }
