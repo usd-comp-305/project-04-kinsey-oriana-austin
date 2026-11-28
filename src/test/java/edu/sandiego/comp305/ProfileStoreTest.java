@@ -17,6 +17,8 @@ public class ProfileStoreTest {
 
     private static final String OTHER_ENTITY = "ip:10.0.0.6";
 
+    private static final String USER_ENTITY = "user:10.0.0.5";
+
     private static final int PORT = 44;
 
     @Test
@@ -113,5 +115,20 @@ public class ProfileStoreTest {
         final EntityProfile secondProfile = secondStore.getProfile(ENTITY);
 
         assertNotSame(firstProfile, secondProfile);
+    }
+
+    @Test
+    void recordingIpActivityDoesNotAffectUsernameProfile() {
+        final ProfileStore store = new ProfileStore();
+        final EntityProfile ipProfile = store.getProfile(ENTITY);
+        final EntityProfile userProfile = store.getProfile(USER_ENTITY);
+
+        ipProfile.recordFailedLogin();
+        ipProfile.recordPort(PORT);
+
+        assertNotSame(ipProfile, userProfile);
+        assertEquals(0, userProfile.getFailedLogins());
+        assertTrue(userProfile.getPortsTouched().isEmpty());
+        assertEquals(0, userProfile.getRiskScore());
     }
 }
