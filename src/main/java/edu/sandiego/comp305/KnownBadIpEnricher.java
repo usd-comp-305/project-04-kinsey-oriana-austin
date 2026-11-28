@@ -10,7 +10,7 @@ public class KnownBadIpEnricher implements Enricher {
 
     public KnownBadIpEnricher(final Set<String> badIps) {
         this.badIps = Set.copyOf(Objects.requireNonNull(
-                badIps, "badIps set is requried"));
+                badIps, "badIps set is required"));
     }
 
     @Override
