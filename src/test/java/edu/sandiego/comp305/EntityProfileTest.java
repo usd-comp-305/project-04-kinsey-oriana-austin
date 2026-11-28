@@ -191,4 +191,11 @@ public class EntityProfileTest {
 
         assertEquals("invalid port: -1", exception.getMessage());
     }
+
+    @Test
+    void startWithZeroRiskScore() {
+        final EntityProfile profile = new EntityProfile();
+
+        assertEquals(0, profile.getRiskScore());
+    }
 }
