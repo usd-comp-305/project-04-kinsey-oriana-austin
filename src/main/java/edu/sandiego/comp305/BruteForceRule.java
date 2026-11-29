@@ -2,10 +2,19 @@ package edu.sandiego.comp305;
 
 public final class BruteForceRule extends WindowedRule {
 
+
+    private final Target target;
+
     public BruteForceRule(final Target target,
                           final int windowSeconds,
                           final int threshold) {
         super(windowSeconds, threshold);
+        this.target = target;
+    }
+
+    @Override
+    protected String groupKey(final LogEntry entry) {
+        return target.keyOf(entry);
     }
 
     @Override
@@ -30,6 +39,19 @@ public final class BruteForceRule extends WindowedRule {
     }
 
     public static enum Target {
-        SOURCE_IP
+        SOURCE_IP {
+            @Override
+            String keyOf(final LogEntry entry) {
+                return entry.getSourceIp();
+            }
+        },
+        USERNAME {
+            @Override
+            String keyOf(final LogEntry entry) {
+                return entry.getUsername();
+            }
+        };
+
+        abstract String keyOf(LogEntry entry);
     }
 }

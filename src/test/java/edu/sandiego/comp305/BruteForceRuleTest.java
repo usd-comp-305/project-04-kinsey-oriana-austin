@@ -71,8 +71,24 @@ class BruteForceRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void countsOneAccountAcrossDifferentIpsWhenGroupedByUsername() {
+        final List<Alert> alerts = evaluateAll(
+                byUsername(),
+                failure("10.0.0.1", USER, 0),
+                failure("10.0.0.2", USER, 10),
+                failure("10.0.0.3", USER, 20));
+
+        assertEquals(1, alerts.size());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
+    }
+
+    private static BruteForceRule byUsername() {
+        return new BruteForceRule(
+                BruteForceRule.Target.USERNAME, WINDOW_SECONDS, THRESHOLD);
     }
 }
