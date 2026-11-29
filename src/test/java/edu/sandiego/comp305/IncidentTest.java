@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 public class IncidentTest {
 
     private static final String ID = "INC-001";
@@ -22,5 +24,12 @@ public class IncidentTest {
         final Incident incident = new Incident(ID, ENTITY);
 
         assertEquals(ENTITY, incident.getEntity());
+    }
+
+    @Test
+    void startWithEmptyAlerts() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        assertTrue(incident.getAlerts().isEmpty());
     }
 }

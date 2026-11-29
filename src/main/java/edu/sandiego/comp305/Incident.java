@@ -1,11 +1,13 @@
 package edu.sandiego.comp305;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Incident {
 
     private final String id;
     private final String entity;
+    private final List<Alert> alerts = new ArrayList<>();
 
     public Incident(final String id, final String entity) {
         this.id = id;
@@ -37,6 +39,6 @@ public class Incident {
     }
 
     public List<Alert> getAlerts() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return alerts;
     }
 }
