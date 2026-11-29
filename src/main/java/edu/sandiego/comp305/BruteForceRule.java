@@ -2,6 +2,7 @@ package edu.sandiego.comp305;
 
 public final class BruteForceRule extends WindowedRule {
 
+    public static final String KNOWN_BAD_IP_TAG = "KNOWN_BAD_IP";
 
     private final Target target;
 
@@ -34,9 +35,16 @@ public final class BruteForceRule extends WindowedRule {
     protected Alert buildAlert(final LogEntry entry) {
         return new Alert(
                 getName(),
-                Severity.HIGH,
+                severityFor(entry),
                 groupKey(entry),
                 entry.getTimestamp());
+    }
+
+    private Severity severityFor(final LogEntry entry) {
+        if (entry.getTags().contains(KNOWN_BAD_IP_TAG)) {
+            return Severity.CRITICAL;
+        }
+        return Severity.HIGH;
     }
 
     public static enum Target {
