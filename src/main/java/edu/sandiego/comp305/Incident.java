@@ -6,8 +6,12 @@ import java.util.List;
 public class Incident {
 
     private final String id;
+
     private final String entity;
+
     private final List<Alert> alerts = new ArrayList<>();
+
+    private IncidentState state = new NewState();
 
     public Incident(final String id, final String entity) {
         this.id = id;
@@ -31,7 +35,7 @@ public class Incident {
     }
 
     public IncidentState getState() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return state;
     }
 
     public Severity getSeverity() {
