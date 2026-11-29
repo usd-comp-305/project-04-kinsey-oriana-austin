@@ -126,6 +126,17 @@ class BruteForceRuleTest {
         assertEquals("BruteForce (source IP)", alerts.get(0).getRuleName());
     }
 
+    @Test
+    void alertSeverityIsHighByDefault() {
+        final List<Alert> alerts = evaluateAll(
+                byIp(),
+                failure(IP, USER, 0),
+                failure(IP, USER, 10),
+                failure(IP, USER, 20));
+
+        assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
