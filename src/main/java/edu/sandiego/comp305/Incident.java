@@ -5,13 +5,19 @@ import java.util.List;
 public class Incident {
 
     private final String id;
+    private final String entity;
 
     public Incident(final String id, final String entity) {
         this.id = id;
+        this.entity = entity;
     }
 
     public String getId() {
         return id;
+    }
+
+    public String getEntity() {
+        return entity;
     }
 
     public void addAlert(final Alert alert) {

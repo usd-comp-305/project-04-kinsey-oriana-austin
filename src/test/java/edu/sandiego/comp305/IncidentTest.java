@@ -16,4 +16,11 @@ public class IncidentTest {
 
         assertEquals(ID, incident.getId());
     }
+
+    @Test
+    void returnCorrectEntity() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        assertEquals(ENTITY, incident.getEntity());
+    }
 }
