@@ -173,4 +173,10 @@ public class ProfileStoreTest {
         assertThrows(NullPointerException.class, () ->
                 ProfileStore.createUserKey(null));
     }
+
+    @Test
+    void rejectBlankUsername() {
+        assertThrows(IllegalArgumentException.class, () ->
+                ProfileStore.createUserKey("  "));
+    }
 }

@@ -31,6 +31,11 @@ public class ProfileStore {
     public static String createUserKey(final String username) {
         Objects.requireNonNull(username, "username is required");
 
+        if (username.isBlank()) {
+            throw new IllegalArgumentException(
+                    "username cannot be blank");
+        }
+
         return "user:" + username;
     }
 }
