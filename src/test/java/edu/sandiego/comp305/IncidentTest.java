@@ -131,4 +131,21 @@ public class IncidentTest {
         assertThrows(UnsupportedOperationException.class, () ->
                 incident.getAlerts().clear());
     }
+
+    @Test
+    void returnedAlertsStaysUnchanged() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert firstAlert =
+                new Alert(RULE_NAME, Severity.LOW, ENTITY, TIME);
+        final Alert secondAlert =
+                new Alert(OTHER_RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        incident.addAlert(firstAlert);
+        final List<Alert> previousAlerts = incident.getAlerts();
+        incident.addAlert(secondAlert);
+
+        assertEquals(List.of(firstAlert), previousAlerts);
+        assertEquals(List.of(firstAlert, secondAlert),
+                incident.getAlerts());
+    }
 }
