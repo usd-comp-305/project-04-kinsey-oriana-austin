@@ -2,7 +2,7 @@ package edu.sandiego.comp305;
 
 import java.util.Objects;
 
-public class BlockIpAction implements ResponseAction {
+public final class BlockIpAction implements ResponseAction {
 
     private final BlockList blockList;
 
@@ -11,7 +11,8 @@ public class BlockIpAction implements ResponseAction {
     public BlockIpAction(final BlockList blockList, final String ip) {
         this.blockList = Objects.requireNonNull(
                 blockList, "block list is required");
-        this.ip = Objects.requireNonNull(ip, "ip is required");    }
+        this.ip = Objects.requireNonNull(ip, "ip is required");
+    }
 
     @Override
     public void undo() {
