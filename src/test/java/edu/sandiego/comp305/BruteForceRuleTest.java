@@ -104,6 +104,17 @@ class BruteForceRuleTest {
         assertEquals(IP, alerts.get(0).getEntity());
     }
 
+    @Test
+    void alertEntityIsTheUsernameWhenGroupedByUsername() {
+        final List<Alert> alerts = evaluateAll(
+                byUsername(),
+                failure("10.0.0.1", USER, 0),
+                failure("10.0.0.2", USER, 10),
+                failure("10.0.0.3", USER, 20));
+
+        assertEquals(USER, alerts.get(0).getEntity());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
