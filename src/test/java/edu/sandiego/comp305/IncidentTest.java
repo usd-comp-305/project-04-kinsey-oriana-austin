@@ -180,4 +180,18 @@ public class IncidentTest {
 
         assertEquals(Severity.HIGH, incident.getSeverity());
     }
+
+    @Test
+    void increaseSeverityToCritical() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert firstAlert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert =
+                new Alert(OTHER_RULE_NAME, Severity.CRITICAL, ENTITY, TIME);
+
+        incident.addAlert(firstAlert);
+        incident.addAlert(secondAlert);
+
+        assertEquals(Severity.CRITICAL, incident.getSeverity());
+    }
 }
