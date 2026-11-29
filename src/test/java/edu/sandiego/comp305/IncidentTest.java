@@ -14,6 +14,8 @@ public class IncidentTest {
 
     private static final String ENTITY = "ip:10.0.0.5";
 
+    private static final String OTHER_ENTITY = "ip:10.0.0.6";
+
     private static final String RULE_NAME = "BruteForce";
 
     private static final String OTHER_RULE_NAME = "PortScan";
@@ -207,5 +209,17 @@ public class IncidentTest {
         incident.addAlert(secondAlert);
 
         assertEquals(Severity.HIGH, incident.getSeverity());
+    }
+
+    @Test
+    void rejectAlertWithDifferentEntity() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.HIGH, OTHER_ENTITY, TIME);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                incident.addAlert(alert));
+        assertTrue(incident.getAlerts().isEmpty());
+        assertEquals(Severity.LOW, incident.getSeverity());
     }
 }

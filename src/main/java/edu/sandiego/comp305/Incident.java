@@ -38,6 +38,11 @@ public class Incident {
     public void addAlert(final Alert alert) {
         Objects.requireNonNull(alert, "alert is required");
 
+        if (!entity.equals(alert.getEntity())) {
+            throw new IllegalArgumentException(
+                    "alert entity does not match incident entity");
+        }
+
         alerts.add(alert);
         updateSeverity(alert);
     }
