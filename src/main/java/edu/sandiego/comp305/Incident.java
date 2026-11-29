@@ -29,14 +29,17 @@ public class Incident {
         return entity;
     }
 
+    public void updateSeverity(final Alert alert) {
+        if (alert.getSeverity().compareTo(severity) > 0) {
+            severity = alert.getSeverity();
+        }
+    }
+
     public void addAlert(final Alert alert) {
         Objects.requireNonNull(alert, "alert is required");
 
         alerts.add(alert);
-
-        if (alert.getSeverity().compareTo(severity) > 0) {
-            severity = alert.getSeverity();
-        }
+        updateSeverity(alert);
     }
 
     public void advance() {
