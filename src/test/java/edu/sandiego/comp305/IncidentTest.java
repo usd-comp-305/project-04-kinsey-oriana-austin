@@ -119,4 +119,16 @@ public class IncidentTest {
                 incident.addAlert(null));
         assertTrue(incident.getAlerts().isEmpty());
     }
+
+    @Test
+    void preventAlertsFromBeingModifiedExternally() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.LOW, ENTITY, TIME);
+
+        incident.addAlert(alert);
+
+        assertThrows(UnsupportedOperationException.class, () ->
+                incident.getAlerts().clear());
+    }
 }

@@ -45,7 +45,7 @@ public class Incident {
     }
 
     public List<Alert> getAlerts() {
-        return alerts;
+        return List.copyOf(alerts);
     }
 
     private static String validateString(
