@@ -29,6 +29,8 @@ public class ProfileStore {
     }
 
     public static String createUserKey(final String username) {
+        Objects.requireNonNull(username, "username is required");
+
         return "user:" + username;
     }
 }
