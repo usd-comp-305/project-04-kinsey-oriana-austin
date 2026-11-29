@@ -17,7 +17,7 @@ public final class BruteForceRule extends WindowedRule {
     protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
-        return true;
+        return entry.getEventType() == EventType.LOGIN_FAILURE;
     }
 
     @Override

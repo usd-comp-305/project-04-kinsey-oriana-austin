@@ -4,8 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static edu.sandiego.comp305.LogEntries.evaluateAll;
-import static edu.sandiego.comp305.LogEntries.failure;
+import static edu.sandiego.comp305.LogEntries.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BruteForceRuleTest {
@@ -46,6 +45,17 @@ class BruteForceRuleTest {
                 failure(IP, USER, 0),
                 failure(IP, USER, 30),
                 failure(IP, USER, 61));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void successfulLoginsDoNotCount() {
+        final List<Alert> alerts = evaluateAll(
+                byIp(),
+                failure(IP, USER, 0),
+                failure(IP, USER, 10),
+                success(IP, USER, 20));
 
         assertTrue(alerts.isEmpty());
     }
