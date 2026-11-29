@@ -82,6 +82,17 @@ class BruteForceRuleTest {
         assertEquals(1, alerts.size());
     }
 
+    @Test
+    void ignoresFailuresWithNoUsernameWhenGroupedByUsername() {
+        final List<Alert> alerts = evaluateAll(
+                byUsername(),
+                failure("10.0.0.1", "", 0),
+                failure("10.0.0.2", "", 10),
+                failure("10.0.0.3", "", 20));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
