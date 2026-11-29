@@ -27,7 +27,7 @@ public class Incident {
     }
 
     public void addAlert(final Alert alert) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        alerts.add(alert);
     }
 
     public void advance() {

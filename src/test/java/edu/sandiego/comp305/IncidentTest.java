@@ -1,18 +1,24 @@
 package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.time.Instant;
+import java.util.List;
 
 public class IncidentTest {
 
     private static final String ID = "INC-001";
 
     private static final String ENTITY = "ip:10.0.0.5";
+
+    private static final String RULE_NAME = "BruteForce";
+
+    private static final String OTHER_RULE_NAME = "PortScan";
+
+    private static final Instant TIME =
+            Instant.parse("2026-12-01T10:15:30Z");
 
     @Test
     void returnCorrectId() {
@@ -40,5 +46,16 @@ public class IncidentTest {
         final Incident incident = new Incident(ID, ENTITY);
 
         assertInstanceOf(NewState.class, incident.getState());
+    }
+
+    @Test
+    void addAlertStoresTheAlert() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.LOW, ENTITY, TIME);
+
+        incident.addAlert(alert);
+
+        assertEquals(List.of(alert), incident.getAlerts());
     }
 }
