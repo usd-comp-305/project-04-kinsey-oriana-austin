@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Incident {
+public final class Incident {
 
     private final String id;
 
@@ -29,7 +29,7 @@ public class Incident {
         return entity;
     }
 
-    public void updateSeverity(final Alert alert) {
+    private void updateSeverity(final Alert alert) {
         if (alert.getSeverity().compareTo(severity) > 0) {
             severity = alert.getSeverity();
         }
