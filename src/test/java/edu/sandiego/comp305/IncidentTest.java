@@ -58,4 +58,19 @@ public class IncidentTest {
 
         assertEquals(List.of(alert), incident.getAlerts());
     }
+
+    @Test
+    void addMultipleAlerts() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert firstAlert =
+                new Alert(RULE_NAME, Severity.LOW, ENTITY, TIME);
+        final Alert secondAlert =
+                new Alert(OTHER_RULE_NAME, Severity.LOW, ENTITY, TIME);
+
+        incident.addAlert(firstAlert);
+        incident.addAlert(secondAlert);
+
+        assertEquals(List.of(firstAlert, secondAlert),
+                incident.getAlerts());
+    }
 }
