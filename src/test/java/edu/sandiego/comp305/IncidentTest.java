@@ -194,4 +194,18 @@ public class IncidentTest {
 
         assertEquals(Severity.CRITICAL, incident.getSeverity());
     }
+
+    @Test
+    void sameSeverityDoesNotChangeIncidentSeverity() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert firstAlert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert =
+                new Alert(OTHER_RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        incident.addAlert(firstAlert);
+        incident.addAlert(secondAlert);
+
+        assertEquals(Severity.HIGH, incident.getSeverity());
+    }
 }
