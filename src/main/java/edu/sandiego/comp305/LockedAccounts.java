@@ -10,4 +10,8 @@ public class LockedAccounts {
     public boolean isLocked(final String username) {
         return lockedUsers.contains(username);
     }
+
+    public void lock(final String username) {
+        lockedUsers.add(username);
+    }
 }
