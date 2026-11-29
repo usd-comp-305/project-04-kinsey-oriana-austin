@@ -124,8 +124,10 @@ public class ProfileStoreTest {
     @Test
     void recordingIpActivityDoesNotAffectUsernameProfile() {
         final ProfileStore store = new ProfileStore();
-        final EntityProfile ipProfile = store.getProfile(ENTITY);
-        final EntityProfile userProfile = store.getProfile(USER_ENTITY);
+        final EntityProfile ipProfile =
+                store.getProfile(ProfileStore.createIpKey(IP));
+        final EntityProfile userProfile =
+                store.getProfile(ProfileStore.createUserKey(USERNAME));
 
         ipProfile.recordFailedLogin();
         ipProfile.recordPort(PORT);
