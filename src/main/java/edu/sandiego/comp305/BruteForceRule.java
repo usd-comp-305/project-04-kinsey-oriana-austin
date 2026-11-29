@@ -6,11 +6,11 @@ public final class BruteForceRule extends WindowedRule {
 
     public static final String KNOWN_BAD_IP_TAG = "KNOWN_BAD_IP";
 
-    private final Target target;
-
     private static final int DEFAULT_WINDOW_SECONDS = 60;
 
     private static final int DEFAULT_THRESHOLD = 5;
+
+    private final Target target;
 
     public BruteForceRule(final Target target) {
         this(target, DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
