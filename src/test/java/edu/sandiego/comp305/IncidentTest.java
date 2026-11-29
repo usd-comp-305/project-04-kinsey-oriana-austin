@@ -110,4 +110,13 @@ public class IncidentTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new Incident(ID, ""));
     }
+
+    @Test
+    void rejectNullAlert() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        assertThrows(NullPointerException.class, () ->
+                incident.addAlert(null));
+        assertTrue(incident.getAlerts().isEmpty());
+    }
 }
