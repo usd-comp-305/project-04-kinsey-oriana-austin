@@ -148,4 +148,11 @@ public class IncidentTest {
         assertEquals(List.of(firstAlert, secondAlert),
                 incident.getAlerts());
     }
+
+    @Test
+    void startWithLowSeverity() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        assertEquals(Severity.LOW, incident.getSeverity());
+    }
 }

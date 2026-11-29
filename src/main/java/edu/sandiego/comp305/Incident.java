@@ -14,6 +14,8 @@ public class Incident {
 
     private IncidentState state = new NewState();
 
+    private Severity severity = Severity.LOW;
+
     public Incident(final String id, final String entity) {
         this.id = validateString(id, "id");
         this.entity = validateString(entity, "entity");
@@ -41,7 +43,7 @@ public class Incident {
     }
 
     public Severity getSeverity() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return severity;
     }
 
     public List<Alert> getAlerts() {
