@@ -86,4 +86,10 @@ public class IncidentTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new Incident("  ", ENTITY));
     }
+
+    @Test
+    void rejectNullEntity() {
+        assertThrows(NullPointerException.class, () ->
+                new Incident(ID, null));
+    }
 }

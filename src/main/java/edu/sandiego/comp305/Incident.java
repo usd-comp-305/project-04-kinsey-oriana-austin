@@ -22,7 +22,8 @@ public class Incident {
         }
 
         this.id = id;
-        this.entity = entity;
+        this.entity = Objects.requireNonNull(
+                entity, "entity is required");
     }
 
     public String getId() {
