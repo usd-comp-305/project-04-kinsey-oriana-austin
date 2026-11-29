@@ -155,4 +155,10 @@ public class ProfileStoreTest {
     void createPrefixedUserKey() {
         assertEquals(USER_ENTITY, ProfileStore.createUserKey(USERNAME));
     }
+
+    @Test
+    void rejectNullIp() {
+        assertThrows(NullPointerException.class, () ->
+                ProfileStore.createIpKey(null));
+    }
 }
