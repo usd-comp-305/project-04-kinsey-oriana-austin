@@ -15,20 +15,8 @@ public class Incident {
     private IncidentState state = new NewState();
 
     public Incident(final String id, final String entity) {
-        Objects.requireNonNull(id, "id is required");
-
-        if (id.isBlank()) {
-            throw new IllegalArgumentException("id cannot be blank");
-        }
-
-        Objects.requireNonNull(entity, "entity is required");
-
-        if (entity.isBlank()) {
-            throw new IllegalArgumentException("entity cannot be blank");
-        }
-
-        this.id = id;
-        this.entity = entity;
+        this.id = validateString(id, "id");
+        this.entity = validateString(entity, "entity");
     }
 
     public String getId() {
@@ -57,5 +45,17 @@ public class Incident {
 
     public List<Alert> getAlerts() {
         return alerts;
+    }
+
+    private static String validateString(
+            final String value, final String fieldName) {
+        Objects.requireNonNull(value, fieldName + " is required");
+
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be blank");
+        }
+
+        return value;
     }
 }
