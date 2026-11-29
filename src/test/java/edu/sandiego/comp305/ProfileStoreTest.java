@@ -131,4 +131,12 @@ public class ProfileStoreTest {
         assertTrue(userProfile.getPortsTouched().isEmpty());
         assertEquals(0, userProfile.getRiskScore());
     }
+
+    @Test
+    void rejectBlankEntity() {
+        final ProfileStore store = new ProfileStore();
+
+        assertThrows(IllegalArgumentException.class, () ->
+                store.getProfile("  "));
+    }
 }

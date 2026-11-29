@@ -11,8 +11,8 @@ public class ProfileStore {
     public EntityProfile getProfile(final String entity) {
         Objects.requireNonNull(entity, "entity is required");
 
-        if (entity.isEmpty()) {
-            throw new IllegalArgumentException("entity cannot be empty");
+        if (entity.isBlank()) {
+            throw new IllegalArgumentException("entity cannot be blank");
         }
 
         return profiles.computeIfAbsent(entity, key -> new EntityProfile());
