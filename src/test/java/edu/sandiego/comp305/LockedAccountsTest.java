@@ -23,5 +23,14 @@ public class LockedAccountsTest {
 
         assertTrue(lockedAccounts.isLocked(USER));
     }
+
+    @Test
+    void notLockedAfterUnlocking() {
+        lockedAccounts.lock(USER);
+
+        lockedAccounts.unlock(USER);
+
+        assertFalse(lockedAccounts.isLocked(USER));
+    }
 }
 

@@ -14,4 +14,8 @@ public class LockedAccounts {
     public void lock(final String username) {
         lockedUsers.add(username);
     }
+
+    public void unlock(final String username) {
+        lockedUsers.remove(username);
+    }
 }
