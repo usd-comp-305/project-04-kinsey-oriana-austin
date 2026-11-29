@@ -15,7 +15,13 @@ public class Incident {
     private IncidentState state = new NewState();
 
     public Incident(final String id, final String entity) {
-        this.id = Objects.requireNonNull(id, "id is required");
+        Objects.requireNonNull(id, "id is required");
+
+        if (id.isBlank()) {
+            throw new IllegalArgumentException("id cannot be blank");
+        }
+
+        this.id = id;
         this.entity = entity;
     }
 
