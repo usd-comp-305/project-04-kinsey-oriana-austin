@@ -9,33 +9,30 @@ public class ProfileStore {
     private final Map<String, EntityProfile> profiles = new HashMap<>();
 
     public EntityProfile getProfile(final String entity) {
-        Objects.requireNonNull(entity, "entity is required");
-
-        if (entity.isBlank()) {
-            throw new IllegalArgumentException("entity cannot be blank");
-        }
+        validateString(entity, "entity");
 
         return profiles.computeIfAbsent(entity, key -> new EntityProfile());
     }
 
     public static String createIpKey(final String ip) {
-        Objects.requireNonNull(ip, "ip is required");
-
-        if (ip.isBlank()) {
-            throw new IllegalArgumentException("ip cannot be blank");
-        }
+        validateString(ip, "ip");
 
         return "ip:" + ip;
     }
 
     public static String createUserKey(final String username) {
-        Objects.requireNonNull(username, "username is required");
-
-        if (username.isBlank()) {
-            throw new IllegalArgumentException(
-                    "username cannot be blank");
-        }
+        validateString(username, "username");
 
         return "user:" + username;
+    }
+
+    private static void validateString(
+            final String value, final String fieldName) {
+        Objects.requireNonNull(value, fieldName + " is required");
+
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be blank");
+        }
     }
 }
