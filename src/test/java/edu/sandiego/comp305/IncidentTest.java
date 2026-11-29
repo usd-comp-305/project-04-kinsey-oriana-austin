@@ -1,0 +1,19 @@
+package edu.sandiego.comp305;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class IncidentTest {
+
+    private static final String ID = "INC-001";
+
+    private static final String ENTITY = "ip:10.0.0.5";
+
+    @Test
+    void returnCorrectId() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        assertEquals(ID, incident.getId());
+    }
+}

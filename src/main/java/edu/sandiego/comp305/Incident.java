@@ -4,6 +4,16 @@ import java.util.List;
 
 public class Incident {
 
+    private final String id;
+
+    public Incident(final String id, final String entity) {
+        this.id = id;
+    }
+
+    public String getId() {
+        return id;
+    }
+
     public void addAlert(final Alert alert) {
         throw new UnsupportedOperationException("Not implemented yet");
     }
