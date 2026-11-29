@@ -13,7 +13,7 @@ public abstract class WindowedRule implements DetectionRule {
 
     private final int threshold;
 
-    private final Map<String, Deque<Instant>> eventTimes = new HashMap<>();
+    private final Map<String, Deque<Instant>> recentEntries = new HashMap<>();
 
     protected WindowedRule(final int windowSeconds, final int threshold) {
         this.windowSeconds = validatePositive(windowSeconds, "windowSeconds");
@@ -47,16 +47,16 @@ public abstract class WindowedRule implements DetectionRule {
         }
         final Instant now = entry.getTimestamp();
         final Instant cutoff = now.minusSeconds(windowSeconds);
-        final Deque<Instant> times = eventTimes.computeIfAbsent(
+        final Deque<LogEntry> entries = recentEntries.computeIfAbsent(
                 groupKey(entry), key -> new ArrayDeque<>());
 
-        while (!times.isEmpty() && times.peekFirst().isBefore(cutoff)) {
-            times.removeFirst();
+        while (!entries.isEmpty() && entries.peekFirst().getTimestamp().isBefore(cutoff)) {
+            entries.removeFirst();
         }
-        times.addLast(now);
+        entries.addLast(entry);
 
-        if (times.size() >= threshold) {
-            times.clear();
+        if (countIn(List.copyOf(entries)) >= threshold) {
+            entries.clear();
             return List.of(buildAlert(entry));
         }
         return List.of();
@@ -78,5 +78,9 @@ public abstract class WindowedRule implements DetectionRule {
 
     protected String groupKey(final LogEntry entry) {
         return entry.getSourceIp();
+    }
+
+    protected int countIn(final List<LogEntry> window) {
+        return window.size();
     }
 }
