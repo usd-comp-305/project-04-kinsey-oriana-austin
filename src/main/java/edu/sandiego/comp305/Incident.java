@@ -33,7 +33,10 @@ public class Incident {
         Objects.requireNonNull(alert, "alert is required");
 
         alerts.add(alert);
-        severity = alert.getSeverity();
+
+        if (alert.getSeverity().compareTo(severity) > 0) {
+            severity = alert.getSeverity();
+        }
     }
 
     public void advance() {
