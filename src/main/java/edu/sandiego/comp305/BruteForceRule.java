@@ -1,5 +1,7 @@
 package edu.sandiego.comp305;
 
+import java.util.Objects;
+
 public final class BruteForceRule extends WindowedRule {
 
     public static final String KNOWN_BAD_IP_TAG = "KNOWN_BAD_IP";
@@ -18,7 +20,7 @@ public final class BruteForceRule extends WindowedRule {
                           final int windowSeconds,
                           final int threshold) {
         super(windowSeconds, threshold);
-        this.target = target;
+        this.target = Objects.requireNonNull(target, "target is required");
     }
 
     @Override

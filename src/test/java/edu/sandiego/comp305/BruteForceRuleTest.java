@@ -174,6 +174,13 @@ class BruteForceRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void rejectsANullTarget() {
+        assertThrows(
+                NullPointerException.class,
+                () -> new BruteForceRule(null, WINDOW_SECONDS, THRESHOLD));
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
