@@ -53,3 +53,4 @@ public final class Alert {
         return time;
     }
 }
+
