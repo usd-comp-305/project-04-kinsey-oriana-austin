@@ -17,4 +17,8 @@ public class ProfileStore {
 
         return profiles.computeIfAbsent(entity, key -> new EntityProfile());
     }
+
+    public static String createIpKey(final String ip) {
+        return "ip:" + ip;
+    }
 }

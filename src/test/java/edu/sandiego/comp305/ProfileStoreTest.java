@@ -19,6 +19,8 @@ public class ProfileStoreTest {
 
     private static final String USER_ENTITY = "user:10.0.0.5";
 
+    private static final String IP = "10.0.0.5";
+
     private static final int PORT = 44;
 
     @Test
@@ -138,5 +140,10 @@ public class ProfileStoreTest {
 
         assertThrows(IllegalArgumentException.class, () ->
                 store.getProfile("  "));
+    }
+
+    @Test
+    void createPrefixedEntity() {
+        assertEquals(ENTITY, ProfileStore.createIpKey(IP));
     }
 }
