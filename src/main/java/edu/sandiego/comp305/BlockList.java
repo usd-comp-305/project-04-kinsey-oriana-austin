@@ -2,6 +2,7 @@ package edu.sandiego.comp305;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Objects;
 
 public class BlockList {
 
@@ -12,6 +13,7 @@ public class BlockList {
     }
 
     public void block(final String ip) {
+        Objects.requireNonNull(ip, "ip is required");
         blockedIps.add(ip);
     }
 

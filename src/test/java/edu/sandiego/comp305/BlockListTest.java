@@ -3,6 +3,7 @@ package edu.sandiego.comp305;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class BlockListTest {
     private static final String IP = "10.0.0.5";
@@ -35,6 +36,11 @@ public class BlockListTest {
         blockList.block(IP);
 
         assertFalse(blockList.isBlocked("10.0.0.6"));
+    }
+
+    @Test
+    void blockRejectsNullIp() {
+        assertThrows(NullPointerException.class, () -> blockList.block(null));
     }
 
 }
