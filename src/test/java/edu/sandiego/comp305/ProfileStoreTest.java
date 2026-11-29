@@ -21,6 +21,8 @@ public class ProfileStoreTest {
 
     private static final String IP = "10.0.0.5";
 
+    private static final String USERNAME = "10.0.0.5";
+
     private static final int PORT = 44;
 
     @Test
@@ -145,5 +147,10 @@ public class ProfileStoreTest {
     @Test
     void createPrefixedEntity() {
         assertEquals(ENTITY, ProfileStore.createIpKey(IP));
+    }
+
+    @Test
+    void createPrefixedUserKey() {
+        assertEquals(USER_ENTITY, ProfileStore.createUserKey(USERNAME));
     }
 }

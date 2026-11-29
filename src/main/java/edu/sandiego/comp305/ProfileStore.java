@@ -21,4 +21,8 @@ public class ProfileStore {
     public static String createIpKey(final String ip) {
         return "ip:" + ip;
     }
+
+    public static String createUserKey(final String username) {
+        return "user:" + username;
+    }
 }
