@@ -21,6 +21,10 @@ public class ProfileStore {
     public static String createIpKey(final String ip) {
         Objects.requireNonNull(ip, "ip is required");
 
+        if (ip.isBlank()) {
+            throw new IllegalArgumentException("ip cannot be blank");
+        }
+
         return "ip:" + ip;
     }
 
