@@ -21,9 +21,14 @@ public class Incident {
             throw new IllegalArgumentException("id cannot be blank");
         }
 
+        Objects.requireNonNull(entity, "entity is required");
+
+        if (entity.isBlank()) {
+            throw new IllegalArgumentException("entity cannot be blank");
+        }
+
         this.id = id;
-        this.entity = Objects.requireNonNull(
-                entity, "entity is required");
+        this.entity = entity;
     }
 
     public String getId() {
