@@ -6,6 +6,14 @@ public final class BruteForceRule extends WindowedRule {
 
     private final Target target;
 
+    private static final int DEFAULT_WINDOW_SECONDS = 60;
+
+    private static final int DEFAULT_THRESHOLD = 5;
+
+    public BruteForceRule(final Target target) {
+        this(target, DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
+    }
+
     public BruteForceRule(final Target target,
                           final int windowSeconds,
                           final int threshold) {

@@ -149,6 +149,19 @@ class BruteForceRuleTest {
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void defaultsToFiveFailuresWithinSixtySeconds() {
+        final List<Alert> alerts = evaluateAll(
+                new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
+                failure(IP, USER, 0),
+                failure(IP, USER, 10),
+                failure(IP, USER, 20),
+                failure(IP, USER, 30),
+                failure(IP, USER, 40));
+
+        assertEquals(1, alerts.size());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
