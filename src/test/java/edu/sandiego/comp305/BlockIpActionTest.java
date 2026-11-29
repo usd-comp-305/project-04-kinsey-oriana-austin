@@ -40,4 +40,10 @@ class BlockIpActionTest {
     void constructorRejectsNullBlockList() {
         assertThrows(NullPointerException.class, () -> new BlockIpAction(null, IP));
     }
+
+    @Test
+    void constructorRejectsNullIp() {
+        assertThrows(NullPointerException.class,
+                () -> new BlockIpAction(blockList, null));
+    }
 }

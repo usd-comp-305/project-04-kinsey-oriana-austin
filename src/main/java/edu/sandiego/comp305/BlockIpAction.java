@@ -11,8 +11,7 @@ public class BlockIpAction implements ResponseAction {
     public BlockIpAction(final BlockList blockList, final String ip) {
         this.blockList = Objects.requireNonNull(
                 blockList, "block list is required");
-        this.ip = ip;
-    }
+        this.ip = Objects.requireNonNull(ip, "ip is required");    }
 
     @Override
     public void undo() {
