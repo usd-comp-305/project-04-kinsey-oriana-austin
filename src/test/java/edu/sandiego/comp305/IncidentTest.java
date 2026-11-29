@@ -98,4 +98,10 @@ public class IncidentTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new Incident(ID, "  "));
     }
+
+    @Test
+    void rejectEmptyId() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Incident("", ENTITY));
+    }
 }
