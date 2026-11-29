@@ -181,6 +181,14 @@ class BruteForceRuleTest {
                 () -> new BruteForceRule(null, WINDOW_SECONDS, THRESHOLD));
     }
 
+    @Test
+    void rejectsAZeroThreshold() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new BruteForceRule(
+                        BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, 0));
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
