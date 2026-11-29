@@ -60,6 +60,17 @@ class BruteForceRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void countsEachSourceIpSeparatelyWhenGroupedByIp() {
+        final List<Alert> alerts = evaluateAll(
+                byIp(),
+                failure("10.0.0.1", USER, 0),
+                failure("10.0.0.2", USER, 10),
+                failure("10.0.0.3", USER, 20));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
