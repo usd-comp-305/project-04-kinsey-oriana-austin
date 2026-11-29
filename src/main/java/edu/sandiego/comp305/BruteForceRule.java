@@ -19,7 +19,7 @@ public final class BruteForceRule extends WindowedRule {
 
     @Override
     public String getName() {
-        return "BruteForce";
+        return "BruteForce (" + target.label() + ")";
     }
 
     @Override
@@ -40,18 +40,27 @@ public final class BruteForceRule extends WindowedRule {
     }
 
     public static enum Target {
-        SOURCE_IP {
+        SOURCE_IP("source IP") {
             @Override
             String keyOf(final LogEntry entry) {
                 return entry.getSourceIp();
             }
         },
-        USERNAME {
+        USERNAME("username") {
             @Override
             String keyOf(final LogEntry entry) {
                 return entry.getUsername();
             }
         };
+        private final String label;
+
+        Target(final String label) {
+            this.label = label;
+        }
+
+        String label() {
+            return label;
+        }
 
         abstract String keyOf(LogEntry entry);
     }
