@@ -39,6 +39,17 @@ class BruteForceRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void doesNotAlertWhenFailuresSpreadBeyondTheWindow() {
+        final List<Alert> alerts = evaluateAll(
+                byIp(),
+                failure(IP, USER, 0),
+                failure(IP, USER, 30),
+                failure(IP, USER, 61));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
