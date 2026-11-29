@@ -2,6 +2,7 @@ package edu.sandiego.comp305;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Incident {
 
@@ -14,7 +15,7 @@ public class Incident {
     private IncidentState state = new NewState();
 
     public Incident(final String id, final String entity) {
-        this.id = id;
+        this.id = Objects.requireNonNull(id, "id is required");
         this.entity = entity;
     }
 

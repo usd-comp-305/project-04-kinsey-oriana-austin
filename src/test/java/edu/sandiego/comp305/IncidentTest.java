@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.time.Instant;
 import java.util.List;
 
@@ -72,5 +73,11 @@ public class IncidentTest {
 
         assertEquals(List.of(firstAlert, secondAlert),
                 incident.getAlerts());
+    }
+
+    @Test
+    void rejectNullId() {
+        assertThrows(NullPointerException.class, () ->
+                new Incident(null, ENTITY));
     }
 }
