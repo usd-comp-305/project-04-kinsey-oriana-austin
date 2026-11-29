@@ -31,7 +31,9 @@ public class Incident {
 
     public void addAlert(final Alert alert) {
         Objects.requireNonNull(alert, "alert is required");
+
         alerts.add(alert);
+        severity = alert.getSeverity();
     }
 
     public void advance() {

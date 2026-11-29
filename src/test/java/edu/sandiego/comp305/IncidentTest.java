@@ -155,4 +155,15 @@ public class IncidentTest {
 
         assertEquals(Severity.LOW, incident.getSeverity());
     }
+
+    @Test
+    void increaseSeverityWhenAddingHigherSeverityAlert() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        incident.addAlert(alert);
+
+        assertEquals(Severity.HIGH, incident.getSeverity());
+    }
 }
