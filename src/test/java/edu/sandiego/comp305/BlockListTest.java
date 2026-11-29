@@ -43,4 +43,9 @@ public class BlockListTest {
         assertThrows(NullPointerException.class, () -> blockList.block(null));
     }
 
+    @Test
+    void blockRejectsBlankIp() {
+        assertThrows(IllegalArgumentException.class, () -> blockList.block("  "));
+    }
+
 }

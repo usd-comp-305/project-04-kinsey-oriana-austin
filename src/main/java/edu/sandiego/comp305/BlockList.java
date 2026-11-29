@@ -13,8 +13,15 @@ public class BlockList {
     }
 
     public void block(final String ip) {
+        blockedIps.add(validateIp(ip));
+    }
+
+    private static String validateIp(final String ip) {
         Objects.requireNonNull(ip, "ip is required");
-        blockedIps.add(ip);
+        if (ip.isBlank()) {
+            throw new IllegalArgumentException("ip cannot be blank");
+        }
+        return ip;
     }
 
     public void unblock(final String ip) {
