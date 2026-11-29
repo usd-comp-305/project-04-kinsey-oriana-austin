@@ -1,32 +1,35 @@
 package edu.sandiego.comp305;
 
-public class BruteForceRule extends WindowedRule {
-    private static final int DEFAULT_WINDOW_SECONDS = 60;
+public final class BruteForceRule extends WindowedRule {
 
-    private static final int DEFAULT_THRESHOLD = 5;
-
-    public BruteForceRule() {
-        this(DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
-    }
-
-    public BruteForceRule(final int windowSeconds, final int threshold) {
+    public BruteForceRule(final Target target,
+                          final int windowSeconds,
+                          final int threshold) {
         super(windowSeconds, threshold);
     }
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "BruteForce";
     }
 
     @Override
     protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return true;
     }
 
     @Override
     protected Alert buildAlert(final LogEntry entry) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new Alert(
+                getName(),
+                Severity.HIGH,
+                entry.getSourceIp(),
+                entry.getTimestamp());
+    }
+
+    public static enum Target {
+        SOURCE_IP
     }
 }

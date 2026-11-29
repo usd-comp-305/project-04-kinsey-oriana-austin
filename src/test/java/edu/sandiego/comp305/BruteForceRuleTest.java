@@ -1,0 +1,36 @@
+package edu.sandiego.comp305;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static edu.sandiego.comp305.LogEntries.evaluateAll;
+import static edu.sandiego.comp305.LogEntries.failure;
+import static org.junit.jupiter.api.Assertions.*;
+
+class BruteForceRuleTest {
+
+    private static final String IP = "10.0.0.5";
+
+    private static final String USER = "alice";
+
+    private static final int WINDOW_SECONDS = 60;
+
+    private static final int THRESHOLD = 3;
+
+    @Test
+    void alertsWhenThresholdFailuresComeFromOneIpInsideTheWindow() {
+        final List<Alert> alerts = evaluateAll(
+                byIp(),
+                failure(IP, USER, 0),
+                failure(IP, USER, 20),
+                failure(IP, USER, 40));
+
+        assertEquals(1, alerts.size());
+    }
+
+    private static BruteForceRule byIp() {
+        return new BruteForceRule(
+                BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
+    }
+}

@@ -13,7 +13,8 @@ public abstract class WindowedRule implements DetectionRule {
 
     private final int threshold;
 
-    private final Map<String, Deque<Instant>> recentEntries = new HashMap<>();
+    private final Map<String, Deque<LogEntry>> recentEntries =
+            new HashMap<>();
 
     protected WindowedRule(final int windowSeconds, final int threshold) {
         this.windowSeconds = validatePositive(windowSeconds, "windowSeconds");
@@ -24,7 +25,7 @@ public abstract class WindowedRule implements DetectionRule {
     @SuppressWarnings("removal")
     protected final void finalize() {
         // Intentionally empty: stops subclasses from adding a
-        // finalizer, which keeps a half-built object (constant threw)
+        // finalizer, which keeps a half-built object (constructor threw)
         // from escaping.
     }
 
@@ -50,7 +51,8 @@ public abstract class WindowedRule implements DetectionRule {
         final Deque<LogEntry> entries = recentEntries.computeIfAbsent(
                 groupKey(entry), key -> new ArrayDeque<>());
 
-        while (!entries.isEmpty() && entries.peekFirst().getTimestamp().isBefore(cutoff)) {
+        while (!entries.isEmpty()
+                && entries.peekFirst().getTimestamp().isBefore(cutoff)) {
             entries.removeFirst();
         }
         entries.addLast(entry);
