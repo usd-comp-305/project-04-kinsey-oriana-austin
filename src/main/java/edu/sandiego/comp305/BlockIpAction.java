@@ -1,19 +1,32 @@
 package edu.sandiego.comp305;
 
-public class BlockIpAction implements ResponseAction {
+import java.util.Objects;
 
-    @Override
-    public void execute(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+public final class BlockIpAction implements ResponseAction {
+
+    private final BlockList blockList;
+
+    private final String ip;
+
+    public BlockIpAction(final BlockList blockList, final String ip) {
+        this.blockList = Objects.requireNonNull(
+                blockList, "block list is required");
+        this.ip = Objects.requireNonNull(ip, "ip is required");
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        blockList.unblock(ip);
     }
 
     @Override
     public String describe() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Block IP " + ip;
+    }
+
+    @Override
+    public void execute(final Incident incident) {
+        blockList.block(ip);
     }
 }
+
