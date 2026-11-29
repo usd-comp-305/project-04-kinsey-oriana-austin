@@ -162,6 +162,18 @@ class BruteForceRuleTest {
         assertEquals(1, alerts.size());
     }
 
+    @Test
+    void fourFailuresDoNotTripTheDefaultThreshold() {
+        final List<Alert> alerts = evaluateAll(
+                new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
+                failure(IP, USER, 0),
+                failure(IP, USER, 10),
+                failure(IP, USER, 20),
+                failure(IP, USER, 30));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static BruteForceRule byIp() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
