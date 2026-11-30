@@ -236,4 +236,20 @@ public class IncidentTest {
 
         assertEquals(List.of(alert), incident.getAlerts());
     }
+
+    @Test
+    void storeSeparateAlertsFromSameRule() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert firstAlert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY,
+                        TIME.plusSeconds(1));
+
+        incident.addAlert(firstAlert);
+        incident.addAlert(secondAlert);
+
+        assertEquals(List.of(firstAlert, secondAlert),
+                incident.getAlerts());
+    }
 }
