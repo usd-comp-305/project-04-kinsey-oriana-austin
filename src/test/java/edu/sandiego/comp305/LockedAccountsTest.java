@@ -9,6 +9,8 @@ public class LockedAccountsTest {
 
     private static final String USER = "michelle";
 
+    private static final String OTHER_USER = "bob";
+
     private final LockedAccounts lockedAccounts = new LockedAccounts();
 
     @Test
@@ -30,5 +32,12 @@ public class LockedAccountsTest {
         lockedAccounts.unlock(USER);
 
         assertFalse(lockedAccounts.isLocked(USER));
+    }
+
+    @Test
+    void lockingAUserDoesNotLockAnother() {
+        lockedAccounts.lock(USER);
+
+        assertFalse(lockedAccounts.isLocked(OTHER_USER));
     }
 }
