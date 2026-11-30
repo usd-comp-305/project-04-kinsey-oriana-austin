@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class LockedAccountsTest {
 
@@ -39,5 +40,11 @@ public class LockedAccountsTest {
         lockedAccounts.lock(USER);
 
         assertFalse(lockedAccounts.isLocked(OTHER_USER));
+    }
+
+    @Test
+    void lockRejectsNullUsername() {
+        assertThrows(NullPointerException.class,
+                () -> lockedAccounts.lock(null));
     }
 }

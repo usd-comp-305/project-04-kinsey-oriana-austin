@@ -2,6 +2,7 @@ package edu.sandiego.comp305;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Objects;
 
 public class LockedAccounts {
 
@@ -12,10 +13,12 @@ public class LockedAccounts {
     }
 
     public void lock(final String username) {
+        Objects.requireNonNull(username, "username is required");
         lockedUsers.add(username);
     }
 
     public void unlock(final String username) {
         lockedUsers.remove(username);
     }
+
 }
