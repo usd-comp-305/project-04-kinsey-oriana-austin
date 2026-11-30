@@ -29,9 +29,9 @@ public final class Alert {
             final String value, final String fieldName) {
         Objects.requireNonNull(value, fieldName + " is required");
 
-        if (value.isEmpty()) {
+        if (value.isBlank()) {
             throw new IllegalArgumentException(
-                    fieldName + " cannot be empty");
+                    fieldName + " cannot be cannot");
         }
 
         return value;
