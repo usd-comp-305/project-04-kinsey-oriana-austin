@@ -14,9 +14,9 @@ public class IncidentTest {
 
     private static final String ID = "INC-001";
 
-    private static final String ENTITY = "ip:10.0.0.5";
+    private static final String ENTITY = "10.0.0.5";
 
-    private static final String OTHER_ENTITY = "ip:10.0.0.6";
+    private static final String OTHER_ENTITY = "10.0.0.6";
 
     private static final String RULE_NAME = "BruteForce";
 
