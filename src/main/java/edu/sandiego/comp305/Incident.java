@@ -43,8 +43,10 @@ public final class Incident {
                     "alert entity does not match incident entity");
         }
 
-        alerts.add(alert);
-        updateSeverity(alert);
+        if (!alerts.contains(alert)) {
+            alerts.add(alert);
+            updateSeverity(alert);
+        }
     }
 
     public void advance() {

@@ -224,4 +224,16 @@ public class IncidentTest {
         assertTrue(incident.getAlerts().isEmpty());
         assertEquals(Severity.LOW, incident.getSeverity());
     }
+
+    @Test
+    void doesNotStoreDuplicateAlerts() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        incident.addAlert(alert);
+        incident.addAlert(alert);
+
+        assertEquals(List.of(alert), incident.getAlerts());
+    }
 }
