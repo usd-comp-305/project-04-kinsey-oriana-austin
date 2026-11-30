@@ -1,10 +1,9 @@
 package edu.sandiego.comp305;
 
-
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LockedAccountsTest {
 
@@ -33,4 +32,3 @@ public class LockedAccountsTest {
         assertFalse(lockedAccounts.isLocked(USER));
     }
 }
-
