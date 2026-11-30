@@ -14,6 +14,9 @@ public class LockedAccounts {
 
     public void lock(final String username) {
         Objects.requireNonNull(username, "username is required");
+        if (username.isBlank()) {
+            throw new IllegalArgumentException("username cannot be blank");
+        }
         lockedUsers.add(username);
     }
 

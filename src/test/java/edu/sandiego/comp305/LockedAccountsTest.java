@@ -47,4 +47,10 @@ public class LockedAccountsTest {
         assertThrows(NullPointerException.class,
                 () -> lockedAccounts.lock(null));
     }
+
+    @Test
+    void locksAndRejectsBlankUsername() {
+        assertThrows(IllegalArgumentException.class,
+                () -> lockedAccounts.lock("  "));
+    }
 }
