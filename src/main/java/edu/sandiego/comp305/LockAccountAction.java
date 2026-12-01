@@ -11,8 +11,9 @@ public final class LockAccountAction implements ResponseAction {
     public LockAccountAction(
             final LockedAccounts lockedAccounts, final String username) {
         this.lockedAccounts = Objects.requireNonNull(
-                lockedAccounts, "locked account is required here");
-        this.username = username;
+                lockedAccounts, "locked account is required");
+        this.username = Objects.requireNonNull(
+                username, "username is required");
     }
 
     @Override
