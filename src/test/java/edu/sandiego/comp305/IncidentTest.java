@@ -262,4 +262,15 @@ public class IncidentTest {
         assertInstanceOf(InvestigatingState.class,
                 incident.getState());
     }
+
+    @Test
+    void advanceToContainedState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advance();
+        incident.advance();
+
+        assertInstanceOf(ContainedState.class,
+                incident.getState());
+    }
 }
