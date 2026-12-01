@@ -49,7 +49,7 @@ public final class Incident {
         }
     }
 
-    public void advance() {
+    public void advanceState() {
         state = state.next(this);
     }
 

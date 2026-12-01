@@ -258,7 +258,7 @@ public class IncidentTest {
     void advanceToInvestigatingState() {
         final Incident incident = new Incident(ID, ENTITY);
 
-        incident.advance();
+        incident.advanceState();
 
         assertInstanceOf(InvestigatingState.class,
                 incident.getState());
@@ -268,8 +268,8 @@ public class IncidentTest {
     void advanceToContainedState() {
         final Incident incident = new Incident(ID, ENTITY);
 
-        incident.advance();
-        incident.advance();
+        incident.advanceState();
+        incident.advanceState();
 
         assertInstanceOf(ContainedState.class,
                 incident.getState());
@@ -279,9 +279,9 @@ public class IncidentTest {
     void advanceToResolvedState() {
         final Incident incident = new Incident(ID, ENTITY);
 
-        incident.advance();
-        incident.advance();
-        incident.advance();
+        incident.advanceState();
+        incident.advanceState();
+        incident.advanceState();
 
         assertInstanceOf(ResolvedState.class,
                 incident.getState());
@@ -291,11 +291,11 @@ public class IncidentTest {
     void stayInResolvedState() {
         final Incident incident = new Incident(ID, ENTITY);
 
-        incident.advance();
-        incident.advance();
-        incident.advance();
+        incident.advanceState();
+        incident.advanceState();
+        incident.advanceState();
         final IncidentState resolvedState = incident.getState();
-        incident.advance();
+        incident.advanceState();
 
         assertSame(resolvedState, incident.getState());
     }
@@ -307,7 +307,7 @@ public class IncidentTest {
                 new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
 
         incident.addAlert(alert);
-        incident.advance();
+        incident.advanceState();
 
         assertEquals(List.of(alert), incident.getAlerts());
         assertEquals(Severity.HIGH, incident.getSeverity());
