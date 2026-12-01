@@ -14,6 +14,6 @@ public class InvestigatingState implements IncidentState {
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Investigating";
     }
 }
