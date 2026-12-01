@@ -9,7 +9,7 @@ public class InvestigatingState implements IncidentState {
 
     @Override
     public boolean allowsResponse() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return true;
     }
 
     @Override
