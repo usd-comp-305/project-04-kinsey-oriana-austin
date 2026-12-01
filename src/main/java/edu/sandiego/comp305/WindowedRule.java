@@ -32,6 +32,7 @@ public abstract class WindowedRule implements DetectionRule {
         if (value <= 0) {
             throw new IllegalArgumentException(name + " must be positive");
         }
+
         return value;
     }
 
@@ -45,6 +46,7 @@ public abstract class WindowedRule implements DetectionRule {
         if (!countsTowardsWindowEntry(entry, profiles)) {
             return List.of();
         }
+
         final Instant now = entry.getTimestamp();
         final Instant cutoff = now.minusSeconds(windowSeconds);
         final Deque<Instant> times = eventTimes.computeIfAbsent(
@@ -59,6 +61,7 @@ public abstract class WindowedRule implements DetectionRule {
             times.clear();
             return List.of(buildAlert(entry));
         }
+
         return List.of();
     }
 
