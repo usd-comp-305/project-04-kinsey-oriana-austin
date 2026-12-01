@@ -1,6 +1,8 @@
 package edu.sandiego.comp305;
 
-public class LockAccountAction implements ResponseAction {
+import java.util.Objects;
+
+public final class LockAccountAction implements ResponseAction {
 
     private final LockedAccounts lockedAccounts;
 
@@ -8,7 +10,8 @@ public class LockAccountAction implements ResponseAction {
 
     public LockAccountAction(
             final LockedAccounts lockedAccounts, final String username) {
-        this.lockedAccounts = lockedAccounts;
+        this.lockedAccounts = Objects.requireNonNull(
+                lockedAccounts, "locked account is required here");
         this.username = username;
     }
 

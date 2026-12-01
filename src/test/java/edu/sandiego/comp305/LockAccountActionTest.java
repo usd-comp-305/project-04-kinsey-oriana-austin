@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class LockAccountActionTest {
 
@@ -34,5 +35,11 @@ class LockAccountActionTest {
         action.undo();
 
         assertFalse(lockedAccounts.isLocked(USER));
+    }
+
+    @Test
+    void rejectsNullLockedAccounts() {
+        assertThrows(NullPointerException.class,
+                () -> new LockAccountAction(null, USER));
     }
 }
