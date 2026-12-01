@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class AlertTest {
+
     private static final String RULE_NAME = "BruteForce";
 
     private static final Severity SEVERITY = Severity.HIGH;
@@ -75,5 +76,17 @@ public class AlertTest {
     void rejectEmptyEntity() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Alert(RULE_NAME, SEVERITY, "", TIME));
+    }
+
+    @Test
+    void rejectBlankRuleName() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Alert("  ", SEVERITY, ENTITY, TIME));
+    }
+
+    @Test
+    void rejectBlankEntity() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Alert(RULE_NAME, SEVERITY, "  ", TIME));
     }
 }

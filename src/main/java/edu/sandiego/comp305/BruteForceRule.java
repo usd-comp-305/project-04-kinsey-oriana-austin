@@ -1,7 +1,5 @@
 package edu.sandiego.comp305;
 
-import java.util.Objects;
-
 public final class BruteForceRule extends WindowedRule {
 
     private static final int DEFAULT_WINDOW_SECONDS = 60;
