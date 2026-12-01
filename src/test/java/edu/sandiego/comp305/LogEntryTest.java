@@ -6,9 +6,15 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 class LogEntryTest {
+
     private static final int PORT = 22;
 
     private static final String IP = "10.0.0.5";
@@ -33,7 +39,7 @@ class LogEntryTest {
     @Test
     void returnsSourceIpItWasCreatedWith() {
         final LogEntry entry = new LogEntry(TIME, IP, USER, TYPE, PORT);
-        assertEquals("10.0.0.5", entry.getSourceIp());
+        assertEquals("10.0.0.5", entry.getSourceIP());
     }
 
     @Test
@@ -184,7 +190,7 @@ class LogEntryTest {
 
         assertAll(
                 () -> assertEquals(TIME, tagged.getTimestamp()),
-                () -> assertEquals(IP, tagged.getSourceIp()),
+                () -> assertEquals(IP, tagged.getSourceIP()),
                 () -> assertEquals(USER, tagged.getUsername()),
                 () -> assertEquals(TYPE, tagged.getEventType()),
                 () -> assertEquals(PORT, tagged.getPort()));

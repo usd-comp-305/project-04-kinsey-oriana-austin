@@ -26,7 +26,7 @@ class WindowedRuleTest {
                 return new Alert(
                         getName(),
                         Severity.MEDIUM,
-                        entry.getSourceIp(),
+                        entry.getSourceIP(),
                         entry.getTimestamp());
             }
 
@@ -258,7 +258,7 @@ class WindowedRuleTest {
     @Test
     void uncountedEntriesDoNotAddToTheThreshold() {
         final List<Alert> alerts = evaluateAll(
-                createFailureRule(60, 3, LogEntry::getSourceIp),
+                createFailureRule(60, 3, LogEntry::getSourceIP),
                 failure("10.0.0.1", "alice", 0),
                 failure("10.0.0.1", "alice", 10),
                 success("10.0.0.1", "alice", 20));
@@ -287,7 +287,7 @@ class WindowedRuleTest {
                 return new Alert(
                         getName(),
                         Severity.MEDIUM,
-                        entry.getSourceIp(),
+                        entry.getSourceIP(),
                         entry.getTimestamp());
             }
 

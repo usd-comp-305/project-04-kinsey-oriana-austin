@@ -29,7 +29,7 @@ public class IncidentTest {
     void returnCorrectId() {
         final Incident incident = new Incident(ID, ENTITY);
 
-        assertEquals(ID, incident.getId());
+        assertEquals(ID, incident.getID());
     }
 
     @Test

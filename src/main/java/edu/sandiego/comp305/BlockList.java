@@ -6,28 +6,27 @@ import java.util.Objects;
 
 public class BlockList {
 
-    private final Set<String> blockedIps = new HashSet<>();
+    private final Set<String> blockedIPs = new HashSet<>();
 
-    public boolean isBlocked(final String ip) {
-        return blockedIps.contains(ip);
+    public boolean isBlocked(final String IP) {
+        return blockedIPs.contains(IP);
     }
 
     public void block(final String ip) {
-        blockedIps.add(validateIp(ip));
+        blockedIPs.add(validateIp(ip));
     }
 
-    private static String validateIp(final String ip) {
-        Objects.requireNonNull(ip, "ip is required");
-        if (ip.isBlank()) {
-            throw new IllegalArgumentException("ip cannot be blank");
+    private static String validateIp(final String IP) {
+        Objects.requireNonNull(IP, "IP is required");
+
+        if (IP.isBlank()) {
+            throw new IllegalArgumentException("IP cannot be blank");
         }
-        return ip;
+
+        return IP;
     }
 
-    public void unblock(final String ip) {
-        blockedIps.remove(ip);
+    public void unblock(final String IP) {
+        blockedIPs.remove(IP);
     }
-
-
-
 }

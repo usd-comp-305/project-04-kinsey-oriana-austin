@@ -4,7 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AuthLogParserTest {
 
@@ -25,7 +26,7 @@ class AuthLogParserTest {
     void parsesSourceIp() {
         final LogEntry entry = parser.parse(VALID_LINE).orElseThrow();
 
-        assertEquals("10.0.0.5", entry.getSourceIp());
+        assertEquals("10.0.0.5", entry.getSourceIP());
     }
 
     @Test
@@ -149,6 +150,6 @@ class AuthLogParserTest {
                 "2026-12-01T10:15:30Z 255.255.255.255 alice LOGIN_FAILURE 22")
                 .orElseThrow();
 
-        assertEquals("255.255.255.255", entry.getSourceIp());
+        assertEquals("255.255.255.255", entry.getSourceIP());
     }
 }

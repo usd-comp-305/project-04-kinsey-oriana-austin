@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EntityProfileTest {
+
     private static final int PORT = 44;
 
     private static final int OTHER_PORT = 444;

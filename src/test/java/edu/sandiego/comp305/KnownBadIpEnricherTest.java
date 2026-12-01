@@ -1,10 +1,15 @@
 package edu.sandiego.comp305;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
-import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class KnownBadIpEnricherTest {
 
@@ -42,7 +47,7 @@ class KnownBadIpEnricherTest {
         assertTrue(result.getTags().
                 contains(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
         assertEquals(timestamp, result.getTimestamp());
-        assertEquals("192.168.1.50", result.getSourceIp());
+        assertEquals("192.168.1.50", result.getSourceIP());
         assertEquals("alice", result.getUsername());
         assertEquals(EventType.LOGIN_FAILURE, result.getEventType());
         assertEquals(22, result.getPort());
