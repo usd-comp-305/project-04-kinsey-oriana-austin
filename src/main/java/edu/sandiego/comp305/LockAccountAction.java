@@ -19,7 +19,7 @@ public class LockAccountAction implements ResponseAction {
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        lockedAccounts.unlock(username);
     }
 
     @Override
