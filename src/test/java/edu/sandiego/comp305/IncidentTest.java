@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class IncidentTest {
 
@@ -284,5 +285,18 @@ public class IncidentTest {
 
         assertInstanceOf(ResolvedState.class,
                 incident.getState());
+    }
+
+    @Test
+    void stayInResolvedState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advance();
+        incident.advance();
+        incident.advance();
+        final IncidentState resolvedState = incident.getState();
+        incident.advance();
+
+        assertSame(resolvedState, incident.getState());
     }
 }
