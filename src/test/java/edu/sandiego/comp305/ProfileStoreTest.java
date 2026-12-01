@@ -25,6 +25,12 @@ public class ProfileStoreTest {
 
     private static final int PORT = 44;
 
+    private static final int NO_FAILED_LOGINS = 0;
+
+    private static final int EXPECTED_FAILED_LOGINS = 2;
+
+    private static final int NO_RISK_SCORE = 0;
+
     @Test
     void createProfileForNewEntity() {
         final ProfileStore store = new ProfileStore();
@@ -60,9 +66,9 @@ public class ProfileStoreTest {
 
         final EntityProfile profile = store.getProfile(ENTITY);
 
-        assertEquals(0, profile.getFailedLogins());
+        assertEquals(NO_RISK_SCORE, profile.getFailedLogins());
         assertTrue(profile.getPortsTouched().isEmpty());
-        assertEquals(0, profile.getRiskScore());
+        assertEquals(NO_FAILED_LOGINS, profile.getRiskScore());
     }
 
     @Test
@@ -76,7 +82,7 @@ public class ProfileStoreTest {
         final int expectedRiskScore = profile.getRiskScore();
         final EntityProfile retrievedProfile = store.getProfile(ENTITY);
 
-        assertEquals(2, retrievedProfile.getFailedLogins());
+        assertEquals(EXPECTED_FAILED_LOGINS, retrievedProfile.getFailedLogins());
         assertEquals(Set.of(PORT), retrievedProfile.getPortsTouched());
         assertEquals(expectedRiskScore, retrievedProfile.getRiskScore());
     }
@@ -90,9 +96,9 @@ public class ProfileStoreTest {
         firstProfile.recordFailedLogin();
         firstProfile.recordPort(PORT);
 
-        assertEquals(0, secondProfile.getFailedLogins());
+        assertEquals(NO_FAILED_LOGINS, secondProfile.getFailedLogins());
         assertTrue(secondProfile.getPortsTouched().isEmpty());
-        assertEquals(0, secondProfile.getRiskScore());
+        assertEquals(NO_RISK_SCORE, secondProfile.getRiskScore());
     }
 
     @Test
@@ -134,9 +140,9 @@ public class ProfileStoreTest {
         ipProfile.recordPort(PORT);
 
         assertNotSame(ipProfile, userProfile);
-        assertEquals(0, userProfile.getFailedLogins());
+        assertEquals(NO_FAILED_LOGINS, userProfile.getFailedLogins());
         assertTrue(userProfile.getPortsTouched().isEmpty());
-        assertEquals(0, userProfile.getRiskScore());
+        assertEquals(NO_RISK_SCORE, userProfile.getRiskScore());
     }
 
     @Test
