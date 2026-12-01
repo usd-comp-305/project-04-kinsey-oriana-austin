@@ -77,6 +77,6 @@ public abstract class WindowedRule implements DetectionRule {
     protected abstract Alert buildAlert(final LogEntry entry);
 
     protected String groupKey(final LogEntry entry) {
-        return entry.getSourceIp();
+        return entry.getSourceIP();
     }
 }

@@ -33,7 +33,7 @@ class LogEntryTest {
     @Test
     void returnsSourceIpItWasCreatedWith() {
         final LogEntry entry = new LogEntry(TIME, IP, USER, TYPE, PORT);
-        assertEquals("10.0.0.5", entry.getSourceIp());
+        assertEquals("10.0.0.5", entry.getSourceIP());
     }
 
     @Test
@@ -184,7 +184,7 @@ class LogEntryTest {
 
         assertAll(
                 () -> assertEquals(TIME, tagged.getTimestamp()),
-                () -> assertEquals(IP, tagged.getSourceIp()),
+                () -> assertEquals(IP, tagged.getSourceIP()),
                 () -> assertEquals(USER, tagged.getUsername()),
                 () -> assertEquals(TYPE, tagged.getEventType()),
                 () -> assertEquals(PORT, tagged.getPort()));

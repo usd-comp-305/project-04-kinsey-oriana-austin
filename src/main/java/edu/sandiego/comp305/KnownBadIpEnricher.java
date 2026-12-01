@@ -17,7 +17,7 @@ public class KnownBadIpEnricher implements Enricher {
     public LogEntry enrich(final LogEntry entry) {
         Objects.requireNonNull(entry, "entry is required");
 
-        if(badIPs.contains(entry.getSourceIp())) {
+        if(badIPs.contains(entry.getSourceIP())) {
             return entry.withTag(KNOWN_BAD_IP_TAG);
         }
 

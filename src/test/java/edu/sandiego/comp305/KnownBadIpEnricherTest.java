@@ -42,7 +42,7 @@ class KnownBadIpEnricherTest {
         assertTrue(result.getTags().
                 contains(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
         assertEquals(timestamp, result.getTimestamp());
-        assertEquals("192.168.1.50", result.getSourceIp());
+        assertEquals("192.168.1.50", result.getSourceIP());
         assertEquals("alice", result.getUsername());
         assertEquals(EventType.LOGIN_FAILURE, result.getEventType());
         assertEquals(22, result.getPort());
