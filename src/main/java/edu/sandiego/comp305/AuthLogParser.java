@@ -31,13 +31,17 @@ public class AuthLogParser implements LogParser {
         if (line == null || line.isBlank()) {
             return Optional.empty();
         }
+
         final String[] fields = line.trim().split("\\s+");
+
         if (fields.length != FIELD_COUNT) {
             return Optional.empty();
         }
+
         if (!isValidIp(fields[IP_INDEX])) {
             return Optional.empty();
         }
+
         return toEntry(fields);
     }
 
@@ -58,6 +62,7 @@ public class AuthLogParser implements LogParser {
         if (ABSENT.equals(field)) {
             return "";
         }
+
         return field;
     }
 
@@ -65,6 +70,7 @@ public class AuthLogParser implements LogParser {
         if (ABSENT.equals(field)) {
             return 0;
         }
+
         return Integer.parseInt(field);
     }
 
