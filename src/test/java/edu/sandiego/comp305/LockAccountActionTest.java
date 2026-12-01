@@ -11,6 +11,8 @@ class LockAccountActionTest {
 
     private static final String USER = "michelle";
 
+    private static final String ID = "INC-001";
+
     private final LockedAccounts lockedAccounts = new LockedAccounts();
 
     private final LockAccountAction action =
@@ -23,14 +25,14 @@ class LockAccountActionTest {
 
     @Test
     void executeLocksAccount() {
-        action.execute(new Incident());
+        action.execute(new Incident(ID,USER));
 
         assertTrue(lockedAccounts.isLocked(USER));
     }
 
     @Test
     void undoLockedAccount() {
-        action.execute(new Incident());
+        action.execute(new Incident(ID,USER));
 
         action.undo();
 
