@@ -252,4 +252,14 @@ public class IncidentTest {
         assertEquals(List.of(firstAlert, secondAlert),
                 incident.getAlerts());
     }
+
+    @Test
+    void advanceToInvestigatingState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advance();
+
+        assertInstanceOf(InvestigatingState.class,
+                incident.getState());
+    }
 }

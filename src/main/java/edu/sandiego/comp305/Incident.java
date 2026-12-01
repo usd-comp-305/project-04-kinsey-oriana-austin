@@ -50,7 +50,7 @@ public final class Incident {
     }
 
     public void advance() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        state = state.next(this);
     }
 
     public IncidentState getState() {
