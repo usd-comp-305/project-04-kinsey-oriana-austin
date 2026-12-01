@@ -14,7 +14,7 @@ public class LockAccountAction implements ResponseAction {
 
     @Override
     public void execute(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        lockedAccounts.lock(username);
     }
 
     @Override

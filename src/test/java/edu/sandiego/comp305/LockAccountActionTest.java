@@ -3,6 +3,7 @@ package edu.sandiego.comp305;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LockAccountActionTest {
 
@@ -16,5 +17,11 @@ class LockAccountActionTest {
     @Test
     void describeNamesTheLockedAccount() {
         assertEquals("Lock account michelle", action.describe());
+    }
+
+    @Test
+    void executeLocksAccount() {
+        action.execute(new Incident());
+        assertTrue(lockedAccounts.isLocked(USER));
     }
 }
