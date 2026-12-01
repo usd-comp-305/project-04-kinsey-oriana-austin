@@ -11,6 +11,8 @@ class BlockIpActionTest {
 
     private static final String IP = "10.0.0.5";
 
+    private static final String ID = "INC-001";
+
     private final BlockList blockList = new BlockList();
 
     private final BlockIpAction action = new BlockIpAction(blockList, IP);
@@ -22,14 +24,14 @@ class BlockIpActionTest {
 
     @Test
     void executeBlocksTheIp() {
-        action.execute(new Incident());
+        action.execute(new Incident(ID, IP));
 
         assertTrue(blockList.isBlocked(IP));
     }
 
     @Test
     void undoUnblocksTheIp() {
-        action.execute(new Incident());
+        action.execute(new Incident(ID, IP));
 
         action.undo();
 

@@ -76,4 +76,16 @@ public class AlertTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new Alert(RULE_NAME, SEVERITY, "", TIME));
     }
+
+    @Test
+    void rejectBlankRuleName() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Alert("  ", SEVERITY, ENTITY, TIME));
+    }
+
+    @Test
+    void rejectBlankEntity() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new Alert(RULE_NAME, SEVERITY, "  ", TIME));
+    }
 }
