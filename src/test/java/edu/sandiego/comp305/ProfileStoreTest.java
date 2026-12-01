@@ -82,7 +82,8 @@ public class ProfileStoreTest {
         final int expectedRiskScore = profile.getRiskScore();
         final EntityProfile retrievedProfile = store.getProfile(ENTITY);
 
-        assertEquals(EXPECTED_FAILED_LOGINS, retrievedProfile.getFailedLogins());
+        assertEquals(EXPECTED_FAILED_LOGINS,
+                retrievedProfile.getFailedLogins());
         assertEquals(Set.of(PORT), retrievedProfile.getPortsTouched());
         assertEquals(expectedRiskScore, retrievedProfile.getRiskScore());
     }
