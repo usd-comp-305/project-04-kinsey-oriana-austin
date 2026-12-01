@@ -14,10 +14,10 @@ public class ProfileStore {
         return profiles.computeIfAbsent(entity, key -> new EntityProfile());
     }
 
-    public static String createIpKey(final String ip) {
-        validateString(ip, "ip");
+    public static String createIpKey(final String IP) {
+        validateString(IP, "ip");
 
-        return "ip:" + ip;
+        return "ip:" + IP;
     }
 
     public static String createUserKey(final String username) {

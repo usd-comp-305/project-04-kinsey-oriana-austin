@@ -1,8 +1,8 @@
 package edu.sandiego.comp305;
 
-public class Main {
+public class Analyzer {
 
-    private Main() {
+    private Analyzer() {
     }
 
     public static void main(final String[] args) {

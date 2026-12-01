@@ -6,9 +6,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class LogEntry {
+
     private final Instant timestamp;
 
-    private final String sourceIp;
+    private final String sourceIP;
 
     private final String username;
 
@@ -20,11 +21,11 @@ public final class LogEntry {
 
     public LogEntry(
             final Instant timestamp,
-            final String sourceIp,
+            final String sourceIP,
             final String username,
             final EventType eventType,
             final int port) {
-        this(timestamp, sourceIp, username, eventType, port, Set.of());
+        this(timestamp, sourceIP, username, eventType, port, Set.of());
     }
 
     public LogEntry(
@@ -36,7 +37,7 @@ public final class LogEntry {
             final Set<String> tags) {
         this.timestamp = Objects.requireNonNull(
                 timestamp, "timestamp is required");
-        this.sourceIp = Objects.requireNonNull(
+        this.sourceIP = Objects.requireNonNull(
                 sourceIp, "source IP is required");
         this.username = Objects.requireNonNull(
                 username, "username is required");
@@ -51,8 +52,8 @@ public final class LogEntry {
         return timestamp;
     }
 
-    public String getSourceIp() {
-        return sourceIp;
+    public String getSourceIP() {
+        return sourceIP;
     }
 
     public String getUsername() {
@@ -73,11 +74,14 @@ public final class LogEntry {
 
     public LogEntry withTag(final String tag) {
         Objects.requireNonNull(tag, "tag is required");
+
         final Set<String> updateTags = new HashSet<>(this.tags);
+
         updateTags.add(tag);
+
         return new LogEntry(
                 this.timestamp,
-                this.sourceIp,
+                this.sourceIP,
                 this.username,
                 this.eventType,
                 this.port,
