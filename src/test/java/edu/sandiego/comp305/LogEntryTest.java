@@ -9,6 +9,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LogEntryTest {
+
     private static final int PORT = 22;
 
     private static final String IP = "10.0.0.5";
