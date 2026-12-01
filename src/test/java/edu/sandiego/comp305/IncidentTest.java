@@ -299,4 +299,17 @@ public class IncidentTest {
 
         assertSame(resolvedState, incident.getState());
     }
+
+    @Test
+    void advancingDoesNotChangeAlertsOrSeverity() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        incident.addAlert(alert);
+        incident.advance();
+
+        assertEquals(List.of(alert), incident.getAlerts());
+        assertEquals(Severity.HIGH, incident.getSeverity());
+    }
 }
