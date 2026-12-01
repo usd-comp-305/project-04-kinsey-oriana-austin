@@ -4,7 +4,7 @@ public class NewState implements IncidentState {
 
     @Override
     public IncidentState next(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new InvestigatingState();
     }
 
     @Override
