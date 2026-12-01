@@ -2,6 +2,16 @@ package edu.sandiego.comp305;
 
 public class LockAccountAction implements ResponseAction {
 
+    private final LockedAccounts lockedAccounts;
+
+    private final String username;
+
+    public LockAccountAction(
+            final LockedAccounts lockedAccounts, final String username) {
+        this.lockedAccounts = lockedAccounts;
+        this.username = username;
+    }
+
     @Override
     public void execute(final Incident incident) {
         throw new UnsupportedOperationException("Not implemented yet");
@@ -14,6 +24,6 @@ public class LockAccountAction implements ResponseAction {
 
     @Override
     public String describe() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Lock account " + username;
     }
 }
