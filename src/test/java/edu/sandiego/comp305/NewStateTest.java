@@ -3,6 +3,7 @@ package edu.sandiego.comp305;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class NewStateTest {
 
@@ -11,5 +12,12 @@ public class NewStateTest {
         final IncidentState state = new NewState();
 
         assertEquals("New", state.getName());
+    }
+
+    @Test
+    void doesNotAllowResponse() {
+        final IncidentState state = new NewState();
+
+        assertFalse(state.allowsResponse());
     }
 }
