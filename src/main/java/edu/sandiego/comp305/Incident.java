@@ -1,11 +1,52 @@
 package edu.sandiego.comp305;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class Incident {
+public final class Incident {
+
+    private final String id;
+
+    private final String entity;
+
+    private final List<Alert> alerts = new ArrayList<>();
+
+    private IncidentState state = new NewState();
+
+    private Severity severity = Severity.LOW;
+
+    public Incident(final String id, final String entity) {
+        this.id = validateString(id, "id");
+        this.entity = validateString(entity, "entity");
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getEntity() {
+        return entity;
+    }
+
+    private void updateSeverity(final Alert alert) {
+        if (alert.getSeverity().compareTo(severity) > 0) {
+            severity = alert.getSeverity();
+        }
+    }
 
     public void addAlert(final Alert alert) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Objects.requireNonNull(alert, "alert is required");
+
+        if (!entity.equals(alert.getEntity())) {
+            throw new IllegalArgumentException(
+                    "alert entity does not match incident entity");
+        }
+
+        if (!alerts.contains(alert)) {
+            alerts.add(alert);
+            updateSeverity(alert);
+        }
     }
 
     public void advance() {
@@ -13,14 +54,26 @@ public class Incident {
     }
 
     public IncidentState getState() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return state;
     }
 
     public Severity getSeverity() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return severity;
     }
 
     public List<Alert> getAlerts() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return List.copyOf(alerts);
+    }
+
+    private static String validateString(
+            final String value, final String fieldName) {
+        Objects.requireNonNull(value, fieldName + " is required");
+
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(
+                    fieldName + " cannot be blank");
+        }
+
+        return value;
     }
 }
