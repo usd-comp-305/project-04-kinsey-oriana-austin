@@ -1,6 +1,7 @@
 package edu.sandiego.comp305;
 
 public class BruteForceRule extends WindowedRule {
+
     private static final int DEFAULT_WINDOW_SECONDS = 60;
 
     private static final int DEFAULT_THRESHOLD = 5;

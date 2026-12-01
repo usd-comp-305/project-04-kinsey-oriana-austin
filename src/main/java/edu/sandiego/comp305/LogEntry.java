@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class LogEntry {
+
     private final Instant timestamp;
 
     private final String sourceIP;

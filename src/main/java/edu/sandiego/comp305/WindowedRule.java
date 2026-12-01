@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.HashMap;
 
 public abstract class WindowedRule implements DetectionRule {
+
     private final int windowSeconds;
 
     private final int threshold;
