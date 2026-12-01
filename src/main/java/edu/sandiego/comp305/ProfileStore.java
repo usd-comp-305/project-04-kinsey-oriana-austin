@@ -15,9 +15,9 @@ public class ProfileStore {
     }
 
     public static String createIpKey(final String IP) {
-        validateString(IP, "IP");
+        validateString(IP, "ip");
 
-        return "IP:" + IP;
+        return "ip:" + IP;
     }
 
     public static String createUserKey(final String username) {
