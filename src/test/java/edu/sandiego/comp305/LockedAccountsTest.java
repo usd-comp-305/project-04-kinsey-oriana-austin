@@ -53,4 +53,14 @@ public class LockedAccountsTest {
         assertThrows(IllegalArgumentException.class,
                 () -> lockedAccounts.lock("  "));
     }
+
+    @Test
+    void unlockingOneAccountDoesNotUnlockAnother () {
+        lockedAccounts.lock(USER);
+        lockedAccounts.lock(OTHER_USER);
+
+        lockedAccounts.unlock(USER);
+
+        assertTrue(lockedAccounts.isLocked(OTHER_USER));
+    }
 }
