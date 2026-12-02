@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 public class WatchlistTest {
     private static final String IP = "10.0.0.5";
 
+    private static final String OTHER_IP = "10.0.0.6";
+
     private final Watchlist watchlist = new Watchlist();
 
     @Test
@@ -29,5 +31,12 @@ public class WatchlistTest {
         watchlist.unwatch(IP);
 
         assertFalse(watchlist.isWatched(IP));
+    }
+
+    @Test
+    void watchingOneDoesntWatchAnother() {
+        watchlist.watch(IP);
+
+        assertFalse(watchlist.isWatched(OTHER_IP));
     }
 }
