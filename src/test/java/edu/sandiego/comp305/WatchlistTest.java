@@ -11,6 +11,6 @@ public class WatchlistTest {
 
     @Test
     void isEmptyWhenCreated () {
-        assertFalse(watchlist.isWatch(IP));
+        assertFalse(watchlist.isWatched(IP));
     }
 }
