@@ -49,7 +49,7 @@ public class LockedAccountsTest {
     }
 
     @Test
-    void locksAndRejectsBlankUsername() {
+    void lockRejectsBlankUsername() {
         assertThrows(IllegalArgumentException.class,
                 () -> lockedAccounts.lock("  "));
     }
