@@ -39,4 +39,14 @@ public class WatchlistTest {
 
         assertFalse(watchlist.isWatched(OTHER_IP));
     }
+
+    @Test
+    void unwatchingOneDoesntUnwatchAnother() {
+        watchlist.watch(IP);
+        watchlist.watch(OTHER_IP);
+
+        watchlist.unwatch(IP);
+
+        assertTrue(watchlist.isWatched(OTHER_IP));
+    }
 }
