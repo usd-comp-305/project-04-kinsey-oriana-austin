@@ -63,4 +63,10 @@ public class LockedAccountsTest {
 
         assertTrue(lockedAccounts.isLocked(OTHER_USER));
     }
+
+    @Test
+    void rejectsEmptyUsername() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new LockAccountAction(lockedAccounts, ""));
+    }
 }
