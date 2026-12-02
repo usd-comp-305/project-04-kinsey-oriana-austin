@@ -50,4 +50,10 @@ class LockAccountActionTest {
         assertThrows(NullPointerException.class,
                 () -> new LockAccountAction(lockedAccounts,null));
     }
+
+    @Test
+    void rejectsBlankUsername() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new LockAccountAction(lockedAccounts, " "));
+    }
 }

@@ -12,8 +12,11 @@ public final class LockAccountAction implements ResponseAction {
             final LockedAccounts lockedAccounts, final String username) {
         this.lockedAccounts = Objects.requireNonNull(
                 lockedAccounts, "locked account is required");
-        this.username = Objects.requireNonNull(
-                username, "username is required");
+        Objects.requireNonNull(username, "username is required");
+        if (username.isBlank()) {
+            throw new IllegalArgumentException("username cannot be blank");
+        }
+        this.username = username;
     }
 
     @Override
