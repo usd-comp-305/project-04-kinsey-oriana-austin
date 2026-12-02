@@ -10,4 +10,8 @@ public class Watchlist {
         return suspiciousEntries.contains(ip);
     }
 
+    public void watch(final String ip) {
+        suspiciousEntries.add(ip);
+    }
+
 }
