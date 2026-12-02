@@ -21,4 +21,13 @@ public class WatchlistTest {
 
         assertTrue(watchlist.isWatched(IP));
     }
+
+    @Test
+    void unwatchRemovesIpFromWatchlist() {
+        watchlist.watch(IP);
+
+        watchlist.unwatch(IP);
+
+        assertFalse(watchlist.isWatched(IP));
+    }
 }

@@ -14,4 +14,8 @@ public class Watchlist {
         suspiciousEntries.add(ip);
     }
 
+    public void unwatch(final String ip) {
+        suspiciousEntries.remove(ip);
+    }
+
 }
