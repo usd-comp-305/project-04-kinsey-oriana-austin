@@ -14,6 +14,8 @@ public class CorrelationEngineTest {
 
     private static final String RULE_NAME = "BruteForce";
 
+    private static final String OTHER_RULE_NAME = "PortScan";
+
     private static final Instant TIME =
             Instant.parse("2026-12-01T10:15:30Z");
 
@@ -48,5 +50,25 @@ public class CorrelationEngineTest {
                 engine.getOpenIncidents().getFirst();
 
         assertEquals(List.of(alert), incident.getAlerts());
+    }
+
+    @Test
+    void groupAlertsWithSameEntity() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                OTHER_RULE_NAME, Severity.MEDIUM, ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        engine.onAlert(secondAlert);
+
+        assertEquals(1, engine.getOpenIncidents().size());
+
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+
+        assertEquals(List.of(firstAlert, secondAlert),
+                incident.getAlerts());
     }
 }
