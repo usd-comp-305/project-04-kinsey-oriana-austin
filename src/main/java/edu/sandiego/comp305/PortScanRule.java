@@ -6,8 +6,16 @@ import java.util.Map;
 
 public class PortScanRule extends WindowedRule {
 
+    private static final int DEFAULT_WINDOW_SECONDS = 60;
+
+    private static final int DEFAULT_THRESHOLD = 10;
+
     private final Map<String, Map<Integer, Instant>> recentPortsByIp =
             new HashMap<>();
+
+    public PortScanRule() {
+        this(DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
+    }
 
     public PortScanRule(final int windowSeconds, final int threshold) {
         super(windowSeconds, threshold);
@@ -47,8 +55,15 @@ public class PortScanRule extends WindowedRule {
     protected Alert buildAlert(final LogEntry entry) {
         return new Alert(
                 getName(),
-                Severity.MEDIUM,
+                severityFor(entry),
                 groupKey(entry),
                 entry.getTimestamp());
+    }
+
+    private Severity severityFor(final LogEntry entry) {
+        if (entry.getTags().contains(KnownBadIpEnricher.KNOWN_BAD_IP_TAG)) {
+            return Severity.HIGH;
+        }
+        return Severity.MEDIUM;
     }
 }

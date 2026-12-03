@@ -116,6 +116,18 @@ class PortScanRuleTest {
         assertEquals(Severity.MEDIUM, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void alertSeverityIsHighForKnownBadSource() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 22, 0),
+                connection(IP, 80, 10),
+                connection(IP, 443, 20)
+                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+
+        assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
