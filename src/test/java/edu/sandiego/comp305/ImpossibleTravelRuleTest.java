@@ -113,6 +113,17 @@ class ImpossibleTravelRuleTest {
         assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void alertSeverityIsCriticalForKnownBadSource() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success(LONDON_IP, USER, 600)
+                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+
+        assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",
