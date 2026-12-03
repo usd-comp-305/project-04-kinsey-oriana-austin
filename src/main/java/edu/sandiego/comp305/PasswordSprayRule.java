@@ -1,5 +1,9 @@
 package edu.sandiego.comp305;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 public class PasswordSprayRule extends WindowedRule {
 
     public PasswordSprayRule(final int windowSeconds, final int threshold) {
@@ -16,6 +20,15 @@ public class PasswordSprayRule extends WindowedRule {
             final LogEntry entry,
             final ProfileStore profiles) {
         return true;
+    }
+
+    @Override
+    protected int countIn(final List<LogEntry> window) {
+        final Set<String> usernames = new HashSet<>();
+        for (final LogEntry entry : window) {
+            usernames.add(entry.getUsername());
+        }
+        return usernames.size();
     }
 
     @Override
