@@ -48,6 +48,17 @@ class PortScanRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void countsEachSourceIpSeparately() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection("10.0.0.1", 22, 0),
+                connection("10.0.0.2", 80, 10),
+                connection("10.0.0.3", 443, 20));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
