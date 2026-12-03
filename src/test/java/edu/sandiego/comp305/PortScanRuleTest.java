@@ -94,6 +94,8 @@ class PortScanRuleTest {
                 failure(IP, "alice", 0),
                 success(IP, "alice", 10),
                 connection(IP, 443, 20));
+
+        assertTrue(alerts.isEmpty());
     }
 
     @Test
