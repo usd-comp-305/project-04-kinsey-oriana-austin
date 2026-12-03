@@ -70,6 +70,18 @@ class PortScanRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void expiredPortCanBeCountedAgainInNewWindow() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 22, 0),
+                connection(IP, 80, 40),
+                connection(IP, 443, 50),
+                connection(IP, 22, 65));
+
+        assertEquals(1, alerts.size());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
