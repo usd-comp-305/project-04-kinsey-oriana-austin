@@ -1,0 +1,50 @@
+package edu.sandiego.comp305;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static edu.sandiego.comp305.LogEntries.success;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+
+class ImpossibleTravelRuleTest {
+
+    private static final String USER = "alice";
+
+    private static final String NY_IP = "10.0.0.1";
+
+    private static final String LONDON_IP = "10.0.0.2";
+
+    private static final int WINDOW_SECONDS = 3600;
+
+    @Test
+    void alertsWhenSameUserLogsInFromDifferentLocationsWithinWindow() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success(LONDON_IP, USER, 600));
+
+        assertEquals(1, alerts.size());
+    }
+
+    private static ImpossibleTravelRule rule() {
+        final Map<String, String> locations = Map.of(
+                NY_IP, "New York",
+                LONDON_IP, "London");
+        final LocationLookup lookup =
+                ip -> locations.getOrDefault(ip, "UNKNOWN");
+        return new ImpossibleTravelRule(lookup, WINDOW_SECONDS);
+    }
+
+    private static List<Alert> evaluateAll(
+            final DetectionRule rule, final LogEntry... entries) {
+        final ProfileStore profiles = new ProfileStore();
+        final List<Alert> alerts = new ArrayList<>();
+        for (final LogEntry entry : entries) {
+            alerts.addAll(rule.evaluate(entry, profiles));
+        }
+        return alerts;
+    }
+
+}
