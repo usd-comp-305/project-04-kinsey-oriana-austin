@@ -131,6 +131,19 @@ class PasswordSprayRuleTest {
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void defaultsToFiveUsernamesWithinFiveMinutes() {
+        final List<Alert> alerts = evaluateAll(
+                new PasswordSprayRule(),
+                failure(IP, "u1", 0),
+                failure(IP, "u2", 60),
+                failure(IP, "u3", 120),
+                failure(IP, "u4", 180),
+                failure(IP, "u5", 240));
+
+        assertEquals(1, alerts.size());
+    }
+
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
