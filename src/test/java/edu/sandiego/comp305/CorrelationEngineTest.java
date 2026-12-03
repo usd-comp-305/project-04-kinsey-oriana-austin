@@ -1,15 +1,39 @@
 package edu.sandiego.comp305;
 
+import java.time.Instant;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CorrelationEngineTest {
+
+    private static final String ENTITY = "10.0.0.5";
+
+    private static final String RULE_NAME = "BruteForce";
+
+    private static final Instant TIME =
+            Instant.parse("2026-12-01T10:15:30Z");
 
     @Test
     void startWithNoOpenIncidents() {
         final CorrelationEngine engine = new CorrelationEngine();
 
         assertTrue(engine.getOpenIncidents().isEmpty());
+    }
+
+    @Test
+    void createIncidentForFirstAlert() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+
+        assertEquals(1, engine.getOpenIncidents().size());
+        assertEquals(ENTITY,
+                engine.getOpenIncidents().getFirst().getEntity());
     }
 }

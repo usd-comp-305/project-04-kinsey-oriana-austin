@@ -10,7 +10,10 @@ public class CorrelationEngine implements AlertListener {
 
     @Override
     public void onAlert(final Alert alert) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        final String entity = alert.getEntity();
+        final Incident incident = new Incident("INC-001", entity);
+
+        incidents.put(entity, incident);
     }
 
     public void addListener(final IncidentListener listener) {
