@@ -51,6 +51,17 @@ class PasswordSprayRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void countsEachSourceIpSeparately() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure("10.0.0.1", "alice", 0),
+                failure("10.0.0.2", "bob", 10),
+                failure("10.0.0.3", "carol", 20));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
