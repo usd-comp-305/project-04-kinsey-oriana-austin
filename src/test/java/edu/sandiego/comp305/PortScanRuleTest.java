@@ -105,6 +105,17 @@ class PortScanRuleTest {
         assertEquals("PortScan", alerts.get(0).getRuleName());
     }
 
+    @Test
+    void alertSeverityIsMediumByDefault() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 22, 0),
+                connection(IP, 80, 10),
+                connection(IP, 443, 20));
+
+        assertEquals(Severity.MEDIUM, alerts.get(0).getSeverity());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
