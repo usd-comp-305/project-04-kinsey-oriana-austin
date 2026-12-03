@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class CorrelationEngineTest {
 
@@ -173,5 +175,20 @@ public class CorrelationEngineTest {
                 engine.getOpenIncidents().getFirst();
 
         assertEquals(Severity.HIGH, incident.getSeverity());
+    }
+
+    @Test
+    void notifyListenerWhenIncidentIsCreated() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final IncidentListener listener = mock(IncidentListener.class);
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.addListener(listener);
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+
+        verify(listener).onIncidentUpdated(incident);
     }
 }

@@ -4,10 +4,13 @@ import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.ArrayList;
 
 public class CorrelationEngine implements AlertListener {
 
     private final Map<String, Incident> incidents = new HashMap<>();
+
+    private final List<IncidentListener> listeners = new ArrayList<>();
 
     private int nextIncidentID = 1;
 
@@ -22,10 +25,14 @@ public class CorrelationEngine implements AlertListener {
                                 nextIncidentID++), key));
 
         incident.addAlert(alert);
+
+        for (final IncidentListener listener : listeners) {
+            listener.onIncidentUpdated(incident);
+        }
     }
 
     public void addListener(final IncidentListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        listeners.add(listener);
     }
 
     public List<Incident> getOpenIncidents() {
