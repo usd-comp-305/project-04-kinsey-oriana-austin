@@ -144,6 +144,13 @@ class PasswordSprayRuleTest {
         assertEquals(1, alerts.size());
     }
 
+    @Test
+    void rejectsAZeroWindow() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new PasswordSprayRule(0, THRESHOLD));
+    }
+
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
