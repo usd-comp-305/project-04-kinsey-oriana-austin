@@ -92,6 +92,17 @@ class ImpossibleTravelRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void alertEntityIsUsernameAndRuleNameIsImpossibleTravel() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success(LONDON_IP, USER, 600));
+
+        assertEquals(USER, alerts.get(0).getEntity());
+        assertEquals("ImpossibleTravel", alerts.get(0).getRuleName());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",

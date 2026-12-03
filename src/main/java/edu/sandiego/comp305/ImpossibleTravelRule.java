@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public class ImpossibleTravelRule implements DetectionRule {
+public final class ImpossibleTravelRule implements DetectionRule {
 
     private record LoginRecord(String location, Instant timestamp) {
     }
