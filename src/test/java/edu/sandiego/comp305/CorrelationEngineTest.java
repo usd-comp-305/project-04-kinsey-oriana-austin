@@ -10,7 +10,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CorrelationEngineTest {
 
+    private static final int EXPECTED_INCIDENT_COUNT = 2;
+
     private static final String ENTITY = "10.0.0.5";
+
+    private static final String OTHER_ENTITY = "10.0.0.6";
 
     private static final String RULE_NAME = "BruteForce";
 
@@ -70,5 +74,20 @@ public class CorrelationEngineTest {
 
         assertEquals(List.of(firstAlert, secondAlert),
                 incident.getAlerts());
+    }
+
+    @Test
+    void createSeparateIncidentsForDifferentEntities() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                RULE_NAME, Severity.HIGH, OTHER_ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        engine.onAlert(secondAlert);
+
+        assertEquals(EXPECTED_INCIDENT_COUNT,
+                engine.getOpenIncidents().size());
     }
 }
