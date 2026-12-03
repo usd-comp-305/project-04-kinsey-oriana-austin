@@ -2,6 +2,8 @@ package edu.sandiego.comp305;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import static edu.sandiego.comp305.LogEntries.success;
 import static edu.sandiego.comp305.LogEntries.failure;
 import static edu.sandiego.comp305.LogEntries.connection;
@@ -138,6 +140,16 @@ class ImpossibleTravelRuleTest {
                 success(LONDON_IP, USER, 3600));
 
         assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void rejectsNullLookupOrNonPositiveWindow() {
+        assertThrows(
+                NullPointerException.class,
+                () -> new ImpossibleTravelRule(null, WINDOW_SECONDS));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new ImpossibleTravelRule(ip -> "NY", 0));
     }
 
     private static ImpossibleTravelRule rule() {
