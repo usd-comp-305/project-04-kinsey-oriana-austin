@@ -1,14 +1,13 @@
 package edu.sandiego.comp305;
 
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+
 public class PortScanRule extends WindowedRule {
 
-    private static final int DEFAULT_WINDOW_SECONDS = 60;
-
-    private static final int DEFAULT_THRESHOLD = 5;
-
-    public PortScanRule() {
-        this(DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
-    }
+    private final Map<String, Map<Integer, Instant>> recentPortsByIp =
+            new HashMap<>();
 
     public PortScanRule(final int windowSeconds, final int threshold) {
         super(windowSeconds, threshold);
@@ -28,7 +27,20 @@ public class PortScanRule extends WindowedRule {
     protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
-        return entry.getEventType() == EventType.CONNECTION_ATTEMPT;
+        if (entry.getEventType() != EventType.CONNECTION_ATTEMPT) {
+            return false;
+        }
+        final Instant now = entry.getTimestamp();
+        final Instant cutoff = now.minusSeconds(getWindowSeconds());
+        final Map<Integer, Instant> portTimes = recentPortsByIp.computeIfAbsent(
+                groupKey(entry), key -> new HashMap<>());
+        portTimes.entrySet().removeIf(e -> e.getValue().isBefore(cutoff));
+
+        if (portTimes.containsKey(entry.getPort())) {
+            return false;
+        }
+        portTimes.put(entry.getPort(), now);
+        return true;
     }
 
     @Override

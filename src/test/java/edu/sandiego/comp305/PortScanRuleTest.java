@@ -59,6 +59,17 @@ class PortScanRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void repeatedConnectionsToSamePortDoNotTriggerAlert() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 80, 0),
+                connection(IP, 80, 10),
+                connection(IP, 80, 20));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
