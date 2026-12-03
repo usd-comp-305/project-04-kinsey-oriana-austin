@@ -72,6 +72,26 @@ class ImpossibleTravelRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void ignoresUnknownLocations() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success("10.0.0.99", USER, 100));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void tracksUsersIndependently() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, "alice", 0),
+                success(LONDON_IP, "bob", 100));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",
