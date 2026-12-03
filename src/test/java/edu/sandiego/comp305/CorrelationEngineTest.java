@@ -228,4 +228,12 @@ public class CorrelationEngineTest {
         verify(firstListener).onIncidentUpdated(incident);
         verify(secondListener).onIncidentUpdated(incident);
     }
+
+    @Test
+    void rejectNullListener() {
+        final CorrelationEngine engine = new CorrelationEngine();
+
+        assertThrows(NullPointerException.class, () ->
+                engine.addListener(null));
+    }
 }
