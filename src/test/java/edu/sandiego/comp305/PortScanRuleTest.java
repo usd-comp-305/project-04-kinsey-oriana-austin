@@ -128,6 +128,24 @@ class PortScanRuleTest {
         assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void defaultsToTenDistinctPortsWithinSixtySeconds() {
+        final List<Alert> alerts = evaluateAll(
+                new PortScanRule(),
+                connection(IP, 21, 0),
+                connection(IP, 22, 5),
+                connection(IP, 23, 10),
+                connection(IP, 25, 15),
+                connection(IP, 53, 20),
+                connection(IP, 80, 25),
+                connection(IP, 110, 30),
+                connection(IP, 143, 35),
+                connection(IP, 443, 40),
+                connection(IP, 3389, 45));
+
+        assertEquals(1, alerts.size());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
