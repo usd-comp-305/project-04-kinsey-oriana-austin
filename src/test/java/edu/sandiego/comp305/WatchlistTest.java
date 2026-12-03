@@ -2,8 +2,8 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class WatchlistTest {
     private static final String IP = "10.0.0.5";
@@ -48,5 +48,11 @@ public class WatchlistTest {
         watchlist.unwatch(IP);
 
         assertTrue(watchlist.isWatched(OTHER_IP));
+    }
+
+    @Test
+    void watchRejectsANullIp() {
+        assertThrows(NullPointerException.class,
+                () -> watchlist.watch(null));
     }
 }

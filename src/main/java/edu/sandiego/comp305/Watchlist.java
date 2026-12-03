@@ -2,6 +2,7 @@ package edu.sandiego.comp305;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Objects;
 
 public class Watchlist {
     private final Set<String> suspiciousEntries = new HashSet<>();
@@ -11,11 +12,14 @@ public class Watchlist {
     }
 
     public void watch(final String ip) {
+        Objects.requireNonNull(ip,"An IP is required");
         suspiciousEntries.add(ip);
     }
 
     public void unwatch(final String ip) {
         suspiciousEntries.remove(ip);
     }
+
+
 
 }
