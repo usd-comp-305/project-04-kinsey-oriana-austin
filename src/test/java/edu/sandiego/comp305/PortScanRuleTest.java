@@ -1,16 +1,17 @@
 package edu.sandiego.comp305;
 
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import static edu.sandiego.comp305.LogEntries.connection;
 import static edu.sandiego.comp305.LogEntries.failure;
 import static edu.sandiego.comp305.LogEntries.success;
 import static edu.sandiego.comp305.LogEntries.evaluateAll;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-
-import java.util.List;
-import org.junit.jupiter.api.Test;
 
 class PortScanRuleTest {
 
@@ -158,5 +159,4 @@ class PortScanRuleTest {
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
-
 }
