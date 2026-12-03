@@ -1,32 +1,83 @@
 package edu.sandiego.comp305;
 
-public class BruteForceRule extends WindowedRule {
+import java.util.Objects;
+
+public final class BruteForceRule extends WindowedRule {
+
     private static final int DEFAULT_WINDOW_SECONDS = 60;
 
     private static final int DEFAULT_THRESHOLD = 5;
 
-    public BruteForceRule() {
-        this(DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
+    private final Target target;
+
+    public BruteForceRule(final Target target) {
+        this(target, DEFAULT_WINDOW_SECONDS, DEFAULT_THRESHOLD);
     }
 
-    public BruteForceRule(final int windowSeconds, final int threshold) {
+    public BruteForceRule(final Target target,
+                          final int windowSeconds,
+                          final int threshold) {
         super(windowSeconds, threshold);
+        this.target = Objects.requireNonNull(target, "target is required");
+    }
+
+    @Override
+    protected String groupKey(final LogEntry entry) {
+        return target.keyOf(entry);
     }
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "BruteForce (" + target.label() + ")";
     }
 
     @Override
     protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return entry.getEventType() == EventType.LOGIN_FAILURE
+                && !groupKey(entry).isEmpty();
     }
 
     @Override
     protected Alert buildAlert(final LogEntry entry) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new Alert(
+                getName(),
+                severityFor(entry),
+                groupKey(entry),
+                entry.getTimestamp());
+    }
+
+    private Severity severityFor(final LogEntry entry) {
+        if (entry.getTags().contains(KnownBadIpEnricher.KNOWN_BAD_IP_TAG)) {
+            return Severity.CRITICAL;
+        }
+        return Severity.HIGH;
+    }
+
+    public static enum Target {
+        SOURCE_IP("source IP") {
+            @Override
+            String keyOf(final LogEntry entry) {
+                return entry.getSourceIP();
+            }
+        },
+        USERNAME("username") {
+            @Override
+            String keyOf(final LogEntry entry) {
+                return entry.getUsername();
+            }
+        };
+        private final String label;
+
+        Target(final String label) {
+            this.label = label;
+        }
+
+        String label() {
+            return label;
+        }
+
+        abstract String keyOf(LogEntry entry);
     }
 }

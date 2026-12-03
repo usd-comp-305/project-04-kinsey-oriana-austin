@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class BlockListTest {
+
     private static final String IP = "10.0.0.5";
 
     private final BlockList blockList = new BlockList();

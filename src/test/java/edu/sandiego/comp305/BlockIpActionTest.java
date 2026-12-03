@@ -15,7 +15,7 @@ class BlockIpActionTest {
 
     private final BlockList blockList = new BlockList();
 
-    private final BlockIpAction action = new BlockIpAction(blockList, IP);
+    private final BlockIPAction action = new BlockIPAction(blockList, IP);
 
     @Test
     void describeNamesTheBlockedIp() {
@@ -41,12 +41,12 @@ class BlockIpActionTest {
     @Test
     void constructorRejectsNullBlockList() {
         assertThrows(NullPointerException.class,
-                () -> new BlockIpAction(null, IP));
+                () -> new BlockIPAction(null, IP));
     }
 
     @Test
     void constructorRejectsNullIp() {
         assertThrows(NullPointerException.class,
-                () -> new BlockIpAction(blockList, null));
+                () -> new BlockIPAction(blockList, null));
     }
 }

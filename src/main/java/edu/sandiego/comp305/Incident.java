@@ -6,7 +6,7 @@ import java.util.Objects;
 
 public final class Incident {
 
-    private final String id;
+    private final String ID;
 
     private final String entity;
 
@@ -16,13 +16,13 @@ public final class Incident {
 
     private Severity severity = Severity.LOW;
 
-    public Incident(final String id, final String entity) {
-        this.id = validateString(id, "id");
+    public Incident(final String ID, final String entity) {
+        this.ID = validateString(ID, "ID");
         this.entity = validateString(entity, "entity");
     }
 
-    public String getId() {
-        return id;
+    public String getID() {
+        return ID;
     }
 
     public String getEntity() {
@@ -49,8 +49,8 @@ public final class Incident {
         }
     }
 
-    public void advance() {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public void advanceState() {
+        state = state.next(this);
     }
 
     public IncidentState getState() {

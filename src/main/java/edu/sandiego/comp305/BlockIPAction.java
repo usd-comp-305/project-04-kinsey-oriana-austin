@@ -2,31 +2,31 @@ package edu.sandiego.comp305;
 
 import java.util.Objects;
 
-public final class BlockIpAction implements ResponseAction {
+public final class BlockIPAction implements ResponseAction {
 
     private final BlockList blockList;
 
-    private final String ip;
+    private final String IP;
 
-    public BlockIpAction(final BlockList blockList, final String ip) {
+    public BlockIPAction(final BlockList blockList, final String IP) {
         this.blockList = Objects.requireNonNull(
                 blockList, "block list is required");
-        this.ip = Objects.requireNonNull(ip, "ip is required");
+        this.IP = Objects.requireNonNull(IP, "IP is required");
     }
 
     @Override
     public void undo() {
-        blockList.unblock(ip);
+        blockList.unblock(IP);
     }
 
     @Override
     public String describe() {
-        return "Block IP " + ip;
+        return "Block IP " + IP;
     }
 
     @Override
     public void execute(final Incident incident) {
-        blockList.block(ip);
+        blockList.block(IP);
     }
 }
 

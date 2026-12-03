@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class IncidentTest {
 
@@ -29,7 +30,7 @@ public class IncidentTest {
     void returnCorrectId() {
         final Incident incident = new Incident(ID, ENTITY);
 
-        assertEquals(ID, incident.getId());
+        assertEquals(ID, incident.getID());
     }
 
     @Test
@@ -251,5 +252,64 @@ public class IncidentTest {
 
         assertEquals(List.of(firstAlert, secondAlert),
                 incident.getAlerts());
+    }
+
+    @Test
+    void advanceToInvestigatingState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+
+        assertInstanceOf(InvestigatingState.class,
+                incident.getState());
+    }
+
+    @Test
+    void advanceToContainedState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+
+        assertInstanceOf(ContainedState.class,
+                incident.getState());
+    }
+
+    @Test
+    void advanceToResolvedState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+        incident.advanceState();
+
+        assertInstanceOf(ResolvedState.class,
+                incident.getState());
+    }
+
+    @Test
+    void stayInResolvedState() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+        incident.advanceState();
+        final IncidentState resolvedState = incident.getState();
+        incident.advanceState();
+
+        assertSame(resolvedState, incident.getState());
+    }
+
+    @Test
+    void advancingDoesNotChangeAlertsOrSeverity() {
+        final Incident incident = new Incident(ID, ENTITY);
+        final Alert alert =
+                new Alert(RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        incident.addAlert(alert);
+        incident.advanceState();
+
+        assertEquals(List.of(alert), incident.getAlerts());
+        assertEquals(Severity.HIGH, incident.getSeverity());
     }
 }

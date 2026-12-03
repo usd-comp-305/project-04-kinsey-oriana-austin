@@ -4,16 +4,16 @@ public class ContainedState implements IncidentState {
 
     @Override
     public IncidentState next(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new ResolvedState();
     }
 
     @Override
     public boolean allowsResponse() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return false;
     }
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Contained";
     }
 }

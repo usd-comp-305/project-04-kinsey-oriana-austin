@@ -1,0 +1,36 @@
+package edu.sandiego.comp305;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static edu.sandiego.comp305.LogEntries.evaluateAll;
+import static edu.sandiego.comp305.LogEntries.failure;
+import static org.junit.jupiter.api.Assertions.*;
+
+class PasswordSprayRuleTest {
+
+    private static final String IP = "10.0.0.5";
+
+    private static final String USER = "alice";
+
+    private static final int WINDOW_SECONDS = 60;
+
+    private static final int THRESHOLD = 3;
+
+    @Test
+    void alertsWhenOneIpTriesThresholdDifferentUsernames() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure(IP, "alice", 0),
+                failure(IP, "bob", 10),
+                failure(IP, "carol", 20));
+
+        assertEquals(1, alerts.size());
+    }
+
+    private static PasswordSprayRule rule() {
+        return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
+    }
+
+}
