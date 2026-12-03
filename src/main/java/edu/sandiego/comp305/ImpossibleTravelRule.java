@@ -37,6 +37,11 @@ public class ImpossibleTravelRule implements DetectionRule {
         final String user = entry.getUsername();
         final String currentLocation =
                 locationLookup.locate(entry.getSourceIP());
+        if (currentLocation == null
+        || currentLocation.isBlank()
+        || "UNKNOWN".equalsIgnoreCase(currentLocation)) {
+            return List.of();
+        }
         final Instant now = entry.getTimestamp();
         final LoginRecord previous =
                 lastLoginByUser.put(user,

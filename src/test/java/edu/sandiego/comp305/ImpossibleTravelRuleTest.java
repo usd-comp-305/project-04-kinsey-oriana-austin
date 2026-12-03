@@ -51,6 +51,27 @@ class ImpossibleTravelRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void ignoresFailedLoginsAndConnectionAttempts() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                failure(LONDON_IP, USER, 100),
+                connection(LONDON_IP, 22, 200));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void ignoresEntriesWithEmptyUsername() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, "", 0),
+                success(LONDON_IP, "", 100));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",
@@ -69,16 +90,4 @@ class ImpossibleTravelRuleTest {
         }
         return alerts;
     }
-
-    @Test
-    void ignoresFailedLoginsAndConnectionAttempts() {
-        final List<Alert> alerts = evaluateAll(
-                rule(),
-                success(NY_IP, USER, 0),
-                failure(LONDON_IP, USER, 100),
-                connection(LONDON_IP, 22, 200));
-
-        assertTrue(alerts.isEmpty());
-    }
-
 }
