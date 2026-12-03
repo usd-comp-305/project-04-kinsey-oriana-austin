@@ -4,8 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static edu.sandiego.comp305.LogEntries.evaluateAll;
 import static edu.sandiego.comp305.LogEntries.failure;
+import static edu.sandiego.comp305.LogEntries.success;
+import static edu.sandiego.comp305.LogEntries.evaluateAll;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordSprayRuleTest {
@@ -69,6 +71,17 @@ class PasswordSprayRuleTest {
                 failure(IP, "alice", 0),
                 failure(IP, "bob", 30),
                 failure(IP, "carol", 61));
+
+        assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void successfulLoginsDoNotCount() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure(IP, "alice", 0),
+                failure(IP, "bob", 10),
+                success(IP, "carol", 20));
 
         assertTrue(alerts.isEmpty());
     }
