@@ -62,6 +62,17 @@ class PasswordSprayRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void usernamesOutsideTheWindowDoNotCount() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure(IP, "alice", 0),
+                failure(IP, "bob", 30),
+                failure(IP, "carol", 61));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
