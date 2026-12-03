@@ -128,4 +128,18 @@ public class CorrelationEngineTest {
         assertThrows(NullPointerException.class, () ->
                 engine.onAlert(null));
     }
+
+    @Test
+    void doesNotStoreDuplicateAlerts() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+
+        assertEquals(List.of(alert), incident.getAlerts());
+    }
 }
