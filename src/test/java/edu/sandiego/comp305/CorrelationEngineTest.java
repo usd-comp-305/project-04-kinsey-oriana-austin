@@ -107,4 +107,16 @@ public class CorrelationEngineTest {
         assertNotEquals(incidents.get(0).getID(),
                 incidents.get(1).getID());
     }
+
+    @Test
+    void assignFirstIncidentID() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+
+        assertEquals("INC-001",
+                engine.getOpenIncidents().getFirst().getID());
+    }
 }
