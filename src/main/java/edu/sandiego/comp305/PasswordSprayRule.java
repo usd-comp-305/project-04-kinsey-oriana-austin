@@ -36,8 +36,15 @@ public class PasswordSprayRule extends WindowedRule {
     protected Alert buildAlert(final LogEntry entry) {
         return new Alert(
                 getName(),
-                Severity.HIGH,
+                severityFor(entry),
                 entry.getSourceIP(),
         entry.getTimestamp());
+    }
+
+    private Severity severityFor(final LogEntry entry) {
+        if (entry.getTags().contains(KnownBadIpEnricher.KNOWN_BAD_IP_TAG)) {
+            return Severity.CRITICAL;
+        }
+        return Severity.HIGH;
     }
 }

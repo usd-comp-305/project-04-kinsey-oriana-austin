@@ -119,6 +119,18 @@ class PasswordSprayRuleTest {
         assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void alertSeverityIsCriticalForAKnownBadSource() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure(IP, "alice", 0),
+                failure(IP, "bob", 10),
+                failure(IP, "carol", 20)
+                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+
+        assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
+    }
+
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
