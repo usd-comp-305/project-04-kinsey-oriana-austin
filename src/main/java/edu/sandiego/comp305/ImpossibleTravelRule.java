@@ -13,9 +13,6 @@ public final class ImpossibleTravelRule implements DetectionRule {
 
     private static final String UNKNOWN_LOCATION = "UNKNOWN";
 
-    private record LoginRecord(String location, Instant timestamp) {
-    }
-
     private final LocationLookup locationLookup;
 
     private final int windowSeconds;
@@ -25,6 +22,7 @@ public final class ImpossibleTravelRule implements DetectionRule {
     public ImpossibleTravelRule(final LocationLookup locationLookup) {
         this(locationLookup, DEFAULT_WINDOW_SECONDS);
     }
+
     public ImpossibleTravelRule(
             final LocationLookup locationLookup,
             final int windowSeconds) {
@@ -50,7 +48,7 @@ public final class ImpossibleTravelRule implements DetectionRule {
         Objects.requireNonNull(profiles, "profiles is required");
 
         if (entry.getEventType() != EventType.LOGIN_SUCCESS
-        || entry.getUsername().isEmpty()) {
+                || entry.getUsername().isEmpty()) {
             return List.of();
         }
 
@@ -68,8 +66,8 @@ public final class ImpossibleTravelRule implements DetectionRule {
 
         if (previous != null
                 && !previous.location().equals(currentLocation)
-        && Duration.between(previous.timestamp(), now).getSeconds()
-        <= windowSeconds) {
+                && Duration.between(previous.timestamp(), now).getSeconds()
+                <= windowSeconds) {
             return List.of(buildAlert(entry, user, now));
         }
         return List.of();
@@ -97,5 +95,8 @@ public final class ImpossibleTravelRule implements DetectionRule {
             return Severity.CRITICAL;
         }
         return Severity.HIGH;
+    }
+
+    private static record LoginRecord(String location, Instant timestamp) {
     }
 }
