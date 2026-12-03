@@ -39,6 +39,16 @@ class ImpossibleTravelRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void doesNotAlertWhenTravelOccursAfterWindowExpires() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success(LONDON_IP, USER, 3601));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",

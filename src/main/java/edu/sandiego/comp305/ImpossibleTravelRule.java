@@ -1,5 +1,7 @@
 package edu.sandiego.comp305;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -7,11 +9,14 @@ import java.util.Objects;
 
 public class ImpossibleTravelRule implements DetectionRule {
 
+    private record LoginRecord(String location, Instant timestamp) {
+    }
+
     private final LocationLookup locationLookup;
 
     private final int windowSeconds;
 
-    private final Map<String, String> lastLocationByUser = new HashMap<>();
+    private final Map<String, LoginRecord> lastLoginByUser = new HashMap<>();
 
     public ImpossibleTravelRule(
             final LocationLookup locationLookup,
@@ -28,16 +33,20 @@ public class ImpossibleTravelRule implements DetectionRule {
         final String user = entry.getUsername();
         final String currentLocation =
                 locationLookup.locate(entry.getSourceIP());
-        final String previousLocation =
-                lastLocationByUser.put(user, currentLocation);
+        final Instant now = entry.getTimestamp();
+        final LoginRecord previous =
+                lastLoginByUser.put(user,
+                        new LoginRecord(currentLocation, now));
 
-        if (previousLocation != null
-                && !previousLocation.equals(currentLocation)) {
+        if (previous != null
+                && !previous.equals(currentLocation)
+        && Duration.between(previous.timestamp(), now).getSeconds()
+        <= windowSeconds) {
             return List.of(new Alert(
                     getName(),
                     Severity.HIGH,
                     user,
-                    entry.getTimestamp()));
+                    now));
         }
         return List.of();
     }
