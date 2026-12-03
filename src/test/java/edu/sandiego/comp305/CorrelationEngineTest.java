@@ -210,4 +210,22 @@ public class CorrelationEngineTest {
 
         verify(listener, times(2)).onIncidentUpdated(incident);
     }
+
+    @Test
+    void notifyMultipleListeners() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final IncidentListener firstListener = mock(IncidentListener.class);
+        final IncidentListener secondListener = mock(IncidentListener.class);
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.addListener(firstListener);
+        engine.addListener(secondListener);
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+
+        verify(firstListener).onIncidentUpdated(incident);
+        verify(secondListener).onIncidentUpdated(incident);
+    }
 }
