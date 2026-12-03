@@ -3,6 +3,8 @@ package edu.sandiego.comp305;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static edu.sandiego.comp305.LogEntries.success;
+import static edu.sandiego.comp305.LogEntries.failure;
+import static edu.sandiego.comp305.LogEntries.connection;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,6 +68,17 @@ class ImpossibleTravelRuleTest {
             alerts.addAll(rule.evaluate(entry, profiles));
         }
         return alerts;
+    }
+
+    @Test
+    void ignoresFailedLoginsAndConnectionAttempts() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                failure(LONDON_IP, USER, 100),
+                connection(LONDON_IP, 22, 200));
+
+        assertTrue(alerts.isEmpty());
     }
 
 }

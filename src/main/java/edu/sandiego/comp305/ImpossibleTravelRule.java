@@ -30,6 +30,10 @@ public class ImpossibleTravelRule implements DetectionRule {
     public List<Alert> evaluate(
             final LogEntry entry,
             final ProfileStore profiles) {
+        if (entry.getEventType() != EventType.LOGIN_SUCCESS
+        || entry.getUsername().isEmpty()) {
+            return List.of();
+        }
         final String user = entry.getUsername();
         final String currentLocation =
                 locationLookup.locate(entry.getSourceIP());
