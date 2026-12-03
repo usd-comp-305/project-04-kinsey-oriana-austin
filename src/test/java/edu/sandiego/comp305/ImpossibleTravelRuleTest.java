@@ -103,6 +103,16 @@ class ImpossibleTravelRuleTest {
         assertEquals("ImpossibleTravel", alerts.get(0).getRuleName());
     }
 
+    @Test
+    void alertSeverityIsHighByDefault() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success(LONDON_IP, USER, 600));
+
+        assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",
