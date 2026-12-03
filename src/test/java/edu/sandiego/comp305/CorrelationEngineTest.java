@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CorrelationEngineTest {
 
@@ -118,5 +119,13 @@ public class CorrelationEngineTest {
 
         assertEquals("INC-001",
                 engine.getOpenIncidents().getFirst().getID());
+    }
+
+    @Test
+    void rejectNullAlert() {
+        final CorrelationEngine engine = new CorrelationEngine();
+
+        assertThrows(NullPointerException.class, () ->
+                engine.onAlert(null));
     }
 }
