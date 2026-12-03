@@ -3,6 +3,7 @@ package edu.sandiego.comp305;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class CorrelationEngine implements AlertListener {
 
@@ -12,6 +13,7 @@ public class CorrelationEngine implements AlertListener {
 
     @Override
     public void onAlert(final Alert alert) {
+        Objects.requireNonNull(alert, "alert is required");
         final String entity = alert.getEntity();
 
         final Incident incident = incidents.computeIfAbsent(
