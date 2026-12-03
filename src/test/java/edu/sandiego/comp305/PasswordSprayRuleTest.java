@@ -41,6 +41,16 @@ class PasswordSprayRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void doesNotAlertBelowTheThresholdOfDistinctUsernames() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure(IP, "alice", 0),
+                failure(IP, "bob", 10));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
