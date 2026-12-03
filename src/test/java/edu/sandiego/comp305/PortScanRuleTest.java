@@ -2,6 +2,8 @@ package edu.sandiego.comp305;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static edu.sandiego.comp305.LogEntries.connection;
+import static edu.sandiego.comp305.LogEntries.failure;
+import static edu.sandiego.comp305.LogEntries.success;
 import static edu.sandiego.comp305.LogEntries.evaluateAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -80,6 +82,15 @@ class PortScanRuleTest {
                 connection(IP, 22, 65));
 
         assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void loginEventsDoNotCount() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                failure(IP, "alice", 0),
+                success(IP, "alice", 10),
+                connection(IP, 443, 20));
     }
 
     private static PortScanRule rule() {
