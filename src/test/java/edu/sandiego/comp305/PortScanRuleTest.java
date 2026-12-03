@@ -3,6 +3,8 @@ package edu.sandiego.comp305;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static edu.sandiego.comp305.LogEntries.connection;
 import static edu.sandiego.comp305.LogEntries.evaluateAll;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +25,16 @@ class PortScanRuleTest {
                 connection(IP, 443, 20));
 
         assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void doesNotAlertBelowThreshold() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 22, 0),
+                connection(IP, 80, 10));
+
+        assertTrue(alerts.isEmpty());
     }
 
     private static PortScanRule rule() {
