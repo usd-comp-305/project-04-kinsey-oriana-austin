@@ -8,12 +8,16 @@ public class CorrelationEngine implements AlertListener {
 
     private final Map<String, Incident> incidents = new HashMap<>();
 
+    private int nextIncidentID = 1;
+
     @Override
     public void onAlert(final Alert alert) {
         final String entity = alert.getEntity();
 
         final Incident incident = incidents.computeIfAbsent(
-                entity, key -> new Incident("INC-001", key));
+                entity, key -> new Incident(
+                        String.format("INC-%03d",
+                                nextIncidentID++), key));
 
         incident.addAlert(alert);
     }

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class CorrelationEngineTest {
 
@@ -89,5 +90,21 @@ public class CorrelationEngineTest {
 
         assertEquals(EXPECTED_INCIDENT_COUNT,
                 engine.getOpenIncidents().size());
+    }
+
+    @Test
+    void assignUniqueIncidentIDs() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                RULE_NAME, Severity.HIGH, OTHER_ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        engine.onAlert(secondAlert);
+        final List<Incident> incidents = engine.getOpenIncidents();
+
+        assertNotEquals(incidents.get(0).getID(),
+                incidents.get(1).getID());
     }
 }
