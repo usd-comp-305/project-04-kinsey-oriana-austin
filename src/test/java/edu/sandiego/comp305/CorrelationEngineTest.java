@@ -158,4 +158,20 @@ public class CorrelationEngineTest {
 
         assertEquals(Severity.HIGH, incident.getSeverity());
     }
+
+    @Test
+    void doesNotDecreaseIncidentSeverity() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                OTHER_RULE_NAME, Severity.LOW, ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        engine.onAlert(secondAlert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+
+        assertEquals(Severity.HIGH, incident.getSeverity());
+    }
 }
