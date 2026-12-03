@@ -13,6 +13,7 @@ public class CorrelationEngine implements AlertListener {
         final String entity = alert.getEntity();
         final Incident incident = new Incident("INC-001", entity);
 
+        incident.addAlert(alert);
         incidents.put(entity, incident);
     }
 

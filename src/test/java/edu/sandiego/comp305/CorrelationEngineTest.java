@@ -36,4 +36,17 @@ public class CorrelationEngineTest {
         assertEquals(ENTITY,
                 engine.getOpenIncidents().getFirst().getEntity());
     }
+
+    @Test
+    void storeAlertInCreatedIncident() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+
+        assertEquals(List.of(alert), incident.getAlerts());
+    }
 }
