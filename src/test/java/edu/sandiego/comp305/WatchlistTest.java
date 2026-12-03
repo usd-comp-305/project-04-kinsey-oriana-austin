@@ -55,4 +55,10 @@ public class WatchlistTest {
         assertThrows(NullPointerException.class,
                 () -> watchlist.watch(null));
     }
+
+    @Test
+    void watchRejectsBlankIp() {
+        assertThrows(IllegalArgumentException.class,
+                () -> watchlist.watch("  "));
+    }
 }

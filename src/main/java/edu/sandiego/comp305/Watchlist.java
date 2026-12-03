@@ -13,13 +13,14 @@ public class Watchlist {
 
     public void watch(final String ip) {
         Objects.requireNonNull(ip,"An IP is required");
+        if (ip.isBlank()) {
+            throw new IllegalArgumentException("IP cannot be blank");
+        }
         suspiciousEntries.add(ip);
     }
 
     public void unwatch(final String ip) {
         suspiciousEntries.remove(ip);
     }
-
-
 
 }
