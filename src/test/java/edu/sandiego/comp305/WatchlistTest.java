@@ -61,4 +61,10 @@ public class WatchlistTest {
         assertThrows(IllegalArgumentException.class,
                 () -> watchlist.watch("  "));
     }
+
+    @Test
+    void watchRejectsAnEmptyIp() {
+        assertThrows(IllegalArgumentException.class,
+                () -> watchlist.watch(""));
+    }
 }
