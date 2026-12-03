@@ -19,7 +19,8 @@ public class PasswordSprayRule extends WindowedRule {
     protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
-        return entry.getEventType() == EventType.LOGIN_FAILURE;
+        return entry.getEventType() == EventType.LOGIN_FAILURE
+                && !entry.getUsername().isEmpty();
     }
 
     @Override
