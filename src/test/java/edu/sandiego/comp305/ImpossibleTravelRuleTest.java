@@ -1,6 +1,7 @@
 package edu.sandiego.comp305;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static edu.sandiego.comp305.LogEntries.success;
 
 import java.util.ArrayList;
@@ -26,6 +27,16 @@ class ImpossibleTravelRuleTest {
                 success(LONDON_IP, USER, 600));
 
         assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void doesNotAlertWhenUserLogsInFromSameLocation() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                success(NY_IP, USER, 0),
+                success(NY_IP, USER, 300));
+
+        assertTrue(alerts.isEmpty());
     }
 
     private static ImpossibleTravelRule rule() {
