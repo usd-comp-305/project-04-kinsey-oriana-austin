@@ -6,6 +6,8 @@ import static edu.sandiego.comp305.LogEntries.failure;
 import static edu.sandiego.comp305.LogEntries.success;
 import static edu.sandiego.comp305.LogEntries.evaluateAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -144,6 +146,13 @@ class PortScanRuleTest {
                 connection(IP, 3389, 45));
 
         assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void rejectsZeroThreshold() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new PortScanRule(WINDOW_SECONDS, 0));
     }
 
     private static PortScanRule rule() {
