@@ -16,18 +16,27 @@ public class PortScanRule extends WindowedRule {
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "PortScan";
+    }
+
+    @Override
+    protected String groupKey(final LogEntry entry) {
+        return entry.getSourceIP();
     }
 
     @Override
     protected boolean countsTowardsWindowEntry(
             final LogEntry entry,
             final ProfileStore profiles) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return entry.getEventType() == EventType.CONNECTION_ATTEMPT;
     }
 
     @Override
     protected Alert buildAlert(final LogEntry entry) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new Alert(
+                getName(),
+                Severity.MEDIUM,
+                groupKey(entry),
+                entry.getTimestamp());
     }
 }

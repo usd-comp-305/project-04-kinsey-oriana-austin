@@ -1,0 +1,32 @@
+package edu.sandiego.comp305;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static edu.sandiego.comp305.LogEntries.connection;
+import static edu.sandiego.comp305.LogEntries.evaluateAll;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class PortScanRuleTest {
+
+    private static final String IP = "10.0.0.5";
+
+    private static final int WINDOW_SECONDS = 60;
+
+    private static final int THRESHOLD = 3;
+
+    @Test
+    void alertsWhenOneIpContactsThresholdDistinctPortsInWindow() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 22, 0),
+                connection(IP, 80, 10),
+                connection(IP, 443, 20));
+
+        assertEquals(1, alerts.size());
+    }
+
+    private static PortScanRule rule() {
+        return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
+    }
+
+}
