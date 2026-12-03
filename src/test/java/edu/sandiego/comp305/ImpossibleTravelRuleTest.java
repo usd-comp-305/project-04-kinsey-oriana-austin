@@ -124,6 +124,22 @@ class ImpossibleTravelRuleTest {
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }
 
+    @Test
+    void defaultsToOneHourWindow() {
+        final Map<String, String> locations = Map.of(
+                NY_IP, "New York",
+                LONDON_IP, "London");
+        final ImpossibleTravelRule defaultRule = new ImpossibleTravelRule(
+                ip -> locations.getOrDefault(ip, "UNKNOWN"));
+
+        final List<Alert> alerts = evaluateAll(
+                defaultRule,
+                success(NY_IP, USER, 0),
+                success(LONDON_IP, USER, 3600));
+
+        assertEquals(1, alerts.size());
+    }
+
     private static ImpossibleTravelRule rule() {
         final Map<String, String> locations = Map.of(
                 NY_IP, "New York",
