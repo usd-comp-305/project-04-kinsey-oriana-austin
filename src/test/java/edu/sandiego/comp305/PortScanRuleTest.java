@@ -37,6 +37,17 @@ class PortScanRuleTest {
         assertTrue(alerts.isEmpty());
     }
 
+    @Test
+    void doesNotAlertWhenAttemptsSpreadBeyondWindow() {
+        final List<Alert> alerts = evaluateAll(
+                rule(),
+                connection(IP, 22, 0),
+                connection(IP, 80, 30),
+                connection(IP, 443, 61));
+
+        assertTrue(alerts.isEmpty());
+    }
+
     private static PortScanRule rule() {
         return new PortScanRule(WINDOW_SECONDS, THRESHOLD);
     }
