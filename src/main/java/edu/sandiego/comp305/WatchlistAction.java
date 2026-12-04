@@ -17,6 +17,7 @@ public final class WatchlistAction implements ResponseAction {
         }
         this.IP = IP;
     }
+
     @Override
     public void execute(final Incident incident) {
         watchlist.watch(IP);
