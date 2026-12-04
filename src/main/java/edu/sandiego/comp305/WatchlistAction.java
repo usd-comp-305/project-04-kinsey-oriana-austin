@@ -19,7 +19,7 @@ public class WatchlistAction implements ResponseAction {
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        watchlist.unwatch(IP);
     }
 
     @Override

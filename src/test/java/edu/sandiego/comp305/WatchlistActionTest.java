@@ -3,6 +3,8 @@ package edu.sandiego.comp305;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
 
 public class WatchlistActionTest {
     private static final String IP = "10.0.0.5";
@@ -23,6 +25,15 @@ public class WatchlistActionTest {
         action.execute(new Incident(ID,IP));
 
         assertTrue(watchlist.isWatched(IP));
+    }
+
+    @Test
+    void undoRemovesIpFromWatchlist() {
+        action.execute(new Incident(ID, IP));
+
+        action.undo();
+
+        assertFalse(watchlist.isWatched(IP));
     }
 
 }
