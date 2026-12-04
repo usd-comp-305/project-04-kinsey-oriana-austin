@@ -47,4 +47,16 @@ public class WatchlistActionTest {
         assertThrows(NullPointerException.class,
                 () -> new WatchlistAction(watchlist,null));
     }
+
+    @Test
+    void rejectsBlankIp() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new WatchlistAction(watchlist, "  "));
+    }
+
+    @Test
+    void rejectsEmptyIp() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new WatchlistAction(watchlist, ""));
+    }
 }
