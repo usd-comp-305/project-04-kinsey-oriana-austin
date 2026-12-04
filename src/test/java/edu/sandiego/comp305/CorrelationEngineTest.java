@@ -354,4 +354,23 @@ public class CorrelationEngineTest {
         assertEquals(originalID,
                 engine.getOpenIncidents().getFirst().getID());
     }
+
+    @Test
+    void keepPreviousAlertsWhenReopening() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                OTHER_RULE_NAME, Severity.MEDIUM, ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+        incident.advanceState();
+        engine.onAlert(secondAlert);
+
+        assertEquals(List.of(firstAlert, secondAlert),
+                engine.getOpenIncidents().getFirst().getAlerts());
+    }
 }
