@@ -41,4 +41,10 @@ public class WatchlistActionTest {
         assertThrows(NullPointerException.class,
                 () -> new WatchlistAction(null, IP));
     }
+
+    @Test
+    void rejectsNullIp() {
+        assertThrows(NullPointerException.class,
+                () -> new WatchlistAction(watchlist,null));
+    }
 }
