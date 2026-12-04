@@ -24,6 +24,10 @@ public class CorrelationEngine implements AlertListener {
                         String.format("INC-%03d",
                                 nextIncidentID++), key));
 
+        if (incident.getAlerts().contains(alert)) {
+            return;
+        }
+
         incident.addAlert(alert);
 
         for (final IncidentListener listener : listeners) {
