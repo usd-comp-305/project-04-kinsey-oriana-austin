@@ -283,4 +283,18 @@ public class CorrelationEngineTest {
         assertInstanceOf(InvestigatingState.class,
                 incident.getState());
     }
+
+    @Test
+    void includeContainedIncidents() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+
+        assertEquals(List.of(incident), engine.getOpenIncidents());
+    }
 }
