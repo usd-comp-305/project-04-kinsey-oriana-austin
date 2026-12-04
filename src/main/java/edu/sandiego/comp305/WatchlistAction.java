@@ -14,7 +14,7 @@ public class WatchlistAction implements ResponseAction {
     }
     @Override
     public void execute(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        watchlist.watch(IP);
     }
 
     @Override
