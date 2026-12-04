@@ -18,6 +18,8 @@ public class CorrelationEngineTest {
 
     private static final int EXPECTED_INCIDENT_COUNT = 2;
 
+    private static final int SINGLE_INCIDENT = 1;
+
     private static final String ENTITY = "10.0.0.5";
 
     private static final String OTHER_ENTITY = "10.0.0.6";
@@ -311,5 +313,25 @@ public class CorrelationEngineTest {
         incident.advanceState();
 
         assertTrue(engine.getOpenIncidents().isEmpty());
+    }
+
+    @Test
+    void reopenResolvedIncident() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                OTHER_RULE_NAME, Severity.MEDIUM, ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+        incident.advanceState();
+        engine.onAlert(secondAlert);
+
+        assertEquals(SINGLE_INCIDENT, engine.getOpenIncidents().size());
+        assertInstanceOf(InvestigatingState.class,
+                incident.getState());
     }
 }

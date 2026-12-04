@@ -32,6 +32,8 @@ public class CorrelationEngine implements AlertListener {
 
         if (incident.getState() instanceof NewState) {
             incident.advanceState();
+        } else if(incident.getState() instanceof ResolvedState) {
+            incident.reopenIncident();
         }
 
         for (final IncidentListener listener : listeners) {
