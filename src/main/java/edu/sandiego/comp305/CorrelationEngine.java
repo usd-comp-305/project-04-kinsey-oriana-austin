@@ -48,6 +48,14 @@ public class CorrelationEngine implements AlertListener {
     }
 
     public List<Incident> getOpenIncidents() {
-        return List.copyOf(incidents.values());
+        final List<Incident> openIncidents = new ArrayList<>();
+
+        for (final Incident incident : incidents.values()) {
+            if (!(incident.getState() instanceof ResolvedState)) {
+                openIncidents.add(incident);
+            }
+        }
+
+        return List.copyOf(openIncidents);
     }
 }

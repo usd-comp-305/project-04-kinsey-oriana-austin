@@ -297,4 +297,19 @@ public class CorrelationEngineTest {
 
         assertEquals(List.of(incident), engine.getOpenIncidents());
     }
+
+    @Test
+    void excludeResolvedIncidents() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+        incident.advanceState();
+
+        assertTrue(engine.getOpenIncidents().isEmpty());
+    }
 }

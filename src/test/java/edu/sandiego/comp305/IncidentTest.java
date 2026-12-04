@@ -312,4 +312,17 @@ public class IncidentTest {
         assertEquals(List.of(alert), incident.getAlerts());
         assertEquals(Severity.HIGH, incident.getSeverity());
     }
+
+    @Test
+    void reopenResolvedIncident() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+        incident.advanceState();
+        incident.reopenIncident();
+
+        assertInstanceOf(InvestigatingState.class,
+                incident.getState());
+    }
 }
