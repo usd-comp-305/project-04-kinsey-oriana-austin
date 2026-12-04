@@ -33,7 +33,10 @@ public class CorrelationEngine implements AlertListener {
 
     public void addListener(final IncidentListener listener) {
         Objects.requireNonNull(listener, "listener is required");
-        listeners.add(listener);
+
+        if (!listeners.contains(listener)) {
+            listeners.add(listener);
+        }
     }
 
     public List<Incident> getOpenIncidents() {
