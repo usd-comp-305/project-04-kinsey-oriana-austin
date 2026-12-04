@@ -1,15 +1,16 @@
 package edu.sandiego.comp305;
 
+import java.util.Objects;
 
-
-public class WatchlistAction implements ResponseAction {
+public final class WatchlistAction implements ResponseAction {
 
     private final Watchlist watchlist;
 
     private final String IP;
 
     public WatchlistAction(final Watchlist watchlist, final String IP) {
-        this.watchlist = watchlist;
+        this.watchlist = Objects.requireNonNull(
+                watchlist, "watchlist is required");
         this.IP = IP;
     }
     @Override

@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class WatchlistActionTest {
     private static final String IP = "10.0.0.5";
@@ -36,4 +36,9 @@ public class WatchlistActionTest {
         assertFalse(watchlist.isWatched(IP));
     }
 
+    @Test
+    void rejectsNullWatchlist() {
+        assertThrows(NullPointerException.class,
+                () -> new WatchlistAction(null, IP));
+    }
 }
