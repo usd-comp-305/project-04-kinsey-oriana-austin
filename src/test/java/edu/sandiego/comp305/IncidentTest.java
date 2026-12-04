@@ -345,4 +345,16 @@ public class IncidentTest {
 
         assertSame(originalState, incident.getState());
     }
+
+    @Test
+    void doesNotReopenContainedIncident() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+        incident.reopenIncident();
+
+        assertInstanceOf(ContainedState.class,
+                incident.getState());
+    }
 }
