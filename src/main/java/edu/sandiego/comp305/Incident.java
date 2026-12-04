@@ -54,7 +54,9 @@ public final class Incident {
     }
 
     public void reopenIncident() {
-        state = new InvestigatingState();
+        if (state instanceof ResolvedState) {
+            state = new InvestigatingState();
+        }
     }
 
     public IncidentState getState() {
