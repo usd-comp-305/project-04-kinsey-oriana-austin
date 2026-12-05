@@ -450,4 +450,21 @@ public class CorrelationEngineTest {
         assertEquals(SINGLE_INCIDENT, originalIncidents.size());
         assertEquals(EXPECTED_INCIDENT_COUNT, engine.getOpenIncidents().size());
     }
+
+    @Test
+    void groupAlertsWithSameUsername() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final String username = "alice";
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, username, TIME);
+        final Alert secondAlert = new Alert(
+                RULE_NAME, Severity.HIGH, username, TIME);
+
+        engine.onAlert(firstAlert);
+        engine.onAlert(secondAlert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        assertEquals(List.of(firstAlert, secondAlert),
+                incident.getAlerts());
+    }
 }
