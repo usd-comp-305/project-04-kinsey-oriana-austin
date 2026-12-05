@@ -48,7 +48,7 @@ public class CorrelationEngineTest {
 
         engine.onAlert(alert);
 
-        assertEquals(1, engine.getOpenIncidents().size());
+        assertEquals(SINGLE_INCIDENT, engine.getOpenIncidents().size());
         assertEquals(ENTITY,
                 engine.getOpenIncidents().getFirst().getEntity());
     }
@@ -77,7 +77,7 @@ public class CorrelationEngineTest {
         engine.onAlert(firstAlert);
         engine.onAlert(secondAlert);
 
-        assertEquals(1, engine.getOpenIncidents().size());
+        assertEquals(SINGLE_INCIDENT, engine.getOpenIncidents().size());
 
         final Incident incident =
                 engine.getOpenIncidents().getFirst();
@@ -113,8 +113,8 @@ public class CorrelationEngineTest {
         engine.onAlert(secondAlert);
         final List<Incident> incidents = engine.getOpenIncidents();
 
-        assertNotEquals(incidents.get(0).getID(),
-                incidents.get(1).getID());
+        assertNotEquals(incidents.getFirst().getID(),
+                incidents.getLast().getID());
     }
 
     @Test
@@ -213,7 +213,7 @@ public class CorrelationEngineTest {
         final Incident incident =
                 engine.getOpenIncidents().getFirst();
 
-        verify(listener, times(2)).onIncidentUpdated(incident);
+        verify(listener, times(EXPECTED_NOTIFICATION_COUNT)).onIncidentUpdated(incident);
     }
 
     @Test
