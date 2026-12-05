@@ -213,7 +213,8 @@ public class CorrelationEngineTest {
         final Incident incident =
                 engine.getOpenIncidents().getFirst();
 
-        verify(listener, times(EXPECTED_NOTIFICATION_COUNT)).onIncidentUpdated(incident);
+        verify(listener, times(EXPECTED_NOTIFICATION_COUNT))
+                .onIncidentUpdated(incident);
     }
 
     @Test
