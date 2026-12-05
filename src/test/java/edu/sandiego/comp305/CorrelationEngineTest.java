@@ -415,4 +415,22 @@ public class CorrelationEngineTest {
         verify(listener, times(EXPECTED_NOTIFICATION_COUNT))
                 .onIncidentUpdated(incident);
     }
+
+    @Test
+    void doesNotReopenIncidentForDuplicateAlert() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert alert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+
+        engine.onAlert(alert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+        incident.advanceState();
+        engine.onAlert(alert);
+
+        assertInstanceOf(ResolvedState.class,
+                incident.getState());
+        assertTrue(engine.getOpenIncidents().isEmpty());
+    }
 }
