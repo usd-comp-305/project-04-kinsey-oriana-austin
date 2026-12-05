@@ -3,9 +3,12 @@ package edu.sandiego.comp305;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.time.Instant;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
+
+    private static final Instant TIME = Instant.parse("2026-12-01T10:00:00Z");
 
     private static final String IP = "10.0.0.5";
 
@@ -31,4 +34,17 @@ public class ResponseManagerTest {
         return incident;
     }
 
+    private Incident investigatingIncident(
+            final String entity, final Severity severity) {
+        final Incident incident = investigatingIncident(entity);
+        incident.addAlert(new Alert("TestRule", severity, entity, TIME));
+        return incident;
+    }
+
+    @Test
+    void highSeverityIpIncidentBlocksTheIp() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        assertTrue(blockList.isBlocked(IP));
+    }
 }
