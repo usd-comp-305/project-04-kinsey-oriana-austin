@@ -34,14 +34,14 @@ public class WatchlistTest {
     }
 
     @Test
-    void watchingOneDoesntWatchAnother() {
+    void watchingOneIPDoesNotWatchAnother() {
         watchlist.watch(IP);
 
         assertFalse(watchlist.isWatched(OTHER_IP));
     }
 
     @Test
-    void unwatchingOneDoesntUnwatchAnother() {
+    void unwatchingOneIPDoesNotUnwatchAnother() {
         watchlist.watch(IP);
         watchlist.watch(OTHER_IP);
 
