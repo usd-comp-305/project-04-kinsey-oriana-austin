@@ -20,9 +20,7 @@ public class CorrelationEngine implements AlertListener {
         final String entity = alert.getEntity();
 
         final Incident incident = incidents.computeIfAbsent(
-                entity, key -> new Incident(
-                        String.format("INC-%03d",
-                                nextIncidentID++), key));
+                entity, key -> createIncident(key));
 
         if (incident.getAlerts().contains(alert)) {
             return;
@@ -59,5 +57,11 @@ public class CorrelationEngine implements AlertListener {
         }
 
         return List.copyOf(openIncidents);
+    }
+
+    private Incident createIncident(final String entity) {
+        return new Incident(
+                String.format("INC-%03d", nextIncidentID++),
+                entity);
     }
 }
