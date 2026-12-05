@@ -1,9 +1,9 @@
 package edu.sandiego.comp305;
 
+import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import java.time.Instant;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
@@ -28,6 +28,13 @@ public class ResponseManagerTest {
         assertTrue(watchlist.isWatched(IP));
     }
 
+    @Test
+    void highSeverityIpIncidentBlocksTheIp() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        assertTrue(blockList.isBlocked(IP));
+    }
+
     private Incident investigatingIncident(final String entity) {
         final Incident incident = new Incident(ID, entity);
         incident.advanceState();
@@ -41,10 +48,4 @@ public class ResponseManagerTest {
         return incident;
     }
 
-    @Test
-    void highSeverityIpIncidentBlocksTheIp() {
-        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
-
-        assertTrue(blockList.isBlocked(IP));
-    }
 }

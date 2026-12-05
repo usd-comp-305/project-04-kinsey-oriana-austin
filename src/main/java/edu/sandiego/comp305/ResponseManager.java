@@ -25,8 +25,12 @@ public class ResponseManager implements IncidentListener {
     }
 
     public void respondTo(final Incident incident) {
-        new WatchlistAction(watchlist, incident.getEntity())
-                .execute(incident);
+        final String entity = incident.getEntity();
+        if (incident.getSeverity().compareTo(Severity.HIGH) >= 0) {
+            new BlockIPAction(blockList, entity).execute(incident);
+        } else {
+            new WatchlistAction(watchlist, entity).execute(incident);
+        }
     }
 
     public void rollbackExpired(final Instant now) {
