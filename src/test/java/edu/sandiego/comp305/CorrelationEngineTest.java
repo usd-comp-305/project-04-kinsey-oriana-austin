@@ -467,4 +467,22 @@ public class CorrelationEngineTest {
         assertEquals(List.of(firstAlert, secondAlert),
                 incident.getAlerts());
     }
+
+    @Test
+    void keepContainedIncidentWhenAddingAlert() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                OTHER_RULE_NAME, Severity.MEDIUM, ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+        engine.onAlert(secondAlert);
+
+        assertInstanceOf(ContainedState.class,
+                incident.getState());
+    }
 }
