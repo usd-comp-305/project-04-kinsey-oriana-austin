@@ -18,6 +18,8 @@ public class CorrelationEngineTest {
 
     private static final int EXPECTED_INCIDENT_COUNT = 2;
 
+    private static final int EXPECTED_NOTIFICATION_COUNT = 2;
+
     private static final int SINGLE_INCIDENT = 1;
 
     private static final String ENTITY = "10.0.0.5";
@@ -391,5 +393,26 @@ public class CorrelationEngineTest {
 
         assertEquals(Severity.CRITICAL,
                 engine.getOpenIncidents().getFirst().getSeverity());
+    }
+
+    @Test
+    void notifyListenerWhenIncidentIsReopened() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final IncidentListener listener = mock(IncidentListener.class);
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                OTHER_RULE_NAME, Severity.MEDIUM, ENTITY, TIME);
+
+        engine.addListener(listener);
+        engine.onAlert(firstAlert);
+        final Incident incident =
+                engine.getOpenIncidents().getFirst();
+        incident.advanceState();
+        incident.advanceState();
+        engine.onAlert(secondAlert);
+
+        verify(listener, times(EXPECTED_NOTIFICATION_COUNT))
+                .onIncidentUpdated(incident);
     }
 }
