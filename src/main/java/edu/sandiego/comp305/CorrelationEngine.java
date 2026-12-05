@@ -29,10 +29,7 @@ public class CorrelationEngine implements AlertListener {
         incident.addAlert(alert);
 
         updateIncidentState(incident);
-
-        for (final IncidentListener listener : listeners) {
-            listener.onIncidentUpdated(incident);
-        }
+        notifyListeners(incident);
     }
 
     public void addListener(final IncidentListener listener) {
@@ -66,6 +63,12 @@ public class CorrelationEngine implements AlertListener {
             incident.advanceState();
         } else if (incident.getState() instanceof ResolvedState) {
             incident.reopenIncident();
+        }
+    }
+
+    private void notifyListeners(final Incident incident) {
+        for (final IncidentListener listener : listeners) {
+            listener.onIncidentUpdated(incident);
         }
     }
 }
