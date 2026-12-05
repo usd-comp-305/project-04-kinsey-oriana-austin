@@ -433,4 +433,21 @@ public class CorrelationEngineTest {
                 incident.getState());
         assertTrue(engine.getOpenIncidents().isEmpty());
     }
+
+    @Test
+    void returnedOpenIncidentsStayUnchanged() {
+        final CorrelationEngine engine = new CorrelationEngine();
+        final Alert firstAlert = new Alert(
+                RULE_NAME, Severity.HIGH, ENTITY, TIME);
+        final Alert secondAlert = new Alert(
+                RULE_NAME, Severity.HIGH, OTHER_ENTITY, TIME);
+
+        engine.onAlert(firstAlert);
+        final List<Incident> originalIncidents =
+                engine.getOpenIncidents();
+        engine.onAlert(secondAlert);
+
+        assertEquals(SINGLE_INCIDENT, originalIncidents.size());
+        assertEquals(EXPECTED_INCIDENT_COUNT, engine.getOpenIncidents().size());
+    }
 }
