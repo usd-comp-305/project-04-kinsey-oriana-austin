@@ -77,4 +77,11 @@ public class ResponseManagerTest {
         assertInstanceOf(ContainedState.class, incident.getState());
     }
 
+    @Test
+    void incidentUpdateTriggersResponse() {
+        manager.onIncidentUpdated(investigatingIncident(IP, Severity.HIGH));
+
+        assertTrue(blockList.isBlocked(IP));
+    }
+
 }

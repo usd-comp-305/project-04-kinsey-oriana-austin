@@ -23,7 +23,7 @@ public class ResponseManager implements IncidentListener {
 
     @Override
     public void onIncidentUpdated(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        respondTo(incident);
     }
 
     public void respondTo(final Incident incident) {
