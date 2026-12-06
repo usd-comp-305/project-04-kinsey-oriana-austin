@@ -15,23 +15,15 @@ public class DetectionEngine {
     public DetectionEngine(
             final List<Enricher> enrichers,
             final List<DetectionRule> rules) {
-        this.enrichers = List.copyOf(enrichers);
-        this.rules = List.copyOf(rules);
-    }
-
-    public void registerRule(final DetectionRule rule) {
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
-
-    public void addEnricher(final Enricher enricher) {
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
-
-    public void addListener(final AlertListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        this.enrichers = List.copyOf(
+                Objects.requireNonNull(enrichers, "enrichers is required"));
+        this.rules = List.copyOf(
+                Objects.requireNonNull(rules, "rules is required"));
     }
 
     public List<Alert> process(final LogEntry entry) {
+        Objects.requireNonNull(entry, "entry is required");
+
         LogEntry current = entry;
         for (final Enricher enricher : enrichers) {
             current = enricher.enrich(current);
@@ -46,6 +38,7 @@ public class DetectionEngine {
 
     public List<Alert> processAll(final List<LogEntry> entries) {
         Objects.requireNonNull(entries, "entries is required");
+
         final List<Alert> alerts = new ArrayList<>();
         for (final LogEntry entry : entries) {
             alerts.addAll(process(entry));

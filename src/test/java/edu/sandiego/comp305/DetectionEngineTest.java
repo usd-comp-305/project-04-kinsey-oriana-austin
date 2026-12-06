@@ -2,8 +2,10 @@ package edu.sandiego.comp305;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static edu.sandiego.comp305.LogEntries.failure;
 
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -79,5 +81,31 @@ class DetectionEngineTest {
                 failure("10.0.0.5", "alice", 10)));
 
         assertEquals(1, alerts.size());
+    }
+
+    @Test
+    void sharesProfileStoreAcrossEvaluations() {
+        final List<ProfileStore> seenProfiles = new ArrayList<>();
+        final DetectionRule spyRule = new DetectionRule() {
+            @Override
+            public List<Alert> evaluate(
+                    final LogEntry entry, final ProfileStore profiles) {
+                seenProfiles.add(profiles);
+                return List.of();
+            }
+
+            @Override
+            public String getName() {
+                return "SpyRule";
+            }
+        };
+        final DetectionEngine engine =
+                new DetectionEngine(List.of(), List.of(spyRule));
+
+        engine.process(failure("10.0.0.5", "alice", 0));
+        engine.process(failure("10.0.0.5", "alice", 10));
+
+        assertEquals(2, seenProfiles.size());
+        assertSame(seenProfiles.get(0), seenProfiles.get(1));
     }
 }
