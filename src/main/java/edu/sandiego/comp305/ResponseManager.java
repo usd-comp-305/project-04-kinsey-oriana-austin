@@ -2,16 +2,24 @@ package edu.sandiego.comp305;
 
 import java.time.Instant;
 import java.util.Objects;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 
 public final class ResponseManager implements IncidentListener {
 
     private static final int IP_PART_COUNT = 4;
+
+    private static final Duration RESPONSE_DURATION = Duration.ofMinutes(30);
 
     private final BlockList blockList;
 
     private final LockedAccounts lockedAccounts;
 
     private final Watchlist watchlist;
+
+    private final Map<Incident, ResponseAction> activeResponses =
+            new HashMap<>();
 
     public ResponseManager(
             final BlockList blockList,
@@ -34,15 +42,21 @@ public final class ResponseManager implements IncidentListener {
         if (!incident.getState().allowsResponse()) {
             return;
         }
+        final ResponseAction action = chooseAction(incident);
+        action.execute(incident);
+        activeResponses.put(incident, action);
+        incident.advanceState();
+    }
+
+    private ResponseAction chooseAction(final Incident incident) {
         final String entity = incident.getEntity();
         if (incident.getSeverity().compareTo(Severity.HIGH) < 0) {
-            new WatchlistAction(watchlist, entity).execute(incident);
-        } else if (isIp(entity)) {
-            new BlockIPAction(blockList, entity).execute(incident);
-        } else {
-            new LockAccountAction(lockedAccounts, entity).execute(incident);
+            return new WatchlistAction(watchlist, entity);
         }
-        incident.advanceState();
+        if (isIp(entity)) {
+            return new BlockIPAction(blockList, entity);
+        }
+        return new LockAccountAction(lockedAccounts, entity);
     }
 
     public void rollbackExpired(final Instant now) {
