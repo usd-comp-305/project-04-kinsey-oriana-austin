@@ -91,4 +91,16 @@ public class ResponseManagerTest {
                 () -> new ResponseManager(null, lockedAccounts, watchlist));
     }
 
+    @Test
+    void rejectsNullLockedAccounts() {
+        assertThrows(NullPointerException.class,
+                () -> new ResponseManager(blockList, null, watchlist));
+    }
+
+    @Test
+    void rejectsNullWatchlist() {
+        assertThrows(NullPointerException.class,
+                () -> new ResponseManager(blockList, lockedAccounts, null));
+    }
+
 }

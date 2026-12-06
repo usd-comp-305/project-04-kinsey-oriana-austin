@@ -19,8 +19,10 @@ public final class ResponseManager implements IncidentListener {
             final Watchlist watchlist) {
         this.blockList = Objects.requireNonNull(
                 blockList, "blockList is required");
-        this.lockedAccounts = lockedAccounts;
-        this.watchlist = watchlist;
+        this.lockedAccounts = Objects.requireNonNull(
+                lockedAccounts, "lockedAccounts is required");
+        this.watchlist = Objects.requireNonNull(
+                watchlist, "watchlist is required");
     }
 
     @Override
