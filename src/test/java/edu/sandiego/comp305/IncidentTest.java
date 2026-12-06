@@ -312,4 +312,49 @@ public class IncidentTest {
         assertEquals(List.of(alert), incident.getAlerts());
         assertEquals(Severity.HIGH, incident.getSeverity());
     }
+
+    @Test
+    void reopenResolvedIncident() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+        incident.advanceState();
+        incident.reopenIncident();
+
+        assertInstanceOf(InvestigatingState.class,
+                incident.getState());
+    }
+
+    @Test
+    void doesNotReopenNewIncident() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.reopenIncident();
+
+        assertInstanceOf(NewState.class, incident.getState());
+    }
+
+    @Test
+    void doesNotReopenInvestigatingIncident() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        final IncidentState originalState = incident.getState();
+        incident.reopenIncident();
+
+        assertSame(originalState, incident.getState());
+    }
+
+    @Test
+    void doesNotReopenContainedIncident() {
+        final Incident incident = new Incident(ID, ENTITY);
+
+        incident.advanceState();
+        incident.advanceState();
+        incident.reopenIncident();
+
+        assertInstanceOf(ContainedState.class,
+                incident.getState());
+    }
 }

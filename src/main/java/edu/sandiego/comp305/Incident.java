@@ -53,6 +53,12 @@ public final class Incident {
         state = state.next(this);
     }
 
+    public void reopenIncident() {
+        if (state instanceof ResolvedState) {
+            state = new InvestigatingState();
+        }
+    }
+
     public IncidentState getState() {
         return state;
     }
