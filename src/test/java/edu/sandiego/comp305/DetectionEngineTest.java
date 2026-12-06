@@ -3,6 +3,7 @@ package edu.sandiego.comp305;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static edu.sandiego.comp305.LogEntries.failure;
 
 import java.util.ArrayList;
@@ -74,7 +75,8 @@ class DetectionEngineTest {
     void processAllEvaluatesEntriesInOrderAndAggregatesAlerts() {
         final DetectionRule bruteForce =
                 new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
-        final DetectionEngine engine = new DetectionEngine(List.of(), List.of(bruteForce));
+        final DetectionEngine engine = new DetectionEngine(
+                List.of(), List.of(bruteForce));
 
         final List<Alert> alerts = engine.processAll(List.of(
                 failure("10.0.0.5", "alice", 0),
@@ -107,5 +109,24 @@ class DetectionEngineTest {
 
         assertEquals(2, seenProfiles.size());
         assertSame(seenProfiles.get(0), seenProfiles.get(1));
+    }
+
+    @Test
+    void rejectsNullArguments() {
+        final DetectionEngine engine =
+                new DetectionEngine(List.of(), List.of());
+
+        assertThrows(
+                NullPointerException.class,
+                () -> new DetectionEngine(null, List.of()));
+        assertThrows(
+                NullPointerException.class,
+                () -> new DetectionEngine(List.of(), null));
+        assertThrows(
+                NullPointerException.class,
+                () -> engine.process(null));
+        assertThrows(
+                NullPointerException.class,
+                () -> engine.processAll(null));
     }
 }
