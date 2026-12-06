@@ -12,6 +12,8 @@ public class ResponseManagerTest {
 
     private static final String IP = "10.0.0.5";
 
+    private static final String USER = "michelle";
+
     private final BlockList blockList = new BlockList();
 
     private final Watchlist watchlist = new Watchlist();
@@ -46,6 +48,13 @@ public class ResponseManagerTest {
         final Incident incident = investigatingIncident(entity);
         incident.addAlert(new Alert("TestRule", severity, entity, TIME));
         return incident;
+    }
+
+    @Test
+    void highSeverityUsernameIncidentLocksTheAccount() {
+        manager.respondTo(investigatingIncident(USER, Severity.HIGH));
+
+        assertTrue(lockedAccounts.isLocked(USER));
     }
 
 }
