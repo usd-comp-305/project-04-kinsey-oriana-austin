@@ -38,6 +38,7 @@ public class ResponseManager implements IncidentListener {
         } else {
             new LockAccountAction(lockedAccounts, entity).execute(incident);
         }
+        incident.advanceState();
     }
 
     public void rollbackExpired(final Instant now) {

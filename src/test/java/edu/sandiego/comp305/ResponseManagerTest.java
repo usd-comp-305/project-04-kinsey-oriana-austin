@@ -4,6 +4,7 @@ import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
@@ -65,6 +66,15 @@ public class ResponseManagerTest {
         manager.respondTo(incident);
 
         assertFalse(blockList.isBlocked(IP));
+    }
+
+    @Test
+    void respondingMovesIncidentToContained() {
+        final Incident incident = investigatingIncident(IP, Severity.HIGH);
+
+        manager.respondTo(incident);
+
+        assertInstanceOf(ContainedState.class, incident.getState());
     }
 
 }
