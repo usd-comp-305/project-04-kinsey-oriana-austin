@@ -1,5 +1,6 @@
 package edu.sandiego.comp305;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static edu.sandiego.comp305.LogEntries.failure;
 
@@ -16,5 +17,21 @@ class DetectionEngineTest {
                 engine.process(failure("10.0.0.5", "alice", 0));
 
         assertTrue(alerts.isEmpty());
+    }
+
+    @Test
+    void evaluatesRuleAcrossEntriesAndReturnsTriggeredAlerts() {
+        final DetectionRule bruteForce =
+                new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
+        final DetectionEngine engine =
+                new DetectionEngine(List.of(), List.of(bruteForce));
+
+        assertTrue(engine.process(failure("10.0.0.5", "alice", 0)).isEmpty());
+
+        final List<Alert> alerts =
+                engine.process(failure("10.0.0.5", "alice", 10));
+
+        assertEquals(1, alerts.size());
+        assertEquals("BruteForce (source IP)", alerts.get(0).getRuleName());
     }
 }
