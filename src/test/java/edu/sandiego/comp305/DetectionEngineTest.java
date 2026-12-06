@@ -34,4 +34,21 @@ class DetectionEngineTest {
         assertEquals(1, alerts.size());
         assertEquals("BruteForce (source IP)", alerts.get(0).getRuleName());
     }
+
+    @Test
+    void enrichesEntryBeforeEvaluatingRules() {
+        final Enricher enricher =
+                new KnownBadIpEnricher(java.util.Set.of("10.0.0.5"));
+        final DetectionRule bruteForce =
+                new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
+        final DetectionEngine engine =
+                new DetectionEngine(List.of(enricher), List.of(bruteForce));
+
+        engine.process(failure("10.0.0.5", "alice", 0));
+        final List<Alert> alerts =
+                engine.process(failure("10.0.0.5", "alice", 10));
+
+        assertEquals(1, alerts.size());
+        assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
+    }
 }
