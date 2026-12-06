@@ -27,6 +27,9 @@ public class ResponseManager implements IncidentListener {
     }
 
     public void respondTo(final Incident incident) {
+        if (!incident.getState().allowsResponse()) {
+            return;
+        }
         final String entity = incident.getEntity();
         if (incident.getSeverity().compareTo(Severity.HIGH) < 0) {
             new WatchlistAction(watchlist, entity).execute(incident);

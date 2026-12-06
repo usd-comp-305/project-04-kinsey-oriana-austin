@@ -2,8 +2,8 @@ package edu.sandiego.comp305;
 
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
@@ -55,6 +55,16 @@ public class ResponseManagerTest {
         manager.respondTo(investigatingIncident(USER, Severity.HIGH));
 
         assertTrue(lockedAccounts.isLocked(USER));
+    }
+
+    @Test
+    void doesntRespondWhenIncidentIsNotInvestigating() {
+        final Incident incident = new Incident(ID, IP);
+        incident.addAlert(new Alert("TestRule", Severity.HIGH, IP, TIME));
+
+        manager.respondTo(incident);
+
+        assertFalse(blockList.isBlocked(IP));
     }
 
 }
