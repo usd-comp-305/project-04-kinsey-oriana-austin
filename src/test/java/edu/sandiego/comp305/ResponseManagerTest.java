@@ -137,4 +137,10 @@ public class ResponseManagerTest {
 
         assertTrue(blockList.isBlocked(IP));
     }
+
+    @Test
+    void rollbackRejectsNullTime() {
+        assertThrows(NullPointerException.class,
+                () -> manager.rollbackExpired(null));
+    }
 }
