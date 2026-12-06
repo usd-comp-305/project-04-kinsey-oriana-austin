@@ -118,4 +118,15 @@ public class ResponseManagerTest {
 
         assertFalse(blockList.isBlocked(IP));
     }
+
+    @Test
+    void rollbackMovesIncidentToResolved() {
+        final Incident incident = investigatingIncident(IP, Severity.HIGH);
+
+        manager.respondTo(incident);
+        manager.rollbackExpired(AFTER_EXPIRY);
+
+        assertInstanceOf(ResolvedState.class, incident.getState());
+    }
+
 }
