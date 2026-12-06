@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
@@ -82,6 +83,12 @@ public class ResponseManagerTest {
         manager.onIncidentUpdated(investigatingIncident(IP, Severity.HIGH));
 
         assertTrue(blockList.isBlocked(IP));
+    }
+
+    @Test
+    void rejectsNullBlockList() {
+        assertThrows(NullPointerException.class,
+                () -> new ResponseManager(null, lockedAccounts, watchlist));
     }
 
 }

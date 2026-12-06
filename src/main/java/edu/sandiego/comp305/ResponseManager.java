@@ -1,8 +1,9 @@
 package edu.sandiego.comp305;
 
 import java.time.Instant;
+import java.util.Objects;
 
-public class ResponseManager implements IncidentListener {
+public final class ResponseManager implements IncidentListener {
 
     private static final int IP_PART_COUNT = 4;
 
@@ -16,7 +17,8 @@ public class ResponseManager implements IncidentListener {
             final BlockList blockList,
             final LockedAccounts lockedAccounts,
             final Watchlist watchlist) {
-        this.blockList = blockList;
+        this.blockList = Objects.requireNonNull(
+                blockList, "blockList is required");
         this.lockedAccounts = lockedAccounts;
         this.watchlist = watchlist;
     }
