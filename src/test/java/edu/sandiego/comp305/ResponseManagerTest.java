@@ -129,4 +129,12 @@ public class ResponseManagerTest {
         assertInstanceOf(ResolvedState.class, incident.getState());
     }
 
+    @Test
+    void rollbackKeepsResponseThatHasNotExpired() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        manager.rollbackExpired(BEFORE_EXPIRY);
+
+        assertTrue(blockList.isBlocked(IP));
+    }
 }
