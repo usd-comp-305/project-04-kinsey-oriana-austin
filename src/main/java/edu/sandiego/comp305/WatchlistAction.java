@@ -1,19 +1,35 @@
 package edu.sandiego.comp305;
 
-public class WatchlistAction implements ResponseAction {
+import java.util.Objects;
+
+public final class WatchlistAction implements ResponseAction {
+
+    private final Watchlist watchlist;
+
+    private final String IP;
+
+    public WatchlistAction(final Watchlist watchlist, final String IP) {
+        this.watchlist = Objects.requireNonNull(
+                watchlist, "watchlist is required");
+        Objects.requireNonNull(IP);
+        if (IP.isBlank())  {
+            throw new IllegalArgumentException("IP cannot be blank");
+        }
+        this.IP = IP;
+    }
 
     @Override
     public void execute(final Incident incident) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        watchlist.watch(IP);
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        watchlist.unwatch(IP);
     }
 
     @Override
     public String describe() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return "Watch IP " + IP;
     }
 }

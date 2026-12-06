@@ -154,4 +154,5 @@ class PasswordSprayRuleTest {
     private static PasswordSprayRule rule() {
         return new PasswordSprayRule(WINDOW_SECONDS, THRESHOLD);
     }
+
 }
