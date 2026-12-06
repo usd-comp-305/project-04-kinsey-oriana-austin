@@ -1,6 +1,13 @@
 package edu.sandiego.comp305;
 
+import java.util.List;
+
 public class DetectionEngine {
+
+    public DetectionEngine(
+            final List<Enricher> enrichers,
+            final List<DetectionRule> rules) {
+    }
 
     public void registerRule(final DetectionRule rule) {
         throw new UnsupportedOperationException("Not implemented yet");
@@ -14,7 +21,7 @@ public class DetectionEngine {
         throw new UnsupportedOperationException("Not implemented yet");
     }
 
-    public void process(final LogEntry entry) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public List<Alert> process(final LogEntry entry) {
+        return List.of();
     }
 }
