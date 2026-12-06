@@ -67,4 +67,17 @@ class DetectionEngineTest {
 
         assertEquals(2, alerts.size());
     }
+
+    @Test
+    void processAllEvaluatesEntriesInOrderAndAggregatesAlerts() {
+        final DetectionRule bruteForce =
+                new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
+        final DetectionEngine engine = new DetectionEngine(List.of(), List.of(bruteForce));
+
+        final List<Alert> alerts = engine.processAll(List.of(
+                failure("10.0.0.5", "alice", 0),
+                failure("10.0.0.5", "alice", 10)));
+
+        assertEquals(1, alerts.size());
+    }
 }
