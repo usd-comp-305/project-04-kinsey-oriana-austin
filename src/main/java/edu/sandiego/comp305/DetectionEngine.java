@@ -2,6 +2,7 @@ package edu.sandiego.comp305;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class DetectionEngine {
 
@@ -39,6 +40,15 @@ public class DetectionEngine {
         final List<Alert> alerts = new ArrayList<>();
         for (final DetectionRule rule : rules) {
             alerts.addAll(rule.evaluate(current, profiles));
+        }
+        return List.copyOf(alerts);
+    }
+
+    public List<Alert> processAll(final List<LogEntry> entries) {
+        Objects.requireNonNull(entries, "entries is required");
+        final List<Alert> alerts = new ArrayList<>();
+        for (final LogEntry entry : entries) {
+            alerts.addAll(process(entry));
         }
         return List.copyOf(alerts);
     }

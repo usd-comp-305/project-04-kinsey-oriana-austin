@@ -51,4 +51,20 @@ class DetectionEngineTest {
         assertEquals(1, alerts.size());
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }
+
+    @Test
+    void collectsAlertsFromMultipleMatchingRules() {
+        final DetectionRule byIp =
+                new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
+        final DetectionRule byUser =
+                new BruteForceRule(BruteForceRule.Target.USERNAME, 60, 2);
+        final DetectionEngine engine =
+                new DetectionEngine(List.of(), List.of(byIp, byUser));
+
+        engine.process(failure("10.0.0.5", "alice", 0));
+        final List<Alert> alerts =
+                engine.process(failure("10.0.0.5", "alice", 10));
+
+        assertEquals(2, alerts.size());
+    }
 }
