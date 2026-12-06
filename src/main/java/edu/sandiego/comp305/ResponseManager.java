@@ -1,10 +1,12 @@
 package edu.sandiego.comp305;
 
-import java.time.Instant;
-import java.util.Objects;
 import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public final class ResponseManager implements IncidentListener {
 
@@ -60,7 +62,30 @@ public final class ResponseManager implements IncidentListener {
     }
 
     public void rollbackExpired(final Instant now) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        Objects.requireNonNull(now, "now is required");
+        final List<Incident> expired = new ArrayList<>();
+        for (final Incident incident : activeResponses.keySet()) {
+            if (isExpired(incident, now)) {
+                expired.add(incident);
+            }
+        }
+        for (final Incident incident : expired) {
+            final ResponseAction action = activeResponses.remove(incident);
+            action.undo();
+            incident.advanceState();
+        }
+    }
+
+    // A response expires RESPONSE_DURATION after the incident's last alert.
+    private static boolean isExpired(final Incident incident,
+                                     final Instant now) {
+        final List<Alert> alerts = incident.getAlerts();
+        if (alerts.isEmpty()) {
+            return false;
+        }
+        final Instant lastAlert = alerts.getLast().getTime();
+        final Instant expiresAt = lastAlert.plus(RESPONSE_DURATION);
+        return now.compareTo(expiresAt) >= 0;
     }
 
     // True if the entity is an IP address like "10.0.0.5",

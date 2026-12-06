@@ -6,11 +6,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.time.Duration;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
 
     private static final Instant TIME = Instant.parse("2026-12-01T10:00:00Z");
+
+    private static final Instant AFTER_EXPIRY =
+            TIME.plus(Duration.ofMinutes(31));
+
+    private static final Instant BEFORE_EXPIRY =
+            TIME.plus(Duration.ofMinutes(10));
 
     private static final String IP = "10.0.0.5";
 
@@ -103,4 +110,12 @@ public class ResponseManagerTest {
                 () -> new ResponseManager(blockList, lockedAccounts, null));
     }
 
+    @Test
+    void rollbackUndoesExpiredResponse() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        manager.rollbackExpired(AFTER_EXPIRY);
+
+        assertFalse(blockList.isBlocked(IP));
+    }
 }
