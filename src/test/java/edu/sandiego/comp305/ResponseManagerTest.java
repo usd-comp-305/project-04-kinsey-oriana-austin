@@ -67,7 +67,7 @@ public class ResponseManagerTest {
     }
 
     @Test
-    void doesntRespondWhenIncidentIsNotInvestigating() {
+    void doesNotRespondWhenIncidentIsNotInvestigating() {
         final Incident incident = new Incident(ID, IP);
         incident.addAlert(new Alert("TestRule", Severity.HIGH, IP, TIME));
 
