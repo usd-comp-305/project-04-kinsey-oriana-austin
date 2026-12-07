@@ -55,7 +55,7 @@ public final class ResponseManager implements IncidentListener {
         if (incident.getSeverity().compareTo(Severity.HIGH) < 0) {
             return new WatchlistAction(watchlist, entity);
         }
-        if (isIp(entity)) {
+        if (isIP(entity)) {
             return new BlockIPAction(blockList, entity);
         }
         return new LockAccountAction(lockedAccounts, entity);
@@ -90,7 +90,7 @@ public final class ResponseManager implements IncidentListener {
 
     // True if the entity is an IP address like "10.0.0.5",
     // false if it's a username like "michelle".
-    private static boolean isIp(final String entity) {
+    private static boolean isIP(final String entity) {
         final String[] parts = entity.split("\\.");
         if (parts.length != IP_PART_COUNT) {
             return false;
