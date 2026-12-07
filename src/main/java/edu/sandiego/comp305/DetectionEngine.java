@@ -1,20 +1,48 @@
 package edu.sandiego.comp305;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 public class DetectionEngine {
 
-    public void registerRule(final DetectionRule rule) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    private final List<Enricher> enrichers;
+
+    private final List<DetectionRule> rules;
+
+    private final ProfileStore profiles = new ProfileStore();
+
+    public DetectionEngine(
+            final List<Enricher> enrichers,
+            final List<DetectionRule> rules) {
+        this.enrichers = List.copyOf(
+                Objects.requireNonNull(enrichers, "enrichers is required"));
+        this.rules = List.copyOf(
+                Objects.requireNonNull(rules, "rules is required"));
     }
 
-    public void addEnricher(final Enricher enricher) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public List<Alert> process(final LogEntry entry) {
+        Objects.requireNonNull(entry, "entry is required");
+
+        LogEntry current = entry;
+        for (final Enricher enricher : enrichers) {
+            current = enricher.enrich(current);
+        }
+
+        final List<Alert> alerts = new ArrayList<>();
+        for (final DetectionRule rule : rules) {
+            alerts.addAll(rule.evaluate(current, profiles));
+        }
+        return List.copyOf(alerts);
     }
 
-    public void addListener(final AlertListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
+    public List<Alert> processAll(final List<LogEntry> entries) {
+        Objects.requireNonNull(entries, "entries is required");
 
-    public void process(final LogEntry entry) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        final List<Alert> alerts = new ArrayList<>();
+        for (final LogEntry entry : entries) {
+            alerts.addAll(process(entry));
+        }
+        return List.copyOf(alerts);
     }
 }
