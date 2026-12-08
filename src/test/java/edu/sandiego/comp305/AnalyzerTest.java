@@ -3,8 +3,8 @@ package edu.sandiego.comp305;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.ArrayList;
 
 public class AnalyzerTest {
 
@@ -107,5 +107,15 @@ public class AnalyzerTest {
 
         assertTrue(report.contains(
                 "[CRITICAL] BruteForce (source IP) on 203.0.113.66"));
+    }
+
+    @Test
+    void expiredBlockIsUndone() {
+        final List<String> lines = new ArrayList<>(BRUTE_FORCE_LINES);
+        lines.add("2026-12-01T10:40:00Z 10.0.0.8 - LOGIN_SUCCESS 22");
+
+        final String report = Analyzer.analyze(lines);
+
+        assertTrue(report.contains("Undo Block IP 10.0.0.5"));
     }
 }

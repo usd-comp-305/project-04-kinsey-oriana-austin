@@ -30,6 +30,7 @@ public class Analyzer {
                 for (final Alert alert : found) {
                     correlationEngine.onAlert(alert);
                 }
+                responseManager.rollbackExpired(entry.get().getTimestamp());
             }
         }
 
