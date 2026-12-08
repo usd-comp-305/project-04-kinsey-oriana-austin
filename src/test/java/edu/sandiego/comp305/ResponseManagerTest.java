@@ -6,7 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.time.Duration;
+import java.util.List;
 
 public class ResponseManagerTest {
     private static final String ID = "INC-001";
@@ -142,5 +144,12 @@ public class ResponseManagerTest {
     void rollbackRejectsNullTime() {
         assertThrows(NullPointerException.class,
                 () -> manager.rollbackExpired(null));
+    }
+
+    @Test
+    void respondingRecordsTheActionTaken() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        assertEquals(List.of("Block IP 10.0.0.5"), manager.getActionsTaken());
     }
 }

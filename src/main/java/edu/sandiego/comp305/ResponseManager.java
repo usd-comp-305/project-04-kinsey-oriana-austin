@@ -23,6 +23,8 @@ public final class ResponseManager implements IncidentListener {
     private final Map<Incident, ResponseAction> activeResponses =
             new HashMap<>();
 
+    private final List<String> actionsTaken = new ArrayList<>();
+
     public ResponseManager(
             final BlockList blockList,
             final LockedAccounts lockedAccounts,
@@ -46,8 +48,13 @@ public final class ResponseManager implements IncidentListener {
         }
         final ResponseAction action = chooseAction(incident);
         action.execute(incident);
+        actionsTaken.add(action.describe());
         activeResponses.put(incident, action);
         incident.advanceState();
+    }
+
+    public List<String> getActionsTaken() {
+        return List.copyOf(actionsTaken);
     }
 
     private ResponseAction chooseAction(final Incident incident) {
