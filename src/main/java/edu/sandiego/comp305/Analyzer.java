@@ -3,8 +3,12 @@ package edu.sandiego.comp305;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class Analyzer {
+
+    private static final Set<String> KNOWN_BAD_IPS =
+            Set.of("203.0.113.66");
 
     private Analyzer() {
     }
@@ -36,7 +40,7 @@ public class Analyzer {
 
     private static DetectionEngine createDetectionEngine() {
         return new DetectionEngine(
-                List.of(),
+                List.of(new KnownBadIpEnricher(KNOWN_BAD_IPS)),
                 List.of(
                         new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
                         new BruteForceRule(BruteForceRule.Target.USERNAME),

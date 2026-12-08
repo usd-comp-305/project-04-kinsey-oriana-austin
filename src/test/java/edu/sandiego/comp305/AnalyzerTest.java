@@ -94,4 +94,19 @@ public class AnalyzerTest {
         assertTrue(report.contains("[HIGH] PasswordSpray on 10.0.0.7"));
     }
 
+    @Test
+    void knownBadIpMakesBruteForceCritical() {
+        final List<String> lines = List.of(
+                "2026-12-01T10:00:00Z 203.0.113.66 - LOGIN_FAILURE 22",
+                "2026-12-01T10:00:01Z 203.0.113.66 - LOGIN_FAILURE 22",
+                "2026-12-01T10:00:02Z 203.0.113.66 - LOGIN_FAILURE 22",
+                "2026-12-01T10:00:03Z 203.0.113.66 - LOGIN_FAILURE 22",
+                "2026-12-01T10:00:04Z 203.0.113.66 - LOGIN_FAILURE 22");
+
+        final String report = Analyzer.analyze(lines);
+
+        assertTrue(report.contains(
+                "[CRITICAL] BruteForce (source IP) on 203.0.113.66"));
+    }
+
 }
