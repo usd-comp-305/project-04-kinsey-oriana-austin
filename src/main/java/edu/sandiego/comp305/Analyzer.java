@@ -15,11 +15,20 @@ public class Analyzer {
                 List.of(),
                 List.of(new BruteForceRule(BruteForceRule.Target.SOURCE_IP)));
 
+        final CorrelationEngine correlationEngine = new CorrelationEngine();
+        final ResponseManager responseManager = new ResponseManager(
+                new BlockList(), new LockedAccounts(), new Watchlist());
+        correlationEngine.addListener(responseManager);
+
         final List<Alert> alerts = new ArrayList<>();
         for (final String line : lines) {
             final Optional<LogEntry> entry = parser.parse(line);
             if (entry.isPresent()) {
-                alerts.addAll(detectionEngine.process(entry.get()));
+                final List<Alert> found = detectionEngine.process(entry.get());
+                alerts.addAll(found);
+                for (final Alert alert : found) {
+                    correlationEngine.onAlert(alert);
+                }
             }
         }
 
@@ -32,7 +41,17 @@ public class Analyzer {
                     .append(alert.getRuleName()).append(" on ")
                     .append(alert.getEntity()).append("\n");
         }
-        report.append("INCIDENTS\n  none\n");
+        report.append("INCIDENTS\n");
+        final List<Incident> incidents = correlationEngine.getOpenIncidents();
+        if (incidents.isEmpty()) {
+            report.append("  none\n");
+        }
+        for (final Incident incident : incidents) {
+            report.append("  ").append(incident.getID()).append(" ")
+                    .append(incident.getEntity()).append(" ")
+                    .append(incident.getSeverity()).append(" ")
+                    .append(incident.getState().getName()).append("\n");
+        }
         report.append("ACTIONS\n  none\n");
         return report.toString();
     }
