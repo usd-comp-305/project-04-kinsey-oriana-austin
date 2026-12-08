@@ -45,4 +45,18 @@ public class AnalyzerTest {
 
         assertTrue(report.contains("Block IP 10.0.0.5"));
     }
+
+    @Test
+    void bruteForceOnUsernameLocksTheAccount() {
+        final List<String> lines = List.of(
+                "2026-12-01T10:00:00Z 10.0.0.1 michelle LOGIN_FAILURE 22",
+                "2026-12-01T10:00:01Z 10.0.0.2 michelle LOGIN_FAILURE 22",
+                "2026-12-01T10:00:02Z 10.0.0.3 michelle LOGIN_FAILURE 22",
+                "2026-12-01T10:00:03Z 10.0.0.4 michelle LOGIN_FAILURE 22",
+                "2026-12-01T10:00:04Z 10.0.0.5 michelle LOGIN_FAILURE 22");
+
+        final String report = Analyzer.analyze(lines);
+
+        assertTrue(report.contains("Lock account michelle"));
+    }
 }

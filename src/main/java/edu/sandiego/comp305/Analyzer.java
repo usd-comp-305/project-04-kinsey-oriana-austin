@@ -1,7 +1,7 @@
 package edu.sandiego.comp305;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class Analyzer {
@@ -11,10 +11,7 @@ public class Analyzer {
 
     public static String analyze(final List<String> lines) {
         final LogParser parser = new AuthLogParser();
-        final DetectionEngine detectionEngine = new DetectionEngine(
-                List.of(),
-                List.of(new BruteForceRule(BruteForceRule.Target.SOURCE_IP)));
-
+        final DetectionEngine detectionEngine = createDetectionEngine();
         final CorrelationEngine correlationEngine = new CorrelationEngine();
         final ResponseManager responseManager = new ResponseManager(
                 new BlockList(), new LockedAccounts(), new Watchlist());
@@ -32,35 +29,58 @@ public class Analyzer {
             }
         }
 
-        final StringBuilder report = new StringBuilder("ALERTS\n");
-        if (alerts.isEmpty()) {
-            report.append("  none\n");
-        }
+        return formatReport(alerts,
+                correlationEngine.getOpenIncidents(),
+                responseManager.getActionsTaken());
+    }
+
+    private static DetectionEngine createDetectionEngine() {
+        return new DetectionEngine(
+                List.of(),
+                List.of(
+                        new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
+                        new BruteForceRule(BruteForceRule.Target.USERNAME)));
+    }
+
+    private static String formatReport(final List<Alert> alerts,
+                                       final List<Incident> incidents,
+                                       final List<String> actions) {
+        final List<String> alertLines = new ArrayList<>();
         for (final Alert alert : alerts) {
-            report.append("  [").append(alert.getSeverity()).append("] ")
-                    .append(alert.getRuleName()).append(" on ")
-                    .append(alert.getEntity()).append("\n");
+            alertLines.add(formatAlert(alert));
         }
-        report.append("INCIDENTS\n");
-        final List<Incident> incidents = correlationEngine.getOpenIncidents();
-        if (incidents.isEmpty()) {
-            report.append("  none\n");
-        }
+        final List<String> incidentLines = new ArrayList<>();
         for (final Incident incident : incidents) {
-            report.append("  ").append(incident.getID()).append(" ")
-                    .append(incident.getEntity()).append(" ")
-                    .append(incident.getSeverity()).append(" ")
-                    .append(incident.getState().getName()).append("\n");
+            incidentLines.add(formatIncident(incident));
         }
-        report.append("ACTIONS\n");
-        final List<String> actions = responseManager.getActionsTaken();
-        if (actions.isEmpty()) {
+
+        final StringBuilder report = new StringBuilder();
+        appendSection(report, "ALERTS", alertLines);
+        appendSection(report, "INCIDENTS", incidentLines);
+        appendSection(report, "ACTIONS", actions);
+        return report.toString();
+    }
+
+    private static void appendSection(final StringBuilder report,
+                                      final String title, final List<String> items) {
+        report.append(title).append("\n");
+        if (items.isEmpty()) {
             report.append("  none\n");
         }
-        for (final String action : actions) {
-            report.append("  ").append(action).append("\n");
+        for (final String item : items) {
+            report.append("  ").append(item).append("\n");
         }
-        return report.toString();
+    }
+
+    private static String formatAlert(final Alert alert) {
+        return "[" + alert.getSeverity() + "] " + alert.getRuleName()
+                + " on " + alert.getEntity();
+    }
+
+    private static String formatIncident(final Incident incident) {
+        return incident.getID() + " " + incident.getEntity() + " "
+                + incident.getSeverity() + " "
+                + incident.getState().getName();
     }
 
     public static void main(final String[] args) {
