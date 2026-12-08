@@ -38,4 +38,11 @@ public class AnalyzerTest {
 
         assertTrue(report.contains("INC-001 10.0.0.5 HIGH Contained"));
     }
+
+    @Test
+    void bruteForceBlocksTheIp() {
+        final String report = Analyzer.analyze(BRUTE_FORCE_LINES);
+
+        assertTrue(report.contains("Block IP 10.0.0.5"));
+    }
 }

@@ -52,7 +52,14 @@ public class Analyzer {
                     .append(incident.getSeverity()).append(" ")
                     .append(incident.getState().getName()).append("\n");
         }
-        report.append("ACTIONS\n  none\n");
+        report.append("ACTIONS\n");
+        final List<String> actions = responseManager.getActionsTaken();
+        if (actions.isEmpty()) {
+            report.append("  none\n");
+        }
+        for (final String action : actions) {
+            report.append("  ").append(action).append("\n");
+        }
         return report.toString();
     }
 
