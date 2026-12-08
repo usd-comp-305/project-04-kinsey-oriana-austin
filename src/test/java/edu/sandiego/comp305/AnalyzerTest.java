@@ -108,5 +108,4 @@ public class AnalyzerTest {
         assertTrue(report.contains(
                 "[CRITICAL] BruteForce (source IP) on 203.0.113.66"));
     }
-
 }

@@ -152,4 +152,15 @@ public class ResponseManagerTest {
 
         assertEquals(List.of("Block IP 10.0.0.5"), manager.getActionsTaken());
     }
+
+    @Test
+    void rollbackRecordsTheUndo() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        manager.rollbackExpired(AFTER_EXPIRY);
+
+        assertEquals(List.of("Block IP 10.0.0.5", "Undo Block IP 10.0.0.5"),
+                manager.getActionsTaken());
+    }
+
 }

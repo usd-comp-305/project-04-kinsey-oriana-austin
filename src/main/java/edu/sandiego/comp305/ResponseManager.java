@@ -79,6 +79,7 @@ public final class ResponseManager implements IncidentListener {
         for (final Incident incident : expired) {
             final ResponseAction action = activeResponses.remove(incident);
             action.undo();
+            actionsTaken.add("Undo " + action.describe());
             incident.advanceState();
         }
     }
