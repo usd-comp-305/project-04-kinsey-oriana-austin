@@ -39,7 +39,8 @@ public class Analyzer {
                 List.of(),
                 List.of(
                         new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
-                        new BruteForceRule(BruteForceRule.Target.USERNAME)));
+                        new BruteForceRule(BruteForceRule.Target.USERNAME),
+                        new PortScanRule()));
     }
 
     private static String formatReport(final List<Alert> alerts,
@@ -62,7 +63,8 @@ public class Analyzer {
     }
 
     private static void appendSection(final StringBuilder report,
-                                      final String title, final List<String> items) {
+                                      final String title,
+                                      final List<String> items) {
         report.append(title).append("\n");
         if (items.isEmpty()) {
             report.append("  none\n");

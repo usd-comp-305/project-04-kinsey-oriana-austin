@@ -59,4 +59,25 @@ public class AnalyzerTest {
 
         assertTrue(report.contains("Lock account michelle"));
     }
+
+    @Test
+    void portScanWatchesTheIp() {
+        final List<String> lines = List.of(
+                "2026-12-01T10:00:00Z 10.0.0.9 - CONNECTION_ATTEMPT 20",
+                "2026-12-01T10:00:01Z 10.0.0.9 - CONNECTION_ATTEMPT 21",
+                "2026-12-01T10:00:02Z 10.0.0.9 - CONNECTION_ATTEMPT 22",
+                "2026-12-01T10:00:03Z 10.0.0.9 - CONNECTION_ATTEMPT 23",
+                "2026-12-01T10:00:04Z 10.0.0.9 - CONNECTION_ATTEMPT 24",
+                "2026-12-01T10:00:05Z 10.0.0.9 - CONNECTION_ATTEMPT 25",
+                "2026-12-01T10:00:06Z 10.0.0.9 - CONNECTION_ATTEMPT 26",
+                "2026-12-01T10:00:07Z 10.0.0.9 - CONNECTION_ATTEMPT 27",
+                "2026-12-01T10:00:08Z 10.0.0.9 - CONNECTION_ATTEMPT 28",
+                "2026-12-01T10:00:09Z 10.0.0.9 - CONNECTION_ATTEMPT 29");
+
+        final String report = Analyzer.analyze(lines);
+
+        assertTrue(report.contains("[MEDIUM] PortScan on 10.0.0.9"));
+        assertTrue(report.contains("Watch IP 10.0.0.9"));
+    }
+
 }
