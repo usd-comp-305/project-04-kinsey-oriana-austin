@@ -40,7 +40,8 @@ public class Analyzer {
                 List.of(
                         new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
                         new BruteForceRule(BruteForceRule.Target.USERNAME),
-                        new PortScanRule()));
+                        new PortScanRule(),
+                        new PasswordSprayRule()));
     }
 
     private static String formatReport(final List<Alert> alerts,

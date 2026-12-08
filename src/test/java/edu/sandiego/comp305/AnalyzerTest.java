@@ -80,4 +80,18 @@ public class AnalyzerTest {
         assertTrue(report.contains("Watch IP 10.0.0.9"));
     }
 
+    @Test
+    void passwordSprayShowsUpInAlerts() {
+        final List<String> lines = List.of(
+                "2026-12-01T10:00:00Z 10.0.0.7 alice LOGIN_FAILURE 22",
+                "2026-12-01T10:00:01Z 10.0.0.7 bob LOGIN_FAILURE 22",
+                "2026-12-01T10:00:02Z 10.0.0.7 carol LOGIN_FAILURE 22",
+                "2026-12-01T10:00:03Z 10.0.0.7 dave LOGIN_FAILURE 22",
+                "2026-12-01T10:00:04Z 10.0.0.7 erin LOGIN_FAILURE 22");
+
+        final String report = Analyzer.analyze(lines);
+
+        assertTrue(report.contains("[HIGH] PasswordSpray on 10.0.0.7"));
+    }
+
 }
