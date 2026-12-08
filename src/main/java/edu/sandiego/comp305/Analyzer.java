@@ -98,7 +98,17 @@ public class Analyzer {
                 + incident.getState().getName();
     }
 
-    public static void main(final String[] args) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public static void main(final String[] args) throws IOException {
+        if (args.length != 1) {
+            System.out.println(
+                    "Usage: ./gradlew run --args=\"<log file>\"");
+            return;
+        }
+        final Path path = Path.of(args[0]);
+        if (!Files.exists(path)) {
+            System.out.println("Could not read " + args[0]);
+            return;
+        }
+        System.out.print(analyzeFile(path));
     }
 }
