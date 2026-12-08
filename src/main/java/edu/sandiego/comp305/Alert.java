@@ -31,7 +31,7 @@ public final class Alert {
 
         if (value.isBlank()) {
             throw new IllegalArgumentException(
-                    fieldName + " cannot be cannot");
+                    fieldName + " cannot be blank");
         }
 
         return value;

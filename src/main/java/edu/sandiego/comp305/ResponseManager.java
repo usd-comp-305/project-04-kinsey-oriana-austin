@@ -63,12 +63,15 @@ public final class ResponseManager implements IncidentListener {
 
     public void rollbackExpired(final Instant now) {
         Objects.requireNonNull(now, "now is required");
+
         final List<Incident> expired = new ArrayList<>();
+
         for (final Incident incident : activeResponses.keySet()) {
             if (isExpired(incident, now)) {
                 expired.add(incident);
             }
         }
+
         for (final Incident incident : expired) {
             final ResponseAction action = activeResponses.remove(incident);
             action.undo();
@@ -76,7 +79,6 @@ public final class ResponseManager implements IncidentListener {
         }
     }
 
-    // A response expires RESPONSE_DURATION after the incident's last alert.
     private static boolean isExpired(final Incident incident,
                                      final Instant now) {
         final List<Alert> alerts = incident.getAlerts();
@@ -85,11 +87,10 @@ public final class ResponseManager implements IncidentListener {
         }
         final Instant lastAlert = alerts.getLast().getTime();
         final Instant expiresAt = lastAlert.plus(RESPONSE_DURATION);
+
         return now.compareTo(expiresAt) >= 0;
     }
 
-    // True if the entity is an IP address like "10.0.0.5",
-    // false if it's a username like "michelle".
     private static boolean isIP(final String entity) {
         final String[] parts = entity.split("\\.");
         if (parts.length != IP_PART_COUNT) {
