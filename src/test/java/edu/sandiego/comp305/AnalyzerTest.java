@@ -1,10 +1,13 @@
 package edu.sandiego.comp305;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import java.util.ArrayList;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AnalyzerTest {
 
@@ -117,5 +120,13 @@ public class AnalyzerTest {
         final String report = Analyzer.analyze(lines);
 
         assertTrue(report.contains("Undo Block IP 10.0.0.5"));
+    }
+
+    @Test
+    void analyzeFileReadsTheLogFile() throws IOException {
+        final String report = Analyzer.analyzeFile(
+                Path.of("src/test/resources/auth.log"));
+
+        assertTrue(report.contains("Block IP 10.0.0.5"));
     }
 }

@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class Analyzer {
 
@@ -37,6 +40,10 @@ public class Analyzer {
         return formatReport(alerts,
                 correlationEngine.getOpenIncidents(),
                 responseManager.getActionsTaken());
+    }
+
+    public static String analyzeFile(final Path path) throws IOException {
+        return analyze(Files.readAllLines(path));
     }
 
     private static DetectionEngine createDetectionEngine() {
