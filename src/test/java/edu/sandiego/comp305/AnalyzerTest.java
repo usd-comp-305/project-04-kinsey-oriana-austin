@@ -20,9 +20,9 @@ public class AnalyzerTest {
 
     @Test
     void emptyLogReportsNothing() {
-        final String expected = "ALERTS\n  none\n"
-                + "INCIDENTS\n  none\n"
-                + "ACTIONS\n  none\n";
+        final String expected = "ALERTS\n  none\n\n"
+                + "INCIDENTS\n  none\n\n"
+                + "ACTIONS\n  none\n\n";
 
         assertEquals(expected, Analyzer.analyze(List.of()));
     }

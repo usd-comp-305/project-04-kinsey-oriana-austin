@@ -85,17 +85,18 @@ public class Analyzer {
         for (final String item : items) {
             report.append("  ").append(item).append("\n");
         }
+        report.append("\n");
     }
 
     private static String formatAlert(final Alert alert) {
         return "[" + alert.getSeverity() + "] " + alert.getRuleName()
-                + " on " + alert.getEntity() + "\n";
+                + " on " + alert.getEntity();
     }
 
     private static String formatIncident(final Incident incident) {
         return incident.getID() + " " + incident.getEntity() + " "
                 + incident.getSeverity() + " "
-                + incident.getState().getName() + "\n";
+                + incident.getState().getName();
     }
 
     public static void main(final String[] args) throws IOException {
