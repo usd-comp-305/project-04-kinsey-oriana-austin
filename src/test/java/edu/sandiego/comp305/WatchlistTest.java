@@ -1,11 +1,13 @@
 package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class WatchlistTest {
+
     private static final String IP = "10.0.0.5";
 
     private static final String OTHER_IP = "10.0.0.6";

@@ -25,11 +25,13 @@ public class DetectionEngine {
         Objects.requireNonNull(entry, "entry is required");
 
         LogEntry current = entry;
+
         for (final Enricher enricher : enrichers) {
             current = enricher.enrich(current);
         }
 
         final List<Alert> alerts = new ArrayList<>();
+
         for (final DetectionRule rule : rules) {
             alerts.addAll(rule.evaluate(current, profiles));
         }
@@ -40,6 +42,7 @@ public class DetectionEngine {
         Objects.requireNonNull(entries, "entries is required");
 
         final List<Alert> alerts = new ArrayList<>();
+
         for (final LogEntry entry : entries) {
             alerts.addAll(process(entry));
         }

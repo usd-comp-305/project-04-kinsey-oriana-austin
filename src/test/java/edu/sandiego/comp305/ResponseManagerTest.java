@@ -1,16 +1,19 @@
 package edu.sandiego.comp305;
 
+import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import java.time.Duration;
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ResponseManagerTest {
+
     private static final String ID = "INC-001";
 
     private static final Instant TIME = Instant.parse("2026-12-01T10:00:00Z");

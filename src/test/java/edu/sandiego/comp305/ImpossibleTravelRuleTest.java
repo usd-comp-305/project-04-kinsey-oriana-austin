@@ -1,5 +1,11 @@
 package edu.sandiego.comp305;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -7,11 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static edu.sandiego.comp305.LogEntries.success;
 import static edu.sandiego.comp305.LogEntries.failure;
 import static edu.sandiego.comp305.LogEntries.connection;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import org.junit.jupiter.api.Test;
 
 class ImpossibleTravelRuleTest {
 
