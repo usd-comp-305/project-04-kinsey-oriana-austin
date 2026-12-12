@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 
 import static  org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class InMemoryLocationLookupTest {
 
@@ -19,5 +20,11 @@ public class InMemoryLocationLookupTest {
     @Test
     void returnsUnknownForAnUnlistedIp() {
         assertEquals("UNKNOWN", lookup.locate("8.8.8.8"));
+    }
+
+    @Test
+    void rejectsNullLocations() {
+        assertThrows(NullPointerException.class,
+                () -> new InMemoryLocationLookup(null));
     }
 }
