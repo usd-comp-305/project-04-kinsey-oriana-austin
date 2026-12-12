@@ -12,6 +12,6 @@ public final class InMemoryLocationLookup implements LocationLookup {
 
     @Override
     public String locate(final String IP) {
-        return locations.get(IP);
+        return locations.getOrDefault(IP, "UNKNOWN");
     }
 }
