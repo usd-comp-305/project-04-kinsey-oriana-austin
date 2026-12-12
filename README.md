@@ -5,7 +5,7 @@ Kinsey Runquist · Oriana Castillo · Austin Lorja
 
 A command-line threat detection and response engine written in Java. It reads
 an authentication/network log file, detects suspicious behavior (brute force, 
-password spraying, port scans), groups related alerts into incidents, and 
+password spraying, port scans, impossible travel), groups related alerts into incidents, and 
 triggers simulated responses such as blocking an IP, locking an account, or 
 adding an entity to a watchlist. 
 
@@ -159,6 +159,7 @@ The `samples/` folder has ready-made logs that each show a different behavior:
 | `clean.log` | Normal logins (one typo) | `none` in every section |
 | `reopen.log` | Attack -> block expires -> attacker returns | Block -> Undo -> Block (same INC-001) |
 |`all-attacks.log` | Every attack type plus a junk line | Multiple blocks and a lock |
+| `impossible-travel.log` | Same user logs in from San Diego, then Moscow 10 min later | Lock account |
 
 **Reopen examples:**
 
@@ -194,7 +195,7 @@ AuthLogParser  turns each line into a LogEntry (skips bad lines)
    ▼
 DetectionEngine
    ├─ KnownBadIpEnricher   tags entries from known-bad IPs
-   └─ Detection rules      BruteForce (IP + username), PasswordSpray, PortScan
+   └─ Detection rules      BruteForce (IP + username), PasswordSpray, PortScan, ImpossibleTravel
    │
    ▼  alerts
 CorrelationEngine  (groups alerts by entity into incidents)
@@ -217,9 +218,12 @@ the log through **one line at a time**, and prints the report.
 | BruteForce (username) | Many failed logins on one account | 5 failures in 60 s | HIGH |
 | PasswordSpray | One IP failing on many accounts | 5 different usernames in 5 min | HIGH |
 | PortScan | One IP probing many ports | 10 different ports in 60 sec | MEDIUM |
+| ImpossibleTravel | Same user logging in from two locations too fast | 2 successful logins, different locations, within 1 hour | HIGH |
 
 If the IP is on the **known-bad list**, the severity is raised one level
-(e.g. HIGH -> CRITICAL, MEDIUM -> HIGH). 
+(e.g. HIGH -> CRITICAL, MEDIUM -> HIGH).
+
+Locations come from a small in-memory table (`InMemoryLocationLookup`).
 
 ### Incident lifecycle
 
@@ -312,7 +316,8 @@ project-04-kinsey-oriana-austin/
     │   ├── (detection)               DetectionEngine, DetectionRule, WindowedRule,
     │   │                             BruteForceRule, PasswordSprayRule, PortScanRule,
     │   │                             ImpossibleTravelRule, Enricher, KnownBadIpEnricher,
-    │   │                             ProfileStore, EntityProfile, LocationLookup
+    │   │                             ProfileStore, EntityProfile, LocationLookup,
+    │   │                             InMemoryLocationLookup
     │   ├── (correlation)             CorrelationEngine, Alert, AlertListener, Severity,
     │   │                             Incident, IncidentListener, IncidentState + 4 states
     │   └── (response)                ResponseManager, ResponseAction, BlockIPAction,
@@ -322,7 +327,7 @@ project-04-kinsey-oriana-austin/
         ├── java/edu/sandiego/comp305/   unit and integration tests
         └── resources/auth.log           log file used by AnalyzerTest
 ```
- 
+
 ---
 
 ## Assumptions and Limitations
@@ -333,8 +338,7 @@ project-04-kinsey-oriana-austin/
 - **Responses are simulated**: no real firewall or account system is changed.
 - **State is in memory only** and is lost when the program ends.
 - The **known-bad IP list is hardcoded** in `Analyzer` (`203.0.113.66`).
-- **ImpossibleTravelRule** is implemented but **not yet connected** in
-  `Analyzer`, because it needs a `LocationLookup` implementation.
+- **Locations are simulated** with a small hardcoded table in `Analyzer`.
 - The INCIDENTS section only lists **open** incidents. If every response has
   expired by the end of the log, it shows `none` (the undos still appear
   under ACTIONS).
@@ -383,4 +387,4 @@ connection. Later builds are much faster.
 |---|---|
 | **Kinsey Runquist** | Detection: `LogEntry`, `AuthLogParser`, `KnownBadIpEnricher`, `WindowedRule`, `BruteForceRule`, `PasswordSprayRule`, `PortScanRule`, `ImpossibleTravelRule`, `DetectionEngine` |
 | **Austin Lorja** | Correlation and incidents: `Alert`, `Severity`, `ProfileStore`, `EntityProfile`, `Incident`, incident states, `CorrelationEngine`; JaCoCo setup |
-| **Oriana Castillo** | Response and main program: `ResponseAction`, `BlockIPAction`, `LockAccountAction`, `WatchlistAction`, `BlockList`, `LockedAccounts`, `Watchlist`, `ResponseManager`, `Analyzer`, sample logs, README |
+| **Oriana Castillo** | Response and main program: `ResponseAction`, `BlockIPAction`, `LockAccountAction`, `WatchlistAction`, `BlockList`, `LockedAccounts`, `Watchlist`, `ResponseManager`, `Analyzer`, `InMemoryLocationLookup`, sample logs, README |
