@@ -47,8 +47,7 @@ public final class ImpossibleTravelRule implements DetectionRule {
         Objects.requireNonNull(entry, "entry is required");
         Objects.requireNonNull(profiles, "profiles is required");
 
-        if (entry.getEventType() != EventType.LOGIN_SUCCESS
-                || entry.getUsername().isEmpty()) {
+        if (!isEligibleLogin(entry)) {
             return List.of();
         }
 
@@ -58,19 +57,36 @@ public final class ImpossibleTravelRule implements DetectionRule {
             return List.of();
         }
 
+        return evaluateTravel(entry, currentLocation);
+    }
+
+    private static boolean isEligibleLogin(final LogEntry entry) {
+        return entry.getEventType() == EventType.LOGIN_SUCCESS
+                && !entry.getUsername().isEmpty();
+    }
+
+    private List<Alert> evaluateTravel(
+            final LogEntry entry,
+            final String currentLocation) {
         final String user = entry.getUsername();
         final Instant now = entry.getTimestamp();
-        final LoginRecord previous =
-                lastLoginByUser.put(user,
-                        new LoginRecord(currentLocation, now));
+        final LoginRecord previous = lastLoginByUser.put(
+                user, new LoginRecord(currentLocation, now));
 
-        if (previous != null
-                && !previous.location().equals(currentLocation)
-                && Duration.between(previous.timestamp(), now).getSeconds()
-                <= windowSeconds) {
+        if (isImpossibleTravel(previous, currentLocation, now)) {
             return List.of(buildAlert(entry, user, now));
         }
         return List.of();
+    }
+
+    private boolean isImpossibleTravel(
+            final LoginRecord previous,
+            final String currentLocation,
+            final Instant now) {
+        return previous != null
+                && !previous.location().equals(currentLocation)
+                && Duration.between(previous.timestamp(), now).getSeconds()
+                <= windowSeconds;
     }
 
     private static boolean isUnknown(final String location) {
