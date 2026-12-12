@@ -7,11 +7,16 @@ import java.util.Set;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
 
 public class Analyzer {
 
     private static final Set<String> KNOWN_BAD_IPS =
             Set.of("203.0.113.66");
+
+    private static final Map<String, String> LOCATIONS = Map.of(
+            "10.0.0.20", "San Diego",
+            "198.51.100.7", "China");
 
     private Analyzer() {
     }
@@ -53,7 +58,9 @@ public class Analyzer {
                         new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
                         new BruteForceRule(BruteForceRule.Target.USERNAME),
                         new PortScanRule(),
-                        new PasswordSprayRule()));
+                        new PasswordSprayRule(),
+                        new ImpossibleTravelRule(
+                                new InMemoryLocationLookup(LOCATIONS))));
     }
 
     private static String formatReport(final List<Alert> alerts,
