@@ -17,17 +17,14 @@ public class CorrelationEngine implements AlertListener {
     @Override
     public void onAlert(final Alert alert) {
         Objects.requireNonNull(alert, "alert is required");
-        final String entity = alert.getEntity();
 
-        final Incident incident = incidents.computeIfAbsent(
-                entity, key -> createIncident(key));
+        final Incident incident = findIncident(alert.getEntity());
 
         if (incident.getAlerts().contains(alert)) {
             return;
         }
 
         incident.addAlert(alert);
-
         updateIncidentState(incident);
         notifyListeners(incident);
     }
@@ -50,6 +47,11 @@ public class CorrelationEngine implements AlertListener {
         }
 
         return List.copyOf(openIncidents);
+    }
+
+    private Incident findIncident(final String entity) {
+        return incidents.computeIfAbsent(
+                entity, key -> createIncident(key));
     }
 
     private Incident createIncident(final String entity) {
