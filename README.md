@@ -385,6 +385,6 @@ connection. Later builds are much faster.
 
 | Name | Area |
 |---|---|
-| **Kinsey Runquist** | Detection: `LogEntry`, `AuthLogParser`, `KnownBadIpEnricher`, `WindowedRule`, `BruteForceRule`, `PasswordSprayRule`, `PortScanRule`, `ImpossibleTravelRule`, `DetectionEngine` |
+| **Kinsey Runquist** | Detection: `LogEntry`, `AuthLogParser`, `KnownBadIPEnricher`, `WindowedRule`, `BruteForceRule`, `PasswordSprayRule`, `PortScanRule`, `ImpossibleTravelRule`, `DetectionEngine` |
 | **Austin Lorja** | Correlation and incidents: `Alert`, `Severity`, `ProfileStore`, `EntityProfile`, `Incident`, incident states, `CorrelationEngine`; JaCoCo setup |
 | **Oriana Castillo** | Response and main program: `ResponseAction`, `BlockIPAction`, `LockAccountAction`, `WatchlistAction`, `BlockList`, `LockedAccounts`, `Watchlist`, `ResponseManager`, `Analyzer`, `InMemoryLocationLookup`, sample logs, README |

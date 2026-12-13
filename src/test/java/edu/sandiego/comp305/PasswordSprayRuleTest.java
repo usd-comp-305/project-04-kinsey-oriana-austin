@@ -128,7 +128,7 @@ class PasswordSprayRuleTest {
                 failure(IP, "alice", 0),
                 failure(IP, "bob", 10),
                 failure(IP, "carol", 20)
-                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+                        .withTag(KnownBadIPEnricher.KNOWN_BAD_IP_TAG));
 
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }

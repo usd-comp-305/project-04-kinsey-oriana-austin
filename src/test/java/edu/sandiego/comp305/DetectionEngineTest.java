@@ -44,7 +44,7 @@ class DetectionEngineTest {
     @Test
     void enrichesEntryBeforeEvaluatingRules() {
         final Enricher enricher =
-                new KnownBadIpEnricher(Set.of("10.0.0.5"));
+                new KnownBadIPEnricher(Set.of("10.0.0.5"));
         final DetectionRule bruteForce =
                 new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
         final DetectionEngine engine =

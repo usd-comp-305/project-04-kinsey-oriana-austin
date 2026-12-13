@@ -128,7 +128,7 @@ class PortScanRuleTest {
                 connection(IP, 22, 0),
                 connection(IP, 80, 10),
                 connection(IP, 443, 20)
-                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+                        .withTag(KnownBadIPEnricher.KNOWN_BAD_IP_TAG));
 
         assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
     }

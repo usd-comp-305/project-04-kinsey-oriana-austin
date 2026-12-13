@@ -49,7 +49,7 @@ public final class BruteForceRule extends WindowedRule {
     }
 
     private Severity severityFor(final LogEntry entry) {
-        if (entry.getTags().contains(KnownBadIpEnricher.KNOWN_BAD_IP_TAG)) {
+        if (entry.getTags().contains(KnownBadIPEnricher.KNOWN_BAD_IP_TAG)) {
             return Severity.CRITICAL;
         }
         return Severity.HIGH;

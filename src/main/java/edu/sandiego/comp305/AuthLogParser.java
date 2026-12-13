@@ -38,7 +38,7 @@ public class AuthLogParser implements LogParser {
             return Optional.empty();
         }
 
-        if (!isValidIp(fields[IP_INDEX])) {
+        if (!isValidIP(fields[IP_INDEX])) {
             return Optional.empty();
         }
 
@@ -74,7 +74,7 @@ public class AuthLogParser implements LogParser {
         return Integer.parseInt(field);
     }
 
-    private boolean isValidIp(final String field) {
+    private boolean isValidIP(final String field) {
         return IPV4.matcher(field).matches();
     }
 }

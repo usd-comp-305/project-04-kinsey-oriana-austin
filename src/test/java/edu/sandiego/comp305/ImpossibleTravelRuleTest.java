@@ -122,7 +122,7 @@ class ImpossibleTravelRuleTest {
                 rule(),
                 success(NY_IP, USER, 0),
                 success(LONDON_IP, USER, 600)
-                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+                        .withTag(KnownBadIPEnricher.KNOWN_BAD_IP_TAG));
 
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }

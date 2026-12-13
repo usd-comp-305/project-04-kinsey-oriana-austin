@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static edu.sandiego.comp305.LogEntries.*;
-import static edu.sandiego.comp305.BruteForceRule.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BruteForceRuleTest {
@@ -145,7 +144,7 @@ class BruteForceRuleTest {
                 failure(IP, USER, 0),
                 failure(IP, USER, 10),
                 failure(IP, USER, 20).
-                        withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+                        withTag(KnownBadIPEnricher.KNOWN_BAD_IP_TAG));
 
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }

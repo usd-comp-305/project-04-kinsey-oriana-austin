@@ -7,16 +7,16 @@ import java.util.Objects;
 public class Watchlist {
     private final Set<String> suspiciousEntries = new HashSet<>();
 
-    public boolean isWatched(final String ip) {
-        return suspiciousEntries.contains(ip);
+    public boolean isWatched(final String IP) {
+        return suspiciousEntries.contains(IP);
     }
 
-    public void watch(final String ip) {
-        Objects.requireNonNull(ip,"An IP is required");
-        if (ip.isBlank()) {
+    public void watch(final String IP) {
+        Objects.requireNonNull(IP,"An IP is required");
+        if (IP.isBlank()) {
             throw new IllegalArgumentException("IP cannot be blank");
         }
-        suspiciousEntries.add(ip);
+        suspiciousEntries.add(IP);
     }
 
     public void unwatch(final String ip) {

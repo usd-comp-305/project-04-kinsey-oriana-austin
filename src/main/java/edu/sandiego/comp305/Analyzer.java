@@ -53,7 +53,7 @@ public class Analyzer {
 
     private static DetectionEngine createDetectionEngine() {
         return new DetectionEngine(
-                List.of(new KnownBadIpEnricher(KNOWN_BAD_IPS)),
+                List.of(new KnownBadIPEnricher(KNOWN_BAD_IPS)),
                 List.of(
                         new BruteForceRule(BruteForceRule.Target.SOURCE_IP),
                         new BruteForceRule(BruteForceRule.Target.USERNAME),
