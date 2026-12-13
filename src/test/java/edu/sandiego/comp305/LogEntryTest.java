@@ -37,7 +37,7 @@ class LogEntryTest {
     }
 
     @Test
-    void returnsSourceIpItWasCreatedWith() {
+    void returnsSourceIPItWasCreatedWith() {
         final LogEntry entry = new LogEntry(TIME, IP, USER, TYPE, PORT);
         assertEquals("10.0.0.5", entry.getSourceIP());
     }

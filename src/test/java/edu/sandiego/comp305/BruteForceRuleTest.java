@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static edu.sandiego.comp305.LogEntries.*;
-import static edu.sandiego.comp305.BruteForceRule.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BruteForceRuleTest {
@@ -19,9 +18,9 @@ class BruteForceRuleTest {
     private static final int THRESHOLD = 3;
 
     @Test
-    void alertsWhenThresholdFailuresComeFromOneIpInsideTheWindow() {
+    void alertsWhenThresholdFailuresComeFromOneIPInsideTheWindow() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 20),
                 failure(IP, USER, 40));
@@ -32,7 +31,7 @@ class BruteForceRuleTest {
     @Test
     void doesNotAlertBelowTheThreshold() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 20));
 
@@ -42,7 +41,7 @@ class BruteForceRuleTest {
     @Test
     void doesNotAlertWhenFailuresSpreadBeyondTheWindow() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 30),
                 failure(IP, USER, 61));
@@ -53,7 +52,7 @@ class BruteForceRuleTest {
     @Test
     void successfulLoginsDoNotCount() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 10),
                 success(IP, USER, 20));
@@ -62,9 +61,9 @@ class BruteForceRuleTest {
     }
 
     @Test
-    void countsEachSourceIpSeparatelyWhenGroupedByIp() {
+    void countsEachSourceIPSeparatelyWhenGroupedByIP() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure("10.0.0.1", USER, 0),
                 failure("10.0.0.2", USER, 10),
                 failure("10.0.0.3", USER, 20));
@@ -73,7 +72,7 @@ class BruteForceRuleTest {
     }
 
     @Test
-    void countsOneAccountAcrossDifferentIpsWhenGroupedByUsername() {
+    void countsOneAccountAcrossDifferentIPsWhenGroupedByUsername() {
         final List<Alert> alerts = evaluateAll(
                 byUsername(),
                 failure("10.0.0.1", USER, 0),
@@ -95,9 +94,9 @@ class BruteForceRuleTest {
     }
 
     @Test
-    void alertEntityIsTheSourceIpWhenGroupedByIp() {
+    void alertEntityIsTheSourceIPWhenGroupedByIP() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 10),
                 failure(IP, USER, 20));
@@ -119,7 +118,7 @@ class BruteForceRuleTest {
     @Test
     void alertNamesTheRuleAndWhatItGroupsBy() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 10),
                 failure(IP, USER, 20));
@@ -130,7 +129,7 @@ class BruteForceRuleTest {
     @Test
     void alertSeverityIsHighByDefault() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 10),
                 failure(IP, USER, 20));
@@ -141,11 +140,11 @@ class BruteForceRuleTest {
     @Test
     void alertSeverityIsCriticalForAKnownBadSource() {
         final List<Alert> alerts = evaluateAll(
-                byIp(),
+                byIP(),
                 failure(IP, USER, 0),
                 failure(IP, USER, 10),
                 failure(IP, USER, 20).
-                        withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+                        withTag(KnownBadIPEnricher.KNOWN_BAD_IP_TAG));
 
         assertEquals(Severity.CRITICAL, alerts.get(0).getSeverity());
     }
@@ -190,7 +189,7 @@ class BruteForceRuleTest {
                         BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, 0));
     }
 
-    private static BruteForceRule byIp() {
+    private static BruteForceRule byIP() {
         return new BruteForceRule(
                 BruteForceRule.Target.SOURCE_IP, WINDOW_SECONDS, THRESHOLD);
     }

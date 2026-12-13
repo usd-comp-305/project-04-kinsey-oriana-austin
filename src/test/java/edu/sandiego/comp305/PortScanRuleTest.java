@@ -22,7 +22,7 @@ class PortScanRuleTest {
     private static final int THRESHOLD = 3;
 
     @Test
-    void alertsWhenOneIpContactsThresholdDistinctPortsInWindow() {
+    void alertsWhenOneIPContactsThresholdDistinctPortsInWindow() {
         final List<Alert> alerts = evaluateAll(
                 rule(),
                 connection(IP, 22, 0),
@@ -54,7 +54,7 @@ class PortScanRuleTest {
     }
 
     @Test
-    void countsEachSourceIpSeparately() {
+    void countsEachSourceIPSeparately() {
         final List<Alert> alerts = evaluateAll(
                 rule(),
                 connection("10.0.0.1", 22, 0),
@@ -99,7 +99,7 @@ class PortScanRuleTest {
     }
 
     @Test
-    void alertEntityIsSourceIpAndRuleNameIsPortScan() {
+    void alertEntityIsSourceIPAndRuleNameIsPortScan() {
         final List<Alert> alerts = evaluateAll(
                 rule(),
                 connection(IP, 22, 0),
@@ -128,7 +128,7 @@ class PortScanRuleTest {
                 connection(IP, 22, 0),
                 connection(IP, 80, 10),
                 connection(IP, 443, 20)
-                        .withTag(KnownBadIpEnricher.KNOWN_BAD_IP_TAG));
+                        .withTag(KnownBadIPEnricher.KNOWN_BAD_IP_TAG));
 
         assertEquals(Severity.HIGH, alerts.get(0).getSeverity());
     }

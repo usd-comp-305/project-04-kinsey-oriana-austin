@@ -27,7 +27,7 @@ public class IncidentTest {
             Instant.parse("2026-12-01T10:15:30Z");
 
     @Test
-    void returnCorrectId() {
+    void returnCorrectID() {
         final Incident incident = new Incident(ID, ENTITY);
 
         assertEquals(ID, incident.getID());
@@ -81,13 +81,13 @@ public class IncidentTest {
     }
 
     @Test
-    void rejectNullId() {
+    void rejectNullID() {
         assertThrows(NullPointerException.class, () ->
                 new Incident(null, ENTITY));
     }
 
     @Test
-    void rejectBlankId() {
+    void rejectBlankID() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Incident("  ", ENTITY));
     }
@@ -105,7 +105,7 @@ public class IncidentTest {
     }
 
     @Test
-    void rejectEmptyId() {
+    void rejectEmptyID() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Incident("", ENTITY));
     }

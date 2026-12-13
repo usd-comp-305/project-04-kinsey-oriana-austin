@@ -12,11 +12,11 @@ public class BlockList {
         return blockedIPs.contains(IP);
     }
 
-    public void block(final String ip) {
-        blockedIPs.add(validateIp(ip));
+    public void block(final String IP) {
+        blockedIPs.add(validateIP(IP));
     }
 
-    private static String validateIp(final String IP) {
+    private static String validateIP(final String IP) {
         Objects.requireNonNull(IP, "IP is required");
 
         if (IP.isBlank()) {

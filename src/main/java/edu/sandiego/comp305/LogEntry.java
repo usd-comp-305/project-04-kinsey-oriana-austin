@@ -30,7 +30,7 @@ public final class LogEntry {
 
     public LogEntry(
             final Instant timestamp,
-            final String sourceIp,
+            final String sourceIP,
             final String username,
             final EventType eventType,
             final int port,
@@ -38,11 +38,11 @@ public final class LogEntry {
         this.timestamp = Objects.requireNonNull(
                 timestamp, "timestamp is required");
         this.sourceIP = Objects.requireNonNull(
-                sourceIp, "source IP is required");
+                sourceIP, "source IP is required");
         this.username = Objects.requireNonNull(
                 username, "username is required");
         this.eventType = Objects.requireNonNull(
-                eventType, "event type required");
+                eventType, "event type is required");
         this.port = validatePort(port);
         this.tags = Set.copyOf(Objects.requireNonNull(
                 tags, "tags are required"));

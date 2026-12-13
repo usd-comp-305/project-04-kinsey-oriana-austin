@@ -66,9 +66,9 @@ public class ProfileStoreTest {
 
         final EntityProfile profile = store.getProfile(ENTITY);
 
-        assertEquals(NO_RISK_SCORE, profile.getFailedLogins());
+        assertEquals(NO_FAILED_LOGINS, profile.getFailedLogins());
         assertTrue(profile.getPortsTouched().isEmpty());
-        assertEquals(NO_FAILED_LOGINS, profile.getRiskScore());
+        assertEquals(NO_RISK_SCORE, profile.getRiskScore());
     }
 
     @Test
@@ -130,10 +130,10 @@ public class ProfileStoreTest {
     }
 
     @Test
-    void recordingIpActivityDoesNotAffectUsernameProfile() {
+    void recordingIPActivityDoesNotAffectUsernameProfile() {
         final ProfileStore store = new ProfileStore();
         final EntityProfile ipProfile =
-                store.getProfile(ProfileStore.createIpKey(IP));
+                store.getProfile(ProfileStore.createIPKey(IP));
         final EntityProfile userProfile =
                 store.getProfile(ProfileStore.createUserKey(USERNAME));
 
@@ -156,7 +156,7 @@ public class ProfileStoreTest {
 
     @Test
     void createPrefixedEntity() {
-        assertEquals(ENTITY, ProfileStore.createIpKey(IP));
+        assertEquals(ENTITY, ProfileStore.createIPKey(IP));
     }
 
     @Test
@@ -165,15 +165,15 @@ public class ProfileStoreTest {
     }
 
     @Test
-    void rejectNullIp() {
+    void rejectNullIP() {
         assertThrows(NullPointerException.class, () ->
-                ProfileStore.createIpKey(null));
+                ProfileStore.createIPKey(null));
     }
 
     @Test
-    void rejectBlankIp() {
+    void rejectBlankIP() {
         assertThrows(IllegalArgumentException.class, () ->
-                ProfileStore.createIpKey("  "));
+                ProfileStore.createIPKey("  "));
     }
 
     @Test

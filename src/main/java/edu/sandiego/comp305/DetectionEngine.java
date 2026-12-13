@@ -35,6 +35,7 @@ public class DetectionEngine {
         for (final DetectionRule rule : rules) {
             alerts.addAll(rule.evaluate(current, profiles));
         }
+
         return List.copyOf(alerts);
     }
 
