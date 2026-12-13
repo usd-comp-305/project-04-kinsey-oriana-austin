@@ -20,7 +20,7 @@ public class WatchlistTest {
     }
 
     @Test
-    void watchAddsIpToWatchlist() {
+    void watchAddsIPToWatchlist() {
         watchlist.watch(IP);
 
         assertTrue(watchlist.isWatched(IP));
