@@ -165,6 +165,8 @@ fabric.properties
 
 # Log file
 *.log
+!samples/*.log
+!src/test/resources/*.log
 
 # BlueJ files
 *.ctxt

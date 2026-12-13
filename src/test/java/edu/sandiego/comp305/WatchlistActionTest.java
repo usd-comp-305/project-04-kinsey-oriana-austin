@@ -18,19 +18,19 @@ public class WatchlistActionTest {
     private final WatchlistAction action = new WatchlistAction(watchlist, IP);
 
     @Test
-    void describeIncludesTheIp() {
+    void describeIncludesTheIP() {
         assertEquals("Watch IP " + IP, action.describe());
     }
 
     @Test
-    void executeAddsTheIpToWatchList() {
+    void executeAddsTheIPToWatchList() {
         action.execute(new Incident(ID,IP));
 
         assertTrue(watchlist.isWatched(IP));
     }
 
     @Test
-    void undoRemovesIpFromWatchlist() {
+    void undoRemovesIPFromWatchlist() {
         action.execute(new Incident(ID, IP));
 
         action.undo();
@@ -45,19 +45,19 @@ public class WatchlistActionTest {
     }
 
     @Test
-    void rejectsNullIp() {
+    void rejectsNullIP() {
         assertThrows(NullPointerException.class,
                 () -> new WatchlistAction(watchlist,null));
     }
 
     @Test
-    void rejectsBlankIp() {
+    void rejectsBlankIP() {
         assertThrows(IllegalArgumentException.class,
                 () -> new WatchlistAction(watchlist, "  "));
     }
 
     @Test
-    void rejectsEmptyIp() {
+    void rejectsEmptyIP() {
         assertThrows(IllegalArgumentException.class,
                 () -> new WatchlistAction(watchlist, ""));
     }

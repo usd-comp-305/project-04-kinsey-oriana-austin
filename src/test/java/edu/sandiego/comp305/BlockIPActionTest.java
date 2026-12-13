@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class BlockIpActionTest {
+class BlockIPActionTest {
 
     private static final String IP = "10.0.0.5";
 
@@ -18,19 +18,19 @@ class BlockIpActionTest {
     private final BlockIPAction action = new BlockIPAction(blockList, IP);
 
     @Test
-    void describeNamesTheBlockedIp() {
+    void describeNamesTheBlockedIP() {
         assertEquals("Block IP 10.0.0.5", action.describe());
     }
 
     @Test
-    void executeBlocksTheIp() {
+    void executeBlocksTheIP() {
         action.execute(new Incident(ID, IP));
 
         assertTrue(blockList.isBlocked(IP));
     }
 
     @Test
-    void undoUnblocksTheIp() {
+    void undoUnblocksTheIP() {
         action.execute(new Incident(ID, IP));
 
         action.undo();
@@ -45,7 +45,7 @@ class BlockIpActionTest {
     }
 
     @Test
-    void constructorRejectsNullIp() {
+    void constructorRejectsNullIP() {
         assertThrows(NullPointerException.class,
                 () -> new BlockIPAction(blockList, null));
     }

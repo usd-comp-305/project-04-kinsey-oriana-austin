@@ -1,14 +1,16 @@
 package edu.sandiego.comp305;
 
-import java.time.Instant;
 import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ResponseManagerTest {
 
@@ -43,7 +45,7 @@ public class ResponseManagerTest {
     }
 
     @Test
-    void highSeverityIpIncidentBlocksTheIp() {
+    void highSeverityIPIncidentBlocksTheIP() {
         manager.respondTo(investigatingIncident(IP, Severity.HIGH));
 
         assertTrue(blockList.isBlocked(IP));
@@ -146,4 +148,22 @@ public class ResponseManagerTest {
         assertThrows(NullPointerException.class,
                 () -> manager.rollbackExpired(null));
     }
+
+    @Test
+    void respondingRecordsTheActionTaken() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        assertEquals(List.of("Block IP 10.0.0.5"), manager.getActionsTaken());
+    }
+
+    @Test
+    void rollbackRecordsTheUndo() {
+        manager.respondTo(investigatingIncident(IP, Severity.HIGH));
+
+        manager.rollbackExpired(AFTER_EXPIRY);
+
+        assertEquals(List.of("Block IP 10.0.0.5", "Undo Block IP 10.0.0.5"),
+                manager.getActionsTaken());
+    }
+
 }
