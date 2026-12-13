@@ -30,14 +30,18 @@ public class Analyzer {
         correlationEngine.addListener(responseManager);
 
         final List<Alert> alerts = new ArrayList<>();
+
         for (final String line : lines) {
             final Optional<LogEntry> entry = parser.parse(line);
+
             if (entry.isPresent()) {
                 final List<Alert> found = detectionEngine.process(entry.get());
                 alerts.addAll(found);
+
                 for (final Alert alert : found) {
                     correlationEngine.onAlert(alert);
                 }
+
                 responseManager.rollbackExpired(entry.get().getTimestamp());
             }
         }
@@ -67,10 +71,13 @@ public class Analyzer {
                                        final List<Incident> incidents,
                                        final List<String> actions) {
         final List<String> alertLines = new ArrayList<>();
+
         for (final Alert alert : alerts) {
             alertLines.add(formatAlert(alert));
         }
+
         final List<String> incidentLines = new ArrayList<>();
+
         for (final Incident incident : incidents) {
             incidentLines.add(formatIncident(incident));
         }
@@ -79,6 +86,7 @@ public class Analyzer {
         appendSection(report, "ALERTS", alertLines);
         appendSection(report, "INCIDENTS", incidentLines);
         appendSection(report, "ACTIONS", actions);
+
         return report.toString();
     }
 
@@ -86,12 +94,15 @@ public class Analyzer {
                                       final String title,
                                       final List<String> items) {
         report.append(title).append("\n");
+
         if (items.isEmpty()) {
             report.append("  none\n");
         }
+
         for (final String item : items) {
             report.append("  ").append(item).append("\n");
         }
+
         report.append("\n");
     }
 
@@ -112,11 +123,14 @@ public class Analyzer {
                     "Usage: ./gradlew run --args=\"<log file>\"");
             return;
         }
+
         final Path path = Path.of(args[0]);
+
         if (!Files.exists(path)) {
             System.out.println("Could not read " + args[0]);
             return;
         }
+
         System.out.print(analyzeFile(path));
     }
 }

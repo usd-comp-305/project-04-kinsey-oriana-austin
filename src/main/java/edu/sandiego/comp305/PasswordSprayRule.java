@@ -34,9 +34,11 @@ public class PasswordSprayRule extends WindowedRule {
     @Override
     protected int countIn(final List<LogEntry> window) {
         final Set<String> usernames = new HashSet<>();
+
         for (final LogEntry entry : window) {
             usernames.add(entry.getUsername());
         }
+
         return usernames.size();
     }
 
@@ -53,6 +55,7 @@ public class PasswordSprayRule extends WindowedRule {
         if (entry.getTags().contains(KnownBadIPEnricher.KNOWN_BAD_IP_TAG)) {
             return Severity.CRITICAL;
         }
+
         return Severity.HIGH;
     }
 }

@@ -13,9 +13,10 @@ public final class WatchlistAction implements ResponseAction {
                 watchlist, "watchlist is required");
         Objects.requireNonNull(IP);
 
-        if (IP.isBlank())  {
+        if (IP.isBlank()) {
             throw new IllegalArgumentException("IP cannot be blank");
         }
+
         this.IP = IP;
     }
 

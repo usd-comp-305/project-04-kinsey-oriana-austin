@@ -52,6 +52,7 @@ public final class BruteForceRule extends WindowedRule {
         if (entry.getTags().contains(KnownBadIPEnricher.KNOWN_BAD_IP_TAG)) {
             return Severity.CRITICAL;
         }
+
         return Severity.HIGH;
     }
 
@@ -62,12 +63,14 @@ public final class BruteForceRule extends WindowedRule {
                 return entry.getSourceIP();
             }
         },
+
         USERNAME("username") {
             @Override
             String keyOf(final LogEntry entry) {
                 return entry.getUsername();
             }
         };
+
         private final String label;
 
         Target(final String label) {

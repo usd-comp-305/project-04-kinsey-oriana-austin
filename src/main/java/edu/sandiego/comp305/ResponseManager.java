@@ -46,7 +46,9 @@ public final class ResponseManager implements IncidentListener {
         if (!incident.getState().allowsResponse()) {
             return;
         }
+
         final ResponseAction action = chooseAction(incident);
+
         action.execute(incident);
         actionsTaken.add(action.describe());
         activeResponses.put(incident, action);
@@ -59,12 +61,15 @@ public final class ResponseManager implements IncidentListener {
 
     private ResponseAction chooseAction(final Incident incident) {
         final String entity = incident.getEntity();
+
         if (incident.getSeverity().compareTo(Severity.HIGH) < 0) {
             return new WatchlistAction(watchlist, entity);
         }
+
         if (isIP(entity)) {
             return new BlockIPAction(blockList, entity);
         }
+
         return new LockAccountAction(lockedAccounts, entity);
     }
 
@@ -81,6 +86,7 @@ public final class ResponseManager implements IncidentListener {
 
         for (final Incident incident : expired) {
             final ResponseAction action = activeResponses.remove(incident);
+
             action.undo();
             actionsTaken.add("Undo " + action.describe());
             incident.advanceState();
@@ -90,9 +96,11 @@ public final class ResponseManager implements IncidentListener {
     private static boolean isExpired(final Incident incident,
                                      final Instant now) {
         final List<Alert> alerts = incident.getAlerts();
+
         if (alerts.isEmpty()) {
             return false;
         }
+
         final Instant lastAlert = alerts.getLast().getTime();
         final Instant expiresAt = lastAlert.plus(RESPONSE_DURATION);
 
@@ -101,15 +109,18 @@ public final class ResponseManager implements IncidentListener {
 
     private static boolean isIP(final String entity) {
         final String[] parts = entity.split("\\.");
+
         if (parts.length != IP_PART_COUNT) {
             return false;
         }
+
         for (final String part : parts) {
             if (part.isEmpty()
                     || !part.chars().allMatch(Character::isDigit)) {
                 return false;
             }
         }
+
         return true;
     }
 }

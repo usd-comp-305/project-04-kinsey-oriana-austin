@@ -42,7 +42,7 @@ public final class LogEntry {
         this.username = Objects.requireNonNull(
                 username, "username is required");
         this.eventType = Objects.requireNonNull(
-                eventType, "event type required");
+                eventType, "event type is required");
         this.port = validatePort(port);
         this.tags = Set.copyOf(Objects.requireNonNull(
                 tags, "tags are required"));

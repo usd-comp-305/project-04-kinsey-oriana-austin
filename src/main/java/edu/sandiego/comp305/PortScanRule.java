@@ -48,6 +48,7 @@ public class PortScanRule extends WindowedRule {
         if (entry.getTags().contains(KnownBadIPEnricher.KNOWN_BAD_IP_TAG)) {
             return Severity.HIGH;
         }
+
         return Severity.MEDIUM;
     }
 }
