@@ -228,7 +228,7 @@ class WindowedRuleTest {
     }
 
     @Test
-    void groupsBySourceIpByDefault() {
+    void groupsBySourceIPByDefault() {
         final List<Alert> alerts = evaluateAll(
                 createRule(60, 2, true),
                 failure("10.0.0.1", "alice", 0),
@@ -238,7 +238,7 @@ class WindowedRuleTest {
     }
 
     @Test
-    void countsOneUsernameAcrossDifferentIps() {
+    void countsOneUsernameAcrossDifferentIPs() {
         final List<Alert> alerts = evaluateAll(
                 createFailureRule(60, 3, LogEntry::getUsername),
                 failure("10.0.0.1", "alice", 0),

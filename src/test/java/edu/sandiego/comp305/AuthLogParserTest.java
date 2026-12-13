@@ -23,7 +23,7 @@ class AuthLogParserTest {
     }
 
     @Test
-    void parsesSourceIp() {
+    void parsesSourceIP() {
         final LogEntry entry = parser.parse(VALID_LINE).orElseThrow();
 
         assertEquals("10.0.0.5", entry.getSourceIP());
@@ -131,21 +131,21 @@ class AuthLogParserTest {
     }
 
     @Test
-    void returnsEmptyForInvalidIp() {
+    void returnsEmptyForInvalidIP() {
         assertTrue(parser.parse(
                 "2026-12-01T10:15:30Z not-an-ip alice LOGIN_FAILURE 22")
                         .isEmpty());
     }
 
     @Test
-    void returnsEmptyForIpWithOctetAboveMaximum() {
+    void returnsEmptyForIPWithOctetAboveMaximum() {
         assertTrue(parser.parse(
                 "2026-12-01T10:15:30Z 999.0.0.1 alice LOGIN_FAILURE 22")
                 .isEmpty());
     }
 
     @Test
-    void acceptsHighestValidIp() {
+    void acceptsHighestValidIP() {
         final LogEntry entry = parser.parse(
                 "2026-12-01T10:15:30Z 255.255.255.255 alice LOGIN_FAILURE 22")
                 .orElseThrow();

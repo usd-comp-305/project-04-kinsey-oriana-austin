@@ -130,7 +130,7 @@ public class ProfileStoreTest {
     }
 
     @Test
-    void recordingIpActivityDoesNotAffectUsernameProfile() {
+    void recordingIPActivityDoesNotAffectUsernameProfile() {
         final ProfileStore store = new ProfileStore();
         final EntityProfile ipProfile =
                 store.getProfile(ProfileStore.createIPKey(IP));
@@ -165,13 +165,13 @@ public class ProfileStoreTest {
     }
 
     @Test
-    void rejectNullIp() {
+    void rejectNullIP() {
         assertThrows(NullPointerException.class, () ->
                 ProfileStore.createIPKey(null));
     }
 
     @Test
-    void rejectBlankIp() {
+    void rejectBlankIP() {
         assertThrows(IllegalArgumentException.class, () ->
                 ProfileStore.createIPKey("  "));
     }

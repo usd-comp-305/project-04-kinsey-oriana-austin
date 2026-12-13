@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class KnownBadIPEnricherTest {
 
     @Test
-    void safeIpPassesThroughUnchanged() {
+    void safeIPPassesThroughUnchanged() {
         final KnownBadIPEnricher enricher =
                 new KnownBadIPEnricher(Set.of("192.168.1.50"));
         final LogEntry entry = new LogEntry(
@@ -31,7 +31,7 @@ class KnownBadIPEnricherTest {
     }
 
     @Test
-    void knownBadIpAddsTagAndPreservesOriginalFields() {
+    void knownBadIPAddsTagAndPreservesOriginalFields() {
         final KnownBadIPEnricher enricher =
                 new KnownBadIPEnricher(Set.of("192.168.1.50"));
         final Instant timestamp = Instant.parse("2026-01-01T00:00:00Z");
@@ -54,7 +54,7 @@ class KnownBadIPEnricherTest {
     }
 
     @Test
-    void emptyBadIpListLeavesEntryUnflagged() {
+    void emptyBadIPListLeavesEntryUnflagged() {
         final KnownBadIPEnricher enricher =
                 new KnownBadIPEnricher(Set.of());
         final LogEntry entry = new LogEntry(
@@ -84,12 +84,12 @@ class KnownBadIPEnricherTest {
 
     @Test
     void externalMutationOfInputSetDoesNotAffectEnricher() {
-        final Set<String> mutableIps = new HashSet<>();
-        mutableIps.add("192.168.1.50");
+        final Set<String> mutableIPs = new HashSet<>();
+        mutableIPs.add("192.168.1.50");
         final KnownBadIPEnricher enricher =
-                new KnownBadIPEnricher(mutableIps);
+                new KnownBadIPEnricher(mutableIPs);
 
-        mutableIps.add("10.0.0.99");
+        mutableIPs.add("10.0.0.99");
 
         final LogEntry entry = new LogEntry(
                 Instant.parse("2026-01-01T00:00:00Z"),

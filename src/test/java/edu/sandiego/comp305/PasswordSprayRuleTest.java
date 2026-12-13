@@ -23,7 +23,7 @@ class PasswordSprayRuleTest {
     private static final int THRESHOLD = 3;
 
     @Test
-    void alertsWhenOneIpTriesThresholdDifferentUsernames() {
+    void alertsWhenOneIPTriesThresholdDifferentUsernames() {
         final List<Alert> alerts = evaluateAll(
                 rule(),
                 failure(IP, "alice", 0),
@@ -56,7 +56,7 @@ class PasswordSprayRuleTest {
     }
 
     @Test
-    void countsEachSourceIpSeparately() {
+    void countsEachSourceIPSeparately() {
         final List<Alert> alerts = evaluateAll(
                 rule(),
                 failure("10.0.0.1", "alice", 0),
@@ -100,7 +100,7 @@ class PasswordSprayRuleTest {
     }
 
     @Test
-    void alertEntityIsTheSourceIp() {
+    void alertEntityIsTheSourceIP() {
         final List<Alert> alerts = evaluateAll(
                 rule(),
                 failure(IP, "alice", 0),

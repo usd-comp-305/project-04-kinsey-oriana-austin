@@ -60,12 +60,12 @@ class DetectionEngineTest {
 
     @Test
     void collectsAlertsFromMultipleMatchingRules() {
-        final DetectionRule byIp =
+        final DetectionRule byIP =
                 new BruteForceRule(BruteForceRule.Target.SOURCE_IP, 60, 2);
         final DetectionRule byUser =
                 new BruteForceRule(BruteForceRule.Target.USERNAME, 60, 2);
         final DetectionEngine engine =
-                new DetectionEngine(List.of(), List.of(byIp, byUser));
+                new DetectionEngine(List.of(), List.of(byIP, byUser));
 
         engine.process(failure("10.0.0.5", "alice", 0));
         final List<Alert> alerts =
