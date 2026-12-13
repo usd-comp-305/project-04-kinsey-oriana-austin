@@ -66,9 +66,9 @@ public class ProfileStoreTest {
 
         final EntityProfile profile = store.getProfile(ENTITY);
 
-        assertEquals(NO_RISK_SCORE, profile.getFailedLogins());
+        assertEquals(NO_FAILED_LOGINS, profile.getFailedLogins());
         assertTrue(profile.getPortsTouched().isEmpty());
-        assertEquals(NO_FAILED_LOGINS, profile.getRiskScore());
+        assertEquals(NO_RISK_SCORE, profile.getRiskScore());
     }
 
     @Test
