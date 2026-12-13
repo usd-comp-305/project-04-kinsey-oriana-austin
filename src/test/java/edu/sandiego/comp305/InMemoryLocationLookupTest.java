@@ -18,7 +18,7 @@ public class InMemoryLocationLookupTest {
     }
 
     @Test
-    void returnsUnknownForAnUnlistedIp() {
+    void returnsUnknownForAnUnlistedIP() {
         assertEquals("UNKNOWN", lookup.locate("8.8.8.8"));
     }
 

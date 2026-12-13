@@ -43,7 +43,7 @@ public class AnalyzerTest {
     }
 
     @Test
-    void bruteForceBlocksTheIp() {
+    void bruteForceBlocksTheIP() {
         final String report = Analyzer.analyze(BRUTE_FORCE_LINES);
 
         assertTrue(report.contains("Block IP 10.0.0.5"));
@@ -64,7 +64,7 @@ public class AnalyzerTest {
     }
 
     @Test
-    void portScanWatchesTheIp() {
+    void portScanWatchesTheIP() {
         final List<String> lines = List.of(
                 "2026-12-01T10:00:00Z 10.0.0.9 - CONNECTION_ATTEMPT 20",
                 "2026-12-01T10:00:01Z 10.0.0.9 - CONNECTION_ATTEMPT 21",
@@ -98,7 +98,7 @@ public class AnalyzerTest {
     }
 
     @Test
-    void knownBadIpMakesBruteForceCritical() {
+    void knownBadIPMakesBruteForceCritical() {
         final List<String> lines = List.of(
                 "2026-12-01T10:00:00Z 203.0.113.66 - LOGIN_FAILURE 22",
                 "2026-12-01T10:00:01Z 203.0.113.66 - LOGIN_FAILURE 22",

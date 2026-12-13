@@ -27,7 +27,7 @@ public class WatchlistTest {
     }
 
     @Test
-    void unwatchRemovesIpFromWatchlist() {
+    void unwatchRemovesIPFromWatchlist() {
         watchlist.watch(IP);
 
         watchlist.unwatch(IP);
@@ -53,19 +53,19 @@ public class WatchlistTest {
     }
 
     @Test
-    void watchRejectsANullIp() {
+    void watchRejectsANullIP() {
         assertThrows(NullPointerException.class,
                 () -> watchlist.watch(null));
     }
 
     @Test
-    void watchRejectsBlankIp() {
+    void watchRejectsBlankIP() {
         assertThrows(IllegalArgumentException.class,
                 () -> watchlist.watch("  "));
     }
 
     @Test
-    void watchRejectsAnEmptyIp() {
+    void watchRejectsAnEmptyIP() {
         assertThrows(IllegalArgumentException.class,
                 () -> watchlist.watch(""));
     }

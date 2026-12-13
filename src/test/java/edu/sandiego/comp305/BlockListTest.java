@@ -33,19 +33,19 @@ public class BlockListTest {
     }
 
     @Test
-    void blockingOneIpDoesNotBlockAnother() {
+    void blockingOneIPDoesNotBlockAnother() {
         blockList.block(IP);
 
         assertFalse(blockList.isBlocked("10.0.0.6"));
     }
 
     @Test
-    void blockRejectsNullIp() {
+    void blockRejectsNullIP() {
         assertThrows(NullPointerException.class, () -> blockList.block(null));
     }
 
     @Test
-    void blockRejectsBlankIp() {
+    void blockRejectsBlankIP() {
         assertThrows(IllegalArgumentException.class,
                 () -> blockList.block("  "));
     }

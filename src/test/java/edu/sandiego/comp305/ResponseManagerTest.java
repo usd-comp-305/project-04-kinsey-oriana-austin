@@ -45,7 +45,7 @@ public class ResponseManagerTest {
     }
 
     @Test
-    void highSeverityIpIncidentBlocksTheIp() {
+    void highSeverityIpIncidentBlocksTheIP() {
         manager.respondTo(investigatingIncident(IP, Severity.HIGH));
 
         assertTrue(blockList.isBlocked(IP));
