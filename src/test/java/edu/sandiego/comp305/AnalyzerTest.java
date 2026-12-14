@@ -80,7 +80,7 @@ public class AnalyzerTest {
         final String report = Analyzer.analyze(lines);
 
         assertTrue(report.contains("[MEDIUM] PortScan on 10.0.0.9"));
-        assertTrue(report.contains("Watch IP 10.0.0.9"));
+        assertTrue(report.contains("Watch 10.0.0.9"));
     }
 
     @Test

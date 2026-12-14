@@ -6,32 +6,32 @@ public final class WatchlistAction implements ResponseAction {
 
     private final Watchlist watchlist;
 
-    private final String IP;
+    private final String entity;
 
-    public WatchlistAction(final Watchlist watchlist, final String IP) {
+    public WatchlistAction(final Watchlist watchlist, final String entity) {
         this.watchlist = Objects.requireNonNull(
                 watchlist, "watchlist is required");
-        Objects.requireNonNull(IP);
+        Objects.requireNonNull(entity, "entity is required");
 
-        if (IP.isBlank()) {
-            throw new IllegalArgumentException("IP cannot be blank");
+        if (entity.isBlank()) {
+            throw new IllegalArgumentException("entity cannot be blank");
         }
 
-        this.IP = IP;
+        this.entity = entity;
     }
 
     @Override
     public void execute(final Incident incident) {
-        watchlist.watch(IP);
+        watchlist.watch(entity);
     }
 
     @Override
     public void undo() {
-        watchlist.unwatch(IP);
+        watchlist.unwatch(entity);
     }
 
     @Override
     public String describe() {
-        return "Watch IP " + IP;
+        return "Watch " + entity;
     }
 }
