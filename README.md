@@ -140,7 +140,7 @@ ACTIONS
 **How to read it:**
 
 - **ALERTS** - every alert a detection rule raised: `[severity] rule on entity`
-- **INCIDENTS** - open cases (not yet Resolved): 'ID entity severity state'
+- **INCIDENTS** - open cases (not yet Resolved): `ID entity severity state`
 - **ACTIONS** - every response take, including undos
 
 Here, one IP tried 5 different usernames. Two rules fired, but the alerts were
@@ -155,7 +155,7 @@ The `samples/` folder has ready-made logs that each show a different behavior:
 |---|---|---|
 | `brute-force.log` | 5 failed logins from one IP | Block IP |
 | `password-spray.log` | One IP tries 5 different usernames | 2 alerts -> 1 incident -> 1 block |
-| `port-scan.log` | One IP connects to 10 different ports | MEDIUM -> Watch IP |
+| `port-scan.log` | One IP connects to 10 different ports | MEDIUM -> Watch |
 | `clean.log` | Normal logins (one typo) | `none` in every section |
 | `reopen.log` | Attack -> block expires -> attacker returns | Block -> Undo -> Block (same INC-001) |
 |`all-attacks.log` | Every attack type plus a junk line | Multiple blocks and a lock |
@@ -194,7 +194,7 @@ AuthLogParser  turns each line into a LogEntry (skips bad lines)
    │
    ▼
 DetectionEngine
-   ├─ KnownBadIpEnricher   tags entries from known-bad IPs
+   ├─ KnownBadIPEnricher   tags entries from known-bad IPs
    └─ Detection rules      BruteForce (IP + username), PasswordSpray, PortScan, ImpossibleTravel
    │
    ▼  alerts
@@ -315,7 +315,7 @@ project-04-kinsey-oriana-austin/
     │   ├── (parsing)                 LogParser, AuthLogParser, LogEntry, EventType
     │   ├── (detection)               DetectionEngine, DetectionRule, WindowedRule,
     │   │                             BruteForceRule, PasswordSprayRule, PortScanRule,
-    │   │                             ImpossibleTravelRule, Enricher, KnownBadIpEnricher,
+    │   │                             ImpossibleTravelRule, Enricher, KnownBadIPEnricher,
     │   │                             ProfileStore, EntityProfile, LocationLookup,
     │   │                             InMemoryLocationLookup
     │   ├── (correlation)             CorrelationEngine, Alert, AlertListener, Severity,
