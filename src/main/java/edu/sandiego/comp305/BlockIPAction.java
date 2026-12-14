@@ -15,6 +15,11 @@ public final class BlockIPAction implements ResponseAction {
     }
 
     @Override
+    public void execute(final Incident incident) {
+        blockList.block(IP);
+    }
+
+    @Override
     public void undo() {
         blockList.unblock(IP);
     }
@@ -22,11 +27,6 @@ public final class BlockIPAction implements ResponseAction {
     @Override
     public String describe() {
         return "Block IP " + IP;
-    }
-
-    @Override
-    public void execute(final Incident incident) {
-        blockList.block(IP);
     }
 }
 
