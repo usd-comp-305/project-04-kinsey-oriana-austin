@@ -45,6 +45,12 @@ class BlockIPActionTest {
     }
 
     @Test
+    void rejectsBlankIP() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new BlockIPAction(blockList, "   "));
+    }
+
+    @Test
     void constructorRejectsNullIP() {
         assertThrows(NullPointerException.class,
                 () -> new BlockIPAction(blockList, null));

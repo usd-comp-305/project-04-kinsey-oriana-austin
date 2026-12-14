@@ -11,7 +11,13 @@ public final class BlockIPAction implements ResponseAction {
     public BlockIPAction(final BlockList blockList, final String IP) {
         this.blockList = Objects.requireNonNull(
                 blockList, "block list is required");
-        this.IP = Objects.requireNonNull(IP, "IP is required");
+        Objects.requireNonNull(IP, "IP is required");
+
+        if (IP.isBlank()) {
+            throw new IllegalArgumentException("IP cannot be blank");
+        }
+
+        this.IP = IP;
     }
 
     @Override
