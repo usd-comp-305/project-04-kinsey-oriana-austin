@@ -32,6 +32,6 @@ public final class WatchlistAction implements ResponseAction {
 
     @Override
     public String describe() {
-        return "Watch IP " + IP;
+        return "Watch " + IP;
     }
 }
