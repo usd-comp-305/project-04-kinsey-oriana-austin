@@ -42,38 +42,56 @@ public abstract class WindowedRule implements DetectionRule {
     public List<Alert> evaluate(
             final LogEntry entry,
             final ProfileStore profiles) {
-        Objects.requireNonNull(entry, "entry is required");
-        Objects.requireNonNull(profiles, "profiles is required");
+        validateInputs(entry, profiles);
 
         if (!countsTowardsWindowEntry(entry, profiles)) {
             return List.of();
         }
 
-        final Instant now = entry.getTimestamp();
-        final Instant cutoff = now.minusSeconds(windowSeconds);
-        final Deque<LogEntry> entries = recentEntries.computeIfAbsent(
-                groupKey(entry), key -> new ArrayDeque<>());
+        final Deque<LogEntry> entries = getEntriesForGroup(entry);
+        recordEntry(entries, entry);
 
-        while (!entries.isEmpty()
-                && entries.peekFirst().getTimestamp().isBefore(cutoff)) {
-            entries.removeFirst();
-        }
-        entries.addLast(entry);
-
-        if (countIn(List.copyOf(entries)) >= threshold) {
-            entries.clear();
-            return List.of(buildAlert(entry));
+        if (hasReachedThreshold(entries)) {
+            return triggerAlert(entries, entry);
         }
 
         return List.of();
     }
 
-    protected int getWindowSeconds() {
-        return windowSeconds;
+    private void validateInputs(final LogEntry entry,
+                                final ProfileStore profiles) {
+        Objects.requireNonNull(entry, "entry is required");
+        Objects.requireNonNull(profiles, "profiles is required");
     }
 
-    protected int getThreshold() {
-        return threshold;
+    private Deque<LogEntry> getEntriesForGroup(final LogEntry entry) {
+        return recentEntries.computeIfAbsent(
+                groupKey(entry), key -> new ArrayDeque<>());
+    }
+
+    private void recordEntry(final Deque<LogEntry> entries,
+                             final LogEntry entry) {
+        evictExpiredEntries(entries, entry.getTimestamp());
+        entries.addLast(entry);
+    }
+
+    private void evictExpiredEntries(final Deque<LogEntry> entries,
+                                     final Instant now) {
+        final Instant cutoff = now.minusSeconds(windowSeconds);
+        while (!entries.isEmpty()
+                && entries.peekFirst().getTimestamp().isBefore(cutoff)) {
+            entries.removeFirst();
+        }
+    }
+
+    private boolean hasReachedThreshold(final Deque<LogEntry> entries) {
+        return countIn(List.copyOf(entries)) >= threshold;
+    }
+
+    private List<Alert> triggerAlert(final Deque<LogEntry> entries,
+                                     final LogEntry entry) {
+        entries.clear();
+        return List.of(buildAlert(entry));
     }
 
     protected abstract boolean countsTowardsWindowEntry(
